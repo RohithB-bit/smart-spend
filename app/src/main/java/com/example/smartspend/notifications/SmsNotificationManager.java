@@ -63,11 +63,19 @@ public class SmsNotificationManager {
                 context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
     }
 
+    public static boolean hasReceiveSmsPermission(Context context) {
+        return context != null && ContextCompat.checkSelfPermission(
+                context, Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED;
+    }
+
     public static void requestSmsPermission(Activity activity, int requestCode) {
         if (activity == null) return;
         List<String> permissionsToRequest = new ArrayList<>();
         if (!hasSmsPermission(activity)) {
             permissionsToRequest.add(Manifest.permission.SEND_SMS);
+        }
+        if (!hasReceiveSmsPermission(activity)) {
+            permissionsToRequest.add(Manifest.permission.RECEIVE_SMS);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission(activity)) {
             permissionsToRequest.add(Manifest.permission.POST_NOTIFICATIONS);
@@ -80,7 +88,6 @@ public class SmsNotificationManager {
             );
         }
     }
-
     @SuppressWarnings("deprecation")
     public static void dispatchAlertSms(Context context, Alert alert) {
         if (alert == null || alert.getParentPhone() == null || alert.getParentPhone().trim().isEmpty()) {

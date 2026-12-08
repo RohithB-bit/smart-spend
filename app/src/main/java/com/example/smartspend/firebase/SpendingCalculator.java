@@ -9,11 +9,6 @@ import com.example.smartspend.models.SpendingLimit;
 import com.example.smartspend.notifications.SmsNotificationManager;
 import com.example.smartspend.utils.DateUtils;
 import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.QuerySnapshot;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class SpendingCalculator {
     private static final String TAG = "SpendingCalculator";

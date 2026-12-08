@@ -1,18 +1,36 @@
 package com.example.smartspend;
 
 import android.app.Application;
+import android.content.IntentFilter;
+import android.provider.Telephony;
+import android.util.Log;
 
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.content.ContextCompat;
 
+import com.example.smartspend.notifications.UpiSmsReceiver;
 import com.google.firebase.FirebaseApp;
 
 public class SmartSpendApplication extends Application {
+    private UpiSmsReceiver upiSmsReceiver;
+
     @Override
     public void onCreate() {
         super.onCreate();
 
         // Keep app in Light Mode so dark text stays readable on white cards
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+
+        // Register UPI SMS receiver dynamically so ColorOS delivers SMS broadcasts
+        try {
+            upiSmsReceiver = new UpiSmsReceiver();
+            IntentFilter filter = new IntentFilter(Telephony.Sms.Intents.SMS_RECEIVED_ACTION);
+            filter.setPriority(IntentFilter.SYSTEM_HIGH_PRIORITY);
+            ContextCompat.registerReceiver(this, upiSmsReceiver, filter, ContextCompat.RECEIVER_EXPORTED);
+            Log.d("UpiSmsReceiver", "Dynamic SMS receiver registered successfully.");
+        } catch (Exception e) {
+            Log.e("UpiSmsReceiver", "Failed to register dynamic SMS receiver", e);
+        }
 
         // FirebaseApp is available after google-services.json is added.
         if (FirebaseApp.initializeApp(this) != null) {
