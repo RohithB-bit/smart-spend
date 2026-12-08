@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette -->
+    <color name="smartspend_primary">#146C5A</color>
+    <color name="smartspend_primary_dark">#0F5145</color>
+    <color name="smartspend_primary_light">#E0F2EE</color>
+    <color name="smartspend_accent">#F1A85B</color>
+    <color name="smartspend_accent_dark">#D98835</color>
+    
+    <!-- Backgrounds & Surfaces -->
+    <color name="smartspend_background">#F4F7F6</color>
+    <color name="smartspend_surface">#FFFFFF</color>
+    <color name="smartspend_card">#FFFFFF</color>
+    <color name="smartspend_divider">#E0E5E3</color>
+    <color name="smartspend_border">#D0D7D5</color>
+
+    <!-- Typography -->
+    <color name="smartspend_text">#20312E</color>
+    <color name="smartspend_text_secondary">#5C6E6B</color>
+    <color name="smartspend_muted">#8D9E9B</color>
+    <color name="smartspend_white">#FFFFFF</color>
+    
+    <!-- Status & Feedback -->
+    <color name="smartspend_success">#2E7D32</color>
+    <color name="smartspend_success_light">#E8F5E9</color>
+    <color name="smartspend_warning">#ED6C02</color>
+    <color name="smartspend_warning_light">#FFF4E5</color>
+    <color name="smartspend_error">#B3261E</color>
+    <color name="smartspend_error_light">#FDF2F2</color>
+    
+    <!-- Expense Categories -->
+    <color name="cat_food">#FF7043</color>
+    <color name="cat_shopping">#AB47BC</color>
+    <color name="cat_travel">#42A5F5</color>
+    <color name="cat_education">#26A69A</color>
+    <color name="cat_entertainment">#FFA726</color>
+    <color name="cat_other">#78909C</color>
+</resources>

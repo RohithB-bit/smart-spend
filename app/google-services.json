@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "436511005987",
+    "project_id": "smartsspend",
+    "storage_bucket": "smartsspend.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:436511005987:android:b3aee7643a83be213a0096",
+        "android_client_info": {
+          "package_name": "com.example.smartsspend"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-JKk22KsMG8lphaHm9UkgSscDxZl8XQY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

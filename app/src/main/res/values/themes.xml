@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SmartSpend" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/smartspend_primary</item>
+        <item name="colorPrimaryContainer">@color/smartspend_primary_dark</item>
+        <item name="colorSecondary">@color/smartspend_accent</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#111827</item>
+        <item name="colorOnSurfaceVariant">#4B5563</item>
+        <item name="android:textColorPrimary">#111827</item>
+        <item name="android:textColorSecondary">#4B5563</item>
+        <item name="android:textColorHint">#6B7280</item>
+        <item name="android:editTextColor">#111827</item>
+        <item name="android:statusBarColor">@color/smartspend_background</item>
+        <item name="android:navigationBarColor">@color/smartspend_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+</resources>
