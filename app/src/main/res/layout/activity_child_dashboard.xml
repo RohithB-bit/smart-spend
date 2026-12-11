@@ -114,6 +114,19 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRequestExtraBudget"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:text="Request Extra Allowance from Parent"
+                android:textAllCaps="false"
+                android:visibility="gone"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/smartspend_primary" />
+
             <!-- Spending Allowance Main Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"

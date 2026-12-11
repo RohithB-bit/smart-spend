@@ -2,7 +2,7 @@ package com.example.smartspend.firebase;
 
 import android.content.Context;
 import android.util.Log;
-
+import com.example.smartspend.utils.BudgetNudgeHelper;
 import com.example.smartspend.models.Alert;
 import com.example.smartspend.models.SpendTransaction;
 import com.example.smartspend.models.SpendingLimit;
@@ -92,6 +92,11 @@ public class SpendingCalculator {
             @Override
             public void onCalculated(double totalSpent, double limitAmount, double remainingOrExcess, boolean isExceeded) {
                 if (!isExceeded) {
+                    boolean isPerTx = SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(limit.getLimitPeriod());
+                    if (!isPerTx && context != null && limitAmount > 0 && (totalSpent / limitAmount) >= 0.80) {
+                        long periodStart = getPeriodStartTime(limit.getLimitPeriod(), System.currentTimeMillis());
+                        BudgetNudgeHelper.show80PercentWarning(context, periodStart, totalSpent, limitAmount, remainingOrExcess);
+                    }
                     if (callback != null) callback.onAlertProcessed(false, "Spending is within approved limit.");
                     return;
                 }

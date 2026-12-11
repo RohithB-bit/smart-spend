@@ -1,13 +1,19 @@
 package com.example.smartspend.activities;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -22,8 +28,11 @@ import com.example.smartspend.models.Category;
 import com.example.smartspend.models.SpendTransaction;
 import com.example.smartspend.models.SpendingLimit;
 import com.example.smartspend.notifications.SmsNotificationManager;
+import com.example.smartspend.utils.BudgetNudgeHelper;
+import com.example.smartspend.utils.DateUtils;
 import com.example.smartspend.utils.PreferenceManager;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
@@ -41,6 +50,7 @@ public class ChildDashboardActivity extends AppCompatActivity {
     private TextView tvCurrentLimitLabel;
     private LinearProgressIndicator spendingProgressBar;
     private MaterialCardView cardAlertBanner;
+    private MaterialButton btnRequestExtraBudget;
     private TextView tvExcessNotice;
     private RecyclerView rvCategorySummary;
     private RecyclerView rvRecentTransactions;
@@ -77,6 +87,7 @@ public class ChildDashboardActivity extends AppCompatActivity {
         tvCurrentLimitLabel = findViewById(R.id.tvCurrentLimitLabel);
         spendingProgressBar = findViewById(R.id.spendingProgressBar);
         cardAlertBanner = findViewById(R.id.cardAlertBanner);
+        btnRequestExtraBudget = findViewById(R.id.btnRequestExtraBudget);
         tvExcessNotice = findViewById(R.id.tvExcessNotice);
         rvCategorySummary = findViewById(R.id.rvCategorySummary);
         rvRecentTransactions = findViewById(R.id.rvRecentTransactions);
@@ -104,6 +115,8 @@ public class ChildDashboardActivity extends AppCompatActivity {
         cardAlertBanner.setOnClickListener(v -> {
             startActivity(new Intent(ChildDashboardActivity.this, SpendingAlertActivity.class));
         });
+
+        btnRequestExtraBudget.setOnClickListener(v -> showRequestBudgetDialog());
     }
 
     @Override
@@ -188,14 +201,35 @@ public class ChildDashboardActivity extends AppCompatActivity {
                 int progress = (limitAmount > 0) ? (int) Math.min(100, (totalSpent / limitAmount) * 100) : 0;
                 spendingProgressBar.setProgress(progress);
 
+                boolean isPerTx = SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(period);
+                boolean isNearLimit = !isExceeded && !isPerTx && limitAmount > 0 && (totalSpent / limitAmount) >= 0.80;
+
                 if (isExceeded) {
                     cardAlertBanner.setVisibility(View.VISIBLE);
+                    btnRequestExtraBudget.setVisibility(View.VISIBLE);
                     tvExcessNotice.setText(String.format("Exceeded by ₹%.2f! Parent alert SMS sent.", remainingOrExcess));
                     tvRemainingAllowance.setText(String.format("- ₹%.2f (Excess)", remainingOrExcess));
                     tvRemainingAllowance.setTextColor(getColor(R.color.smartspend_error));
                     spendingProgressBar.setIndicatorColor(getColor(R.color.smartspend_error));
+                } else if (isNearLimit) {
+                    int amberColor = Color.parseColor("#D97706");
+                    cardAlertBanner.setVisibility(View.VISIBLE);
+                    btnRequestExtraBudget.setVisibility(View.VISIBLE);
+                    tvExcessNotice.setText(String.format("Heads up: 80%%+ of budget used. Only ₹%.2f left.", remainingOrExcess));
+                    tvRemainingAllowance.setText(String.format("₹%.2f (Low)", remainingOrExcess));
+                    tvRemainingAllowance.setTextColor(amberColor);
+                    spendingProgressBar.setIndicatorColor(amberColor);
+
+                    long now = System.currentTimeMillis();
+                    long periodStart = SpendingLimit.PERIOD_WEEKLY.equalsIgnoreCase(period)
+                            ? DateUtils.getStartOfWeek(now)
+                            : (SpendingLimit.PERIOD_MONTHLY.equalsIgnoreCase(period)
+                            ? DateUtils.getStartOfMonth(now)
+                            : DateUtils.getStartOfDay(now));
+                    BudgetNudgeHelper.show80PercentWarning(ChildDashboardActivity.this, periodStart, totalSpent, limitAmount, remainingOrExcess);
                 } else {
                     cardAlertBanner.setVisibility(View.GONE);
+                    btnRequestExtraBudget.setVisibility(View.GONE);
                     tvRemainingAllowance.setText(String.format("₹%.2f", remainingOrExcess));
                     tvRemainingAllowance.setTextColor(getColor(R.color.smartspend_success));
                     spendingProgressBar.setIndicatorColor(getColor(R.color.smartspend_primary));
@@ -207,6 +241,60 @@ public class ChildDashboardActivity extends AppCompatActivity {
                 // Keep default display
             }
         });
+    }
+
+    private void showRequestBudgetDialog() {
+        String parentPhone = prefManager.getParentPhone();
+        if (parentPhone == null || parentPhone.trim().isEmpty()) {
+            Toast.makeText(this, "Parent phone number not configured.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        container.setPadding(pad, pad / 2, pad, 0);
+
+        EditText etAmount = new EditText(this);
+        etAmount.setHint("Extra amount needed (e.g. 300)");
+        etAmount.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        container.addView(etAmount);
+
+        EditText etReason = new EditText(this);
+        etReason.setHint("Reason (e.g. College textbook / Cab)");
+        etReason.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        container.addView(etReason);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Request Extra Allowance")
+                .setMessage("Send an SMS request to your parent (" + parentPhone + ").")
+                .setView(container)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Send Request", (dialog, which) -> {
+                    String amtStr = etAmount.getText().toString().trim();
+                    String reason = etReason.getText().toString().trim();
+                    if (amtStr.isEmpty()) {
+                        Toast.makeText(this, "Please enter an amount.", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    try {
+                        double amount = Double.parseDouble(amtStr);
+                        if (amount <= 0) {
+                            Toast.makeText(this, "Enter a valid amount.", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        boolean sent = BudgetNudgeHelper.sendExtraBudgetRequest(
+                                this, parentPhone, prefManager.getChildName(), amount, reason);
+                        if (sent) {
+                            Toast.makeText(this, "Request SMS sent to parent!", Toast.LENGTH_LONG).show();
+                        } else {
+                            Toast.makeText(this, "Could not send SMS. Check SMS permission.", Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (NumberFormatException e) {
+                        Toast.makeText(this, "Invalid amount.", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .show();
     }
 
     @Override
