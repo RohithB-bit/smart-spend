@@ -29,16 +29,25 @@ public class SpendingCalculator {
         }
 
         long currentTime = System.currentTimeMillis();
-        long periodStart;
-
         String period = limit.getLimitPeriod();
+
         if (SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(period)) {
-            // For per-transaction, get the latest transaction
+            long startOfToday = DateUtils.getStartOfDay(currentTime);
             FirebaseHelper.getInstance().getRecentTransactions(childId, 1, task -> {
                 if (task.isSuccessful() && task.getResult() != null && !task.getResult().isEmpty()) {
-                    DocumentSnapshot doc = task.getResult().getDocuments().get(0);
-                    SpendTransaction tx = doc.toObject(SpendTransaction.class);
-                    double amount = (tx != null) ? tx.getAmount() : 0.0;
+                    SpendTransaction latestTodayTx = null;
+                    long latestTime = -1L;
+
+                    for (DocumentSnapshot doc : task.getResult().getDocuments()) {
+                        SpendTransaction tx = doc.toObject(SpendTransaction.class);
+                        long txTime = extractTimestamp(doc);
+                        if (tx != null && txTime >= startOfToday && txTime > latestTime) {
+                            latestTime = txTime;
+                            latestTodayTx = tx;
+                        }
+                    }
+
+                    double amount = (latestTodayTx != null) ? latestTodayTx.getAmount() : 0.0;
                     boolean exceeded = amount > limit.getLimitAmount();
                     double diff = exceeded ? (amount - limit.getLimitAmount()) : (limit.getLimitAmount() - amount);
                     callback.onCalculated(amount, limit.getLimitAmount(), diff, exceeded);
@@ -47,22 +56,17 @@ public class SpendingCalculator {
                 }
             });
             return;
-        } else if (SpendingLimit.PERIOD_DAILY.equalsIgnoreCase(period)) {
-            periodStart = DateUtils.getStartOfDay(currentTime);
-        } else if (SpendingLimit.PERIOD_WEEKLY.equalsIgnoreCase(period)) {
-            periodStart = DateUtils.getStartOfWeek(currentTime);
-        } else if (SpendingLimit.PERIOD_MONTHLY.equalsIgnoreCase(period)) {
-            periodStart = DateUtils.getStartOfMonth(currentTime);
-        } else {
-            periodStart = DateUtils.getStartOfDay(currentTime);
         }
+
+        long periodStart = getPeriodStartTime(period, currentTime);
 
         FirebaseHelper.getInstance().getTransactionsInDateRange(childId, periodStart, currentTime, task -> {
             if (task.isSuccessful() && task.getResult() != null) {
                 double total = 0.0;
                 for (DocumentSnapshot doc : task.getResult().getDocuments()) {
                     SpendTransaction tx = doc.toObject(SpendTransaction.class);
-                    if (tx != null) {
+                    long txTime = extractTimestamp(doc);
+                    if (tx != null && txTime >= periodStart && txTime <= currentTime) {
                         total += tx.getAmount();
                     }
                 }
@@ -77,8 +81,8 @@ public class SpendingCalculator {
     }
 
     public static void checkAndTriggerAlert(Context context, String childId, String childName, String parentId,
-                                           String parentPhone, SpendingLimit limit,
-                                           OnAlertTriggeredCallback callback) {
+                                            String parentPhone, SpendingLimit limit,
+                                            OnAlertTriggeredCallback callback) {
         if (limit == null || parentPhone == null || parentPhone.isEmpty()) {
             if (callback != null) callback.onAlertProcessed(false, "Invalid limit or parent phone.");
             return;
@@ -92,19 +96,16 @@ public class SpendingCalculator {
                     return;
                 }
 
-                // Check for duplicate alert in the current window to prevent spamming
                 long currentTime = System.currentTimeMillis();
                 long periodStart = SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(limit.getLimitPeriod())
-                        ? (currentTime - 60000) // 1 minute window for per-tx
-                        : DateUtils.getStartOfDay(currentTime);
+                        ? (currentTime - 60000)
+                        : getPeriodStartTime(limit.getLimitPeriod(), currentTime);
 
                 FirebaseHelper.getInstance().checkDuplicateAlert(childId, periodStart, task -> {
                     if (task.isSuccessful() && task.getResult() != null && !task.getResult().isEmpty()) {
-                        // Duplicate alert already recorded in this period
                         Log.d(TAG, "Duplicate alert prevented for child " + childId);
                         if (callback != null) callback.onAlertProcessed(false, "Alert already recorded for this period.");
                     } else {
-                        // Create and record alert in Firestore
                         Alert alert = new Alert(
                                 null,
                                 childId,
@@ -121,7 +122,6 @@ public class SpendingCalculator {
 
                         FirebaseHelper.getInstance().saveAlert(alert, saveTask -> {
                             if (saveTask.isSuccessful()) {
-                                // Invoke direct SMS Notification Manager via SmsManager
                                 SmsNotificationManager.dispatchAlertSms(context, alert);
                                 if (callback != null) callback.onAlertProcessed(true, "SMS alert sent to parent.");
                             } else {
@@ -140,8 +140,24 @@ public class SpendingCalculator {
     }
 
     public static void checkAndTriggerAlert(String childId, String childName, String parentId,
-                                           String parentPhone, SpendingLimit limit,
-                                           OnAlertTriggeredCallback callback) {
+                                            String parentPhone, SpendingLimit limit,
+                                            OnAlertTriggeredCallback callback) {
         checkAndTriggerAlert(null, childId, childName, parentId, parentPhone, limit, callback);
+    }
+
+    private static long getPeriodStartTime(String period, long currentTime) {
+        if (SpendingLimit.PERIOD_WEEKLY.equalsIgnoreCase(period)) {
+            return DateUtils.getStartOfWeek(currentTime);
+        } else if (SpendingLimit.PERIOD_MONTHLY.equalsIgnoreCase(period)) {
+            return DateUtils.getStartOfMonth(currentTime);
+        }
+        return DateUtils.getStartOfDay(currentTime);
+    }
+
+    private static long extractTimestamp(DocumentSnapshot doc) {
+        Long ts = doc.getLong("timestamp");
+        if (ts == null) ts = doc.getLong("createdAt");
+        if (ts == null) ts = doc.getLong("date");
+        return (ts != null) ? ts : 0L;
     }
 }
