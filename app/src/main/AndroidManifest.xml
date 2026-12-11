@@ -76,6 +76,9 @@
         <activity
             android:name=".activities.SpendingAlertActivity"
             android:exported="false" />
+        <activity
+            android:name=".activities.SpendingReportActivity"
+            android:exported="false" />
 
 
 

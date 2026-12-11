@@ -218,7 +218,10 @@ public class ChildDashboardActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.action_alerts) {
+        if (id == R.id.action_reports) {
+            startActivity(new Intent(this, SpendingReportActivity.class));
+            return true;
+        } else if (id == R.id.action_alerts) {
             startActivity(new Intent(this, SpendingAlertActivity.class));
             return true;
         } else if (id == R.id.action_history) {
