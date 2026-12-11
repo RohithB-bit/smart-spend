@@ -152,7 +152,10 @@ public class SpendingReportActivity extends AppCompatActivity {
 
     private void loadTransactions() {
         reportProgressBar.setVisibility(View.VISIBLE);
-        String childId = prefManager.getUserUid();
+        String childId = getIntent().getStringExtra("CHILD_ID");
+        if (childId == null || childId.isEmpty()) {
+            childId = prefManager.getUserUid();
+        }
 
         FirebaseHelper.getInstance().getTransactionsForChild(childId, task -> {
             reportProgressBar.setVisibility(View.GONE);
@@ -415,7 +418,10 @@ public class SpendingReportActivity extends AppCompatActivity {
 
     private void buildShareText(String title, double total, int count, String insight,
                                 List<CategoryTotal> cats, List<MonthBucket> months) {
-        String childName = prefManager.getChildName();
+        String childName = getIntent().getStringExtra("CHILD_NAME");
+        if (childName == null || childName.isEmpty()) {
+            childName = prefManager.getChildName();
+        }
         StringBuilder sb = new StringBuilder();
         sb.append("SmartSpend ").append(title).append("\n");
         if (childName != null && !childName.isEmpty()) {

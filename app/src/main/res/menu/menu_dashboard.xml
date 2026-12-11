@@ -19,4 +19,9 @@
         android:id="@+id/action_reports"
         android:title="Spending Reports"
         app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_parent_dashboard"
+        android:title="Parent Control Panel"
+        app:showAsAction="never" />
 </menu>

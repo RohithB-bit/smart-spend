@@ -70,8 +70,20 @@ public class SpendingAlertActivity extends AppCompatActivity {
 
     private void loadAlertData() {
         progressBar.setVisibility(View.VISIBLE);
-        String childId = prefManager.getUserUid();
-        String parentPhone = prefManager.getParentPhone();
+        String passedChildId = getIntent().getStringExtra("CHILD_ID");
+        String passedParentPhone = getIntent().getStringExtra("PARENT_PHONE");
+
+        String childId = (passedChildId != null && !passedChildId.isEmpty())
+                ? passedChildId : prefManager.getUserUid();
+        String parentPhone = (passedParentPhone != null && !passedParentPhone.isEmpty())
+                ? passedParentPhone : prefManager.getParentPhone();
+
+        if (childId == null || childId.isEmpty()) {
+            progressBar.setVisibility(View.GONE);
+            tvEmptyAlerts.setVisibility(View.VISIBLE);
+            rvAlertHistory.setVisibility(View.GONE);
+            return;
+        }
 
         FirebaseHelper helper = FirebaseHelper.getInstance();
 

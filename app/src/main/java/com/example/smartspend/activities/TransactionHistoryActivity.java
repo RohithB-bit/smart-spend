@@ -106,8 +106,11 @@ public class TransactionHistoryActivity extends AppCompatActivity {
 
     private void loadHistory() {
         progressBar.setVisibility(View.VISIBLE);
-        PreferenceManager pref = new PreferenceManager(this);
-        String childId = pref.getUserUid();
+        String childId = getIntent().getStringExtra("CHILD_ID");
+        if (childId == null || childId.isEmpty()) {
+            PreferenceManager pref = new PreferenceManager(this);
+            childId = pref.getUserUid();
+        }
 
         FirebaseHelper.getInstance().getTransactionsForChild(childId, task -> {
             progressBar.setVisibility(View.GONE);

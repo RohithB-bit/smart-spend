@@ -80,6 +80,10 @@
             android:name=".activities.SpendingReportActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".activities.ParentDashboardActivity"
+            android:exported="false" />
+
 
 
 

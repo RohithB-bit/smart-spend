@@ -86,6 +86,14 @@ public class FirebaseHelper {
                 .addOnCompleteListener(listener);
     }
 
+    public void getChildByParentPhone(String parentPhone, OnCompleteListener<QuerySnapshot> listener) {
+        db.collection(Constants.COLLECTION_USERS)
+                .whereEqualTo("parentPhone", parentPhone)
+                .limit(1)
+                .get()
+                .addOnCompleteListener(listener);
+    }
+
     // --- Spending Limits Collection ---
     public void saveSpendingLimit(SpendingLimit limit, OnCompleteListener<Void> listener) {
         // Document ID is parentPhone or childId

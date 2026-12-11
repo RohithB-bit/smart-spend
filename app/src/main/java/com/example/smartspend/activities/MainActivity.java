@@ -34,6 +34,11 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(MainActivity.this, ParentSetupActivity.class));
         });
 
+        MaterialButton btnParentPortal = findViewById(R.id.btnParentPortal);
+        btnParentPortal.setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, ParentDashboardActivity.class));
+        });
+
         btnChildLogin.setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, ChildLoginActivity.class));
         });
