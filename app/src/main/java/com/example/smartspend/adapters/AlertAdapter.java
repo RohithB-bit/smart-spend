@@ -38,7 +38,7 @@ public class AlertAdapter extends RecyclerView.Adapter<AlertAdapter.ViewHolder> 
         holder.tvActualSpent.setText(String.format("₹%.0f", alert.getActualSpending()));
         holder.tvExcessAmount.setText(String.format("+₹%.0f", alert.getExcessAmount()));
 
-        String statusText = "SMS Alert Sent to " + alert.getParentPhone();
+        String statusText = alert.getAlertType() + " budget alert";
         holder.tvAlertStatus.setText(statusText);
     }
 

@@ -1,27 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item
-        android:id="@+id/action_alerts"
-        android:title="@string/alerts_title"
-        android:icon="@drawable/ic_warning"
-        app:showAsAction="ifRoom" />
-    <item
-        android:id="@+id/action_history"
-        android:title="@string/history_title"
-        app:showAsAction="never" />
-    <item
-        android:id="@+id/action_logout"
-        android:title="Logout"
-        app:showAsAction="never" />
-
-    <item
-        android:id="@+id/action_reports"
-        android:title="Spending Reports"
-        app:showAsAction="never" />
-
-    <item
-        android:id="@+id/action_parent_dashboard"
-        android:title="Parent Control Panel"
-        app:showAsAction="never" />
+    <item android:id="@+id/action_parent_dashboard" android:title="Send parent login OTP" app:showAsAction="never" />
+    <item android:id="@+id/action_logout" android:title="Sign out" app:showAsAction="never" />
 </menu>

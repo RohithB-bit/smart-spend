@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartSpend · Can I cover the group?</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ed;color:#153930;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 20px}header,.flex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ccd7ca;padding-bottom:18px}b{font-weight:700}header b{font-size:21px}small,.label{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700}h1{font:normal clamp(32px,5vw,52px)/1.1 Georgia;margin:32px 0 12px}p{margin:8px 0 16px}button,input{font:inherit;color:inherit;border:1px solid #bacabb;border-radius:9px;background:white;padding:9px 12px}button{cursor:pointer;font-size:14px;font-weight:600}button:hover,button[aria-pressed=true]{background:#d6edbc;border-color:#658863}nav{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0 16px}.grid{display:grid;grid-template-columns:1fr 1.24fr;gap:16px}section{border-radius:18px;background:white;padding:24px}.dark{background:#103c34;color:white}label{display:block;margin:14px 0 6px;font-weight:600;font-size:14px}input{width:100%;font-variant-numeric:tabular-nums}h2{font-size:22px;margin:0 0 12px}strong{color:#d0f69d;font-size:36px;display:block;margin-top:10px;line-height:1.2}.sub{color:#c9ddd4;font-size:14px}.note{color:#476154;font-size:14px;margin:14px 0 0}hr{border:none;border-bottom:1px solid #ffffff40;margin:18px 0}.line{display:flex;justify-content:space-between;gap:12px;margin:9px 0}.line b{white-space:nowrap}#stress{margin:10px 0;color:#ffe2aa}.track{border-radius:8px;height:10px;background:#507168;overflow:hidden;margin:12px 0}.fill{background:#d0f69d;height:100%}footer{margin:18px 0;color:#476154;font-size:14px}@media(max-width:690px){.grid{grid-template-columns:1fr}section{padding:19px}main{padding:18px 12px}}
+</style>
+<main><header><b>SmartSpend</b><small>Offline research demo</small></header>
+<h1>Can I cover the group?</h1>
+<p>Check what happens if nobody pays you back before your next allowance.</p>
+<nav><button>Group lunch</button><button>Enough cash</button><button>Own share too high</button><button>Unequal shares</button></nav>
+<div class="grid"><section><h2>Before you pay</h2><small>Whole rupees · sample data</small>
+<label for="cash">Money available before anyone pays you</label><input id="cash" type="number" min="0">
+<label for="reserve">Food, travel and other essentials until payday</label><input id="reserve" type="number" min="0">
+<label for="own">Your share of this bill</label><input id="own" type="number" min="0">
+<label for="friends">Friends’ shares, separated by commas</label><input id="friends" inputmode="text">
+<label for="already">Already received towards their shares</label><input id="already" type="number" min="0">
+<p class="note">Enter contributions once. Exclude them from the first field. Promises do not count as money received.</p></section>
+<section class="dark" id="out" aria-live="polite"></section></div>
+<footer>Planning only. No payment, account connection, SMS or parent alert. Assumes the reserve covers all other needs through payday. A friend’s share remains your responsibility if they never repay you. Nothing is saved.</footer></main>
+<script id="model">
+function plan(cash,reserve,own,shares,received) {
+ if(!Array.isArray(shares)||shares.length<1||shares.length>12||[cash,reserve,own,received,...shares].some(x=>!Number.isSafeInteger(x)||x<0||x>10000000)||shares.some(x=>!x))return null;
+ const group=shares.reduce((a,b)=>a+b,0), bill=group+own;
+ if(received>group)return null;
+ const after=cash+received-bill, gap=Math.max(0,reserve-after);
+ return {bill,after,gap,remaining:group-received,short:Math.max(0,reserve+own-cash),front:Math.max(0,cash-reserve-own)};
+}
+</script>
+<script>
+const examples=[[1200,600,200,'200, 200, 200, 200',0],[1800,600,200,'200, 200, 200, 200',0],[700,600,200,'200, 200, 200, 200',0],[1300,850,250,'350, 160, 90',150]];
+const fields=Array.from(document.querySelectorAll('input')), buttons=Array.from(document.querySelectorAll('button')), out=document.getElementById('out');
+const money=n=>(n<0?'−':'')+'₹'+Math.abs(n).toLocaleString('en-IN');
+const row=(text,n)=>'<div class="line"><span>'+text+'</span><b>'+money(n)+'</b></div>';
+function render(){
+ const [c,r,o,s,a]=fields.map(el=>el.value.trim());
+ const num=t=>/^\d+$/.test(t)?Number(t):NaN;
+ const m=plan(num(c),num(r),num(o),s.split(',').map(t=>num(t.trim())),num(a));
+ if(!m){out.textContent='Use nonnegative whole rupees up to ₹1 crore per input, 1–12 positive friend shares and contributions no higher than their total.';return}
+ const title=m.short?'Reconsider your share':m.gap?'Collect '+money(m.gap)+' first':'Reserve covered';
+ const detail=m.short?'Even if everyone contributes in full, you would be '+money(m.short)+' short of your reserve. Reduce your share or postpone.':m.gap?'This is the minimum additional amount needed before you pay. Confirm receipt in your payment app.':'Even with no further repayments before payday, your stated essentials remain covered.';
+ out.innerHTML='<small>Before paying '+money(m.bill)+'</small><strong>'+title+'</strong><p>'+detail+'</p><hr>'+row('Your personal share',+o)+row('Friends’ shares still unpaid',m.remaining)+row('Cash after paying the full bill now',m.after)+'<div class="track"><div class="fill" style="width:'+Math.max(0,Math.min(100,+r?100*m.after/+r:m.after>=0?100:0))+'%"></div></div><div class="sub">Cash left compared with your '+money(+r)+' reserve</div><div id="stress"></div><hr><div class="sub">If friends pay late</div>'+row('Most you can cover for friends',Math.min(m.front,m.remaining))+'<div id="try"></div>';
+ if(!m.short&&m.gap){const b=document.createElement('button');b.textContent='Simulate receiving '+money(m.gap);b.onclick=()=>{fields[4].value=String(+a+m.gap);custom()};document.getElementById('try').append(b)}
+}
+function custom(){buttons.forEach(b=>b.setAttribute('aria-pressed','false'));render()}
+fields.forEach(f=>f.oninput=custom);
+buttons.forEach((b,i)=>b.onclick=()=>{fields.forEach((f,k)=>f.value=examples[i][k]);buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});buttons[0].click();
+</script></html>

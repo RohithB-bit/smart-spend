@@ -40,7 +40,7 @@ public class SpendingAlertActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_spending_alert);
+        StudentTabs.show(this, R.layout.activity_spending_alert, R.id.nav_alerts);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -95,7 +95,9 @@ public class SpendingAlertActivity extends AppCompatActivity {
             }
 
             if (limit == null) {
-                limit = new SpendingLimit(childId, parentPhone, childId, 1000.0, SpendingLimit.PERIOD_DAILY, System.currentTimeMillis(), System.currentTimeMillis());
+                progressBar.setVisibility(View.GONE);
+                tvStatusHeader.setText("Budget unavailable. Check connection.");
+                return;
             }
 
             SpendingLimit finalLimit = limit;
@@ -105,13 +107,13 @@ public class SpendingAlertActivity extends AppCompatActivity {
                     tvCurrentLimitStatus.setText(String.format("Approved Limit: ₹%.2f (%s)", limitAmount, finalLimit.getLimitPeriod()));
                     tvCurrentSpendingStatus.setText(String.format("Current Spending: ₹%.2f", totalSpent));
 
-                    if (isExceeded) {
+                    if (isExceeded || totalSpent == limitAmount) {
                         ivStatusIcon.setImageResource(R.drawable.ic_warning);
-                        tvStatusHeader.setText("Warning: Limit Exceeded");
+                        tvStatusHeader.setText(isExceeded ? "Limit exceeded" : "Budget exhausted");
                         tvStatusHeader.setTextColor(getColor(R.color.smartspend_error));
                         tvCurrentExcessStatus.setVisibility(View.VISIBLE);
                         tvCurrentExcessStatus.setText(String.format("Excess Amount: ₹%.2f", remainingOrExcess));
-                        tvCurrentAlertDelivery.setText(String.format("SMS Alert: Sent to +91 %s", parentPhone));
+                        tvCurrentAlertDelivery.setText("Budget alerts are listed below.");
                     } else {
                         ivStatusIcon.setImageResource(R.drawable.ic_check_circle);
                         tvStatusHeader.setText("Status: Within Budget");
@@ -138,6 +140,7 @@ public class SpendingAlertActivity extends AppCompatActivity {
                         Alert a = doc.toObject(Alert.class);
                         if (a != null) alerts.add(a);
                     }
+                    java.util.Collections.sort(alerts, (a, b) -> Long.compare(b.getCreatedAt(), a.getCreatedAt()));
                     alertAdapter.setAlerts(alerts);
                     tvEmptyAlerts.setVisibility(View.GONE);
                     rvAlertHistory.setVisibility(View.VISIBLE);

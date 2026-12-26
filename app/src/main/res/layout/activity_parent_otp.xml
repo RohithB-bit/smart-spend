@@ -4,134 +4,131 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/smartspend_background">
-
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/smartspend_surface"
-        app:elevation="2dp">
-
+        android:background="@color/smartspend_background"
+        app:elevation="0dp"
+        android:stateListAnimator="@null">
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="@string/otp_title"
             app:titleTextColor="@color/smartspend_text"
-            app:navigationIcon="?attr/homeAsUpIndicator" />
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            android:background="@color/smartspend_background"
+            app:navigationIconTint="@color/smartspend_text" />
     </com.google.android.material.appbar.AppBarLayout>
-
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp"
+        android:fillViewport="true"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
-        <ImageView
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:layout_marginTop="32dp"
-            android:src="@drawable/ic_smartspend_logo"
-            android:contentDescription="Phone OTP" />
-
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/otp_title"
-            android:textColor="@color/smartspend_text"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvOtpSubtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Enter the 6-digit verification code sent to your phone"
-            android:textColor="@color/smartspend_text_secondary"
-            android:textSize="14sp"
-            android:gravity="center" />
-
-        <TextView
-            android:id="@+id/tvPhoneNumberDisplay"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="+91 XXXXX XXXXX"
-            android:textColor="@color/smartspend_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <!-- 6-digit OTP Box -->
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilOtp"
-            android:layout_width="240dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:hint="@string/otp_hint"
-            app:boxStrokeColor="@color/smartspend_primary"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusBottomEnd="12dp"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etOtp"
-                android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="24dp">
+            <ImageView
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginTop="32dp"
+                android:src="@drawable/ic_smartspend_logo"
+                android:contentDescription="Phone OTP" />
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:inputType="number"
-                android:maxLength="6"
-                android:gravity="center"
-                android:letterSpacing="0.4"
+                android:layout_marginTop="20dp"
+                android:text="@string/otp_title"
+                android:textColor="@color/smartspend_text"
                 android:textSize="22sp"
                 android:textStyle="bold" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Timer & Resend Button -->
-        <TextView
-            android:id="@+id/tvTimer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Resend OTP in 30s"
-            android:textColor="@color/smartspend_muted"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/tvResendOtp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="@string/btn_resend_otp"
-            android:textColor="@color/smartspend_primary"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:visibility="gone"
-            android:padding="8dp" />
-
-        <!-- Verify Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnVerifyOtp"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="24dp"
-            android:text="@string/btn_verify_otp"
-            android:textColor="@color/smartspend_white"
-            android:backgroundTint="@color/smartspend_primary"
-            app:cornerRadius="12dp"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <ProgressBar
-            android:id="@+id/progressBar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:visibility="gone" />
-    </LinearLayout>
-
+            <TextView
+                android:id="@+id/tvOtpSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Enter the 6-digit verification code sent to your phone"
+                android:textColor="@color/smartspend_text_secondary"
+                android:textSize="14sp"
+                android:gravity="center" />
+            <TextView
+                android:id="@+id/tvPhoneNumberDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="+91 XXXXX XXXXX"
+                android:textColor="@color/smartspend_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+            <!-- 6-digit OTP Box -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilOtp"
+                android:layout_width="240dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:hint="@string/otp_hint"
+                app:boxStrokeColor="@color/smartspend_primary"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusBottomEnd="14dp"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxBackgroundColor="@color/smartspend_surface">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etOtp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLength="6"
+                    android:gravity="center"
+                    android:letterSpacing="0.4"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <!-- Timer & Resend Button -->
+            <TextView
+                android:id="@+id/tvTimer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Resend OTP in 30s"
+                android:textColor="@color/smartspend_muted"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/tvResendOtp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/btn_resend_otp"
+                android:textColor="@color/smartspend_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                android:padding="8dp"
+                android:minHeight="48dp"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackground" />
+            <!-- Verify Button -->
+            <com.google.android.material.button.MaterialButton
+                style="@style/SpendButtonPrimary"
+                android:id="@+id/btnVerifyOtp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/btn_verify_otp"
+                android:textColor="@color/smartspend_white"
+                app:backgroundTint="@color/primary_button" />
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

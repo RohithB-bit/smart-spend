@@ -4,3 +4,10 @@ build/
 **/build/
 local.properties
 *.iml
+
+# Local review drafts, design exports and source archives
+/SmartSpendReview/
+*.apk
+*.aab
+*.jks
+*.keystore

@@ -4,288 +4,175 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/smartspend_background">
-
     <!-- Top App Bar -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/smartspend_surface"
-        app:elevation="2dp">
-
+        android:background="@color/smartspend_background"
+        app:elevation="0dp"
+        android:stateListAnimator="@null">
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="@string/app_name"
-            app:titleTextColor="@color/smartspend_primary"
-            app:titleTextAppearance="@style/TextAppearance.MaterialComponents.Headline6"
-            app:menu="@menu/menu_dashboard" />
+            app:titleTextColor="@color/smartspend_text"
+            app:titleTextAppearance="@style/SpendTitle"
+            android:background="@color/smartspend_background"
+            app:navigationIconTint="@color/smartspend_text"
+            app:logo="@drawable/ic_smartspend_logo"
+            app:titleMarginStart="6dp">
+            <TextView android:id="@+id/tvGreeting" android:layout_width="36dp" android:layout_height="36dp"
+                android:layout_gravity="end|center_vertical" android:background="@drawable/bg_initial"
+                android:gravity="center" android:textStyle="bold" android:textColor="@color/smartspend_primary_dark"/>
+        </com.google.android.material.appbar.MaterialToolbar>
     </com.google.android.material.appbar.AppBarLayout>
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="88dp">
-
-            <!-- Welcome Banner -->
+            android:paddingBottom="20dp">
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="20dp"
-                android:paddingTop="18dp"
-                android:paddingBottom="12dp">
-
-                <TextView
-                    android:id="@+id/tvGreeting"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Hello, Rahul 👋"
-                    android:textColor="@color/smartspend_text"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvSubGreeting"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Here is your spending overview"
-                    android:textColor="@color/smartspend_text_secondary"
-                    android:textSize="13sp" />
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginTop="8dp" android:paddingStart="20dp" android:paddingEnd="14dp">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1.45"
+                    android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:id="@+id/tvLimitPeriodBadge" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="16sp" android:textStyle="bold"
+                        android:textColor="@color/smartspend_text_secondary"/>
+                    <androidx.appcompat.widget.AppCompatTextView android:id="@+id/tvRemainingAllowance"
+                        android:layout_width="match_parent" android:layout_height="72dp"
+                        android:textColor="@color/smartspend_text" android:textStyle="bold"
+                        android:letterSpacing="-0.045" android:maxLines="1" android:gravity="center_vertical"
+                        app:autoSizeTextType="uniform" app:autoSizeMinTextSize="13sp"
+                        app:autoSizeMaxTextSize="54sp" app:autoSizeStepGranularity="1sp"/>
+                    <TextView android:id="@+id/tvCurrentLimit" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:textSize="15sp"
+                        android:textColor="@color/smartspend_text_secondary"/>
+                </LinearLayout>
+                <ImageView android:id="@+id/finn" android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="148dp" android:scaleType="fitCenter" android:src="@drawable/finn_idle"
+                    android:importantForAccessibility="no"/>
             </LinearLayout>
-
-            <!-- Alert Exceeded Banner (Hidden by default, shown if spending > limit) -->
+            <LinearLayout android:id="@+id/meterGroup" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:layout_marginStart="20dp" android:layout_marginEnd="20dp"
+                android:visibility="gone" android:layout_marginBottom="14dp">
+                <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="26dp">
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/spendingProgressBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+                        app:indicatorColor="@color/meter_fill" app:trackColor="@color/meter_track"
+                        app:trackCornerRadius="7dp" app:trackThickness="14dp" />
+                    <View android:id="@+id/threshold" android:layout_width="14dp" android:layout_height="14dp"
+                        app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.813" app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" android:background="@drawable/threshold_dot"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                    <TextView android:id="@+id/tvTotalSpent" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:textStyle="bold" android:textSize="14sp" android:textColor="@color/smartspend_text"/>
+                    <TextView android:id="@+id/tvBudgetPercent" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:textSize="13sp" android:textStyle="bold"
+                        android:textColor="@color/smartspend_primary" android:layout_marginStart="5dp" android:layout_marginEnd="5dp"/>
+                    <TextView android:id="@+id/alertAt" android:layout_width="0dp" android:layout_weight="1"
+                        android:layout_height="wrap_content" android:textSize="14sp" android:gravity="end"
+                        android:textColor="@color/smartspend_text_secondary" android:text="@string/alert_at"/>
+                </LinearLayout>
+            </LinearLayout>
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardAlertBanner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="4dp"
                 android:visibility="gone"
-                app:cardCornerRadius="12dp"
+                app:cardCornerRadius="18dp"
                 app:cardBackgroundColor="@color/smartspend_warning_light"
-                app:strokeColor="@color/smartspend_warning"
-                app:strokeWidth="1.5dp">
-
+                app:strokeColor="@color/smartspend_warning_light"
+                app:strokeWidth="1dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                app:cardElevation="0dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     android:padding="12dp"
                     android:gravity="center_vertical">
-
                     <ImageView
                         android:layout_width="28dp"
                         android:layout_height="28dp"
+                        android:id="@+id/budgetStatusIcon"
                         android:src="@drawable/ic_warning"
                         android:contentDescription="Alert Warning" />
-
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
                         android:layout_marginStart="10dp">
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Spending Limit Exceeded!"
+                            android:id="@+id/budgetStatusTitle"
+                            android:text="@string/near_budget"
                             android:textColor="@color/smartspend_warning"
                             android:textSize="14sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:id="@+id/tvExcessNotice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Parent alert SMS has been triggered."
+                            android:text="Check your remaining budget."
                             android:textColor="@color/smartspend_text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRequestExtraBudget"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
-                android:text="Request Extra Allowance from Parent"
-                android:textAllCaps="false"
-                android:visibility="gone"
-                app:cornerRadius="12dp"
-                app:strokeColor="@color/smartspend_primary" />
-
-            <!-- Spending Allowance Main Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginBottom="20dp"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
-                app:strokeColor="@color/smartspend_divider"
-                app:strokeWidth="1dp"
-                app:cardBackgroundColor="@color/smartspend_surface">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <TextView
-                        android:id="@+id/tvLimitPeriodBadge"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Daily Budget"
-                        android:textColor="@color/smartspend_primary"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:background="@drawable/bg_chip_unselected"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="4dp" />
-
-                    <!-- Total Spent Big Number -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="Total Spent"
-                        android:textColor="@color/smartspend_text_secondary"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/tvTotalSpent"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="₹0.00"
-                        android:textColor="@color/smartspend_text"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
-
-                    <!-- Progress Bar -->
-                    <com.google.android.material.progressindicator.LinearProgressIndicator
-                        android:id="@+id/spendingProgressBar"
-                        android:layout_width="match_parent"
-                        android:layout_height="10dp"
-                        android:layout_marginTop="14dp"
-                        android:layout_marginBottom="8dp"
-                        android:progress="0"
-                        app:trackColor="@color/smartspend_background"
-                        app:trackCornerRadius="5dp"
-                        app:indicatorColor="@color/smartspend_primary" />
-
-                    <!-- Remaining & Limit Row -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:layout_marginTop="4dp">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/dashboard_remaining"
-                                android:textColor="@color/smartspend_text_secondary"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/tvRemainingAllowance"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="₹1,000.00"
-                                android:textColor="@color/smartspend_success"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:gravity="end">
-
-                            <TextView
-                                android:id="@+id/tvCurrentLimitLabel"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Limit"
-                                android:textColor="@color/smartspend_text_secondary"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/tvCurrentLimit"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="₹1,000.00"
-                                android:textColor="@color/smartspend_text"
-                                android:textSize="16sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Category Spending Overview -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingHorizontal="20dp"
-                android:layout_marginBottom="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/spending_by_category"
-                    android:textColor="@color/smartspend_text"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:layout_marginBottom="10dp" />
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvCategorySummary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:layout_marginBottom="12dp"
+                android:paddingStart="20dp" android:paddingEnd="20dp" android:baselineAligned="false">
+                <com.google.android.material.button.MaterialButton android:id="@+id/fabAddTransaction"
+                    style="@style/SpendButtonPrimary" android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="wrap_content" android:layout_marginEnd="5dp"
+                    android:paddingStart="4dp" android:paddingEnd="4dp" android:textSize="14sp"
+                    android:text="@string/btn_add_transaction" app:icon="@drawable/ic_plus"
+                    app:iconGravity="textStart" app:iconSize="19dp" app:iconPadding="5dp"
+                    app:iconTint="@color/smartspend_white" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnRequestExtraBudget"
+                    style="@style/SpendButtonPrimary" android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="wrap_content" android:layout_marginStart="5dp"
+                    android:paddingStart="4dp" android:paddingEnd="4dp" android:textSize="14sp"
+                    android:text="@string/request_money" app:icon="@drawable/ic_transfer"
+                    app:iconGravity="textStart" app:iconSize="19dp" app:iconPadding="5dp"
+                    app:backgroundTint="@color/smartspend_primary_light" android:textColor="@color/smartspend_primary_dark"
+                    app:iconTint="@color/smartspend_primary_dark" />
             </LinearLayout>
-
             <!-- Recent Transactions Section -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="20dp"
-                android:layout_marginBottom="8dp">
-
+                android:layout_marginBottom="8dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/recent_transactions_header"
                     android:textColor="@color/smartspend_text"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="-0.02" />
                 <TextView
                     android:id="@+id/tvViewAllHistory"
                     android:layout_width="wrap_content"
@@ -294,28 +181,56 @@
                     android:textColor="@color/smartspend_primary"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    android:padding="4dp" />
+                    android:padding="4dp"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:background="?attr/selectableItemBackground" />
             </LinearLayout>
-
             <!-- Recent Transactions List -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvRecentTransactions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false" />
-
             <!-- Empty State Text -->
             <TextView
                 android:id="@+id/tvEmptyRecent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/no_recent_transactions"
-                android:textColor="@color/smartspend_muted"
+                android:drawableTop="@drawable/art_pocket_small"
+                android:drawablePadding="6dp"
+                android:textColor="@color/smartspend_text_secondary"
                 android:textSize="14sp"
                 android:gravity="center"
                 android:padding="24dp"
-                android:visibility="gone" />
-
+                android:visibility="gone"
+                android:background="@drawable/bg_rounded_card"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp" />
+            <!-- Category Spending Overview -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="22dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/spending_by_category"
+                    android:textColor="@color/smartspend_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="10dp"
+                    android:letterSpacing="-0.02" />
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCategorySummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+            </LinearLayout>
             <ProgressBar
                 android:id="@+id/progressBar"
                 android:layout_width="wrap_content"
@@ -325,19 +240,4 @@
                 android:visibility="gone" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <!-- Floating Action Button to Add Transaction -->
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fabAddTransaction"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="20dp"
-        android:text="@string/btn_add_transaction"
-        android:textColor="@color/smartspend_white"
-        android:backgroundTint="@color/smartspend_primary"
-        app:elevation="4dp"
-        app:icon="@drawable/ic_food"
-        app:iconTint="@color/smartspend_white" />
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

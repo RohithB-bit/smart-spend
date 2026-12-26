@@ -4,42 +4,39 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="6dp"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="2dp"
-    app:strokeColor="@color/smartspend_warning"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/smartspend_divider"
     app:strokeWidth="1dp"
-    app:cardBackgroundColor="@color/smartspend_surface">
-
+    app:cardBackgroundColor="@color/smartspend_surface"
+    android:layout_marginStart="16dp"
+    android:layout_marginEnd="16dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="14dp">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical">
-
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_warning"
                 android:contentDescription="Alert Icon" />
-
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
-                android:text="Spending Limit Exceeded"
-                android:textColor="@color/smartspend_warning"
-                android:textSize="15sp"
+                android:text="Budget alert"
+                android:textColor="@color/smartspend_text"
+                android:textSize="17sp"
                 android:textStyle="bold" />
-
             <TextView
                 android:id="@+id/tvAlertDate"
                 android:layout_width="wrap_content"
@@ -48,32 +45,28 @@
                 android:textColor="@color/smartspend_muted"
                 android:textSize="12sp" />
         </LinearLayout>
-
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="@color/smartspend_divider"
-            android:layout_marginVertical="10dp" />
-
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp" />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:weightSum="3">
-
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Limit"
                     android:textColor="@color/smartspend_text_secondary"
                     android:textSize="11sp" />
-
                 <TextView
                     android:id="@+id/tvLimitAmount"
                     android:layout_width="wrap_content"
@@ -83,20 +76,17 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
-
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Spent"
                     android:textColor="@color/smartspend_text_secondary"
                     android:textSize="11sp" />
-
                 <TextView
                     android:id="@+id/tvActualSpent"
                     android:layout_width="wrap_content"
@@ -106,20 +96,17 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
-
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical">
-
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Excess"
                     android:textColor="@color/smartspend_text_secondary"
                     android:textSize="11sp" />
-
                 <TextView
                     android:id="@+id/tvExcessAmount"
                     android:layout_width="wrap_content"
@@ -130,13 +117,12 @@
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
-
         <TextView
             android:id="@+id/tvAlertStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="SMS Sent to Parent"
+            android:text=""
             android:textColor="@color/smartspend_success"
             android:textSize="12sp"
             android:textStyle="italic" />

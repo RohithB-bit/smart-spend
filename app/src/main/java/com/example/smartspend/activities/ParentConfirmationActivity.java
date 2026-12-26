@@ -31,9 +31,10 @@ public class ParentConfirmationActivity extends AppCompatActivity {
         tvSummaryPhone.setText(getString(R.string.summary_phone, "+91 " + (phone != null ? phone : "")));
         tvSummaryLimit.setText(getString(R.string.summary_limit, String.format("%.2f", limit), (period != null ? period : "Daily")));
 
+        btnDone.setText("Register student on this phone");
         btnDone.setOnClickListener(v -> {
-            Intent intent = new Intent(ParentConfirmationActivity.this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            Intent intent = new Intent(this, ChildRegistrationActivity.class);
+            intent.putExtra(Constants.EXTRA_PARENT_PHONE, phone);
             startActivity(intent);
             finish();
         });

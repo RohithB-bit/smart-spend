@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="204dp" android:height="204dp" android:viewportWidth="200" android:viewportHeight="200">
+    <path android:fillColor="@color/art_back" android:pathData="M15,103A85,85 0,1 0,185 103A85,85 0,1 0,15 103" />
+    <path android:fillColor="@color/art_shadow" android:pathData="M37,164Q100,151 166,164Q179,174 100,175Q22,174 37,164" />
+    <path android:fillColor="#113828" android:pathData="M34,80Q33,68 44,65L136,47Q149,44 151,58L160,125L40,138Z" />
+    <path android:fillColor="#1BC6A0" android:pathData="M45,77L64,22Q66,16 73,18L149,44L127,105Z" />
+    <path android:fillColor="#9AF8DC" android:pathData="M54,72L70,28L138,51L120,99Z" />
+    <path android:fillColor="#39D2B0" android:pathData="M87,58a14,14 0,1 0,28 0a14,14 0,1 0,-28 0" />
+    <path android:fillColor="#113828" android:pathData="M35,79Q36,74 46,75L153,81Q164,82 163,94L158,152Q157,165 144,164L43,158Q30,157 31,144Z" />
+    <path android:fillColor="#238252" android:pathData="M34,77Q38,82 47,82L153,88Q159,88 158,97L154,147Q153,157 145,157L43,152Q35,151 35,143Z" />
+    <path android:fillColor="#125536" android:pathData="M154,109L134,108A14,14 0,0 0,132 136L154,137Z" />
+    <path android:fillColor="#81F5D6" android:pathData="M163,106L135,104A13,13 0,0 0,133 130L162,132Q166,132 166,128L167,110Q167,106 163,106" />
+    <path android:fillColor="#113828" android:pathData="M131,117a4,4 0,1 0,8 0a4,4 0,1 0,-8 0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M62,104L65,112L74,116L65,119L62,128L59,119L50,116L59,112Z" />
+    <path android:fillColor="#F28A19" android:pathData="M130,44a25,25 0,1 0,50 0a25,25 0,1 0,-50 0" />
+    <path android:fillColor="#FFCB44" android:pathData="M130,40a25,25 0,1 0,50 0a25,25 0,1 0,-50 0" />
+    <path android:fillColor="#113828" android:pathData="M145,28H166V32H158Q160,34 160,36H166V39H160Q159,46 151,46L162,56H155L144,45V42H150Q155,42 155,39H145V36H155Q154,32 149,32H145Z" />
+    <path android:fillColor="#238252" android:pathData="M32,27L35,38L46,41L35,44L32,55L29,44L18,41L29,38ZM182,141L184,148L191,150L184,152L182,159L180,152L173,150L180,148Z" />
+</vector>

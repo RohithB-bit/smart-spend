@@ -173,18 +173,22 @@ public class AddTransactionActivity extends AppCompatActivity {
                     }
 
                     if (limit == null) {
-                        limit = new SpendingLimit(childId, parentPhone, childId, 1000.0, SpendingLimit.PERIOD_DAILY, System.currentTimeMillis(), System.currentTimeMillis());
+                        Toast.makeText(this, "Saved, but the budget was unavailable. No SMS sent.", Toast.LENGTH_LONG).show();
+                        setResult(RESULT_OK);
+                        finish();
+                        return;
                     }
 
                     // 3. Trigger alert check and automatic SMS + local notification if exceeded
                     SpendingCalculator.checkAndTriggerAlert(getApplicationContext(), childId, childName, parentId, parentPhone, limit, (sent, message) -> {
                         progressBar.setVisibility(View.GONE);
                         btnSaveTransaction.setEnabled(true);
-                        if (sent) {
+                        if (sent || (!"Already alerted.".equals(message) && !"Below 80%.".equals(message))) {
                             Toast.makeText(getApplicationContext(), "Transaction saved! " + message, Toast.LENGTH_LONG).show();
                         } else {
                             Toast.makeText(getApplicationContext(), "Transaction saved successfully!", Toast.LENGTH_SHORT).show();
                         }
+                        setResult(RESULT_OK);
                         finish();
                     });
                 });

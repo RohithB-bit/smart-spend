@@ -50,23 +50,34 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
         holder.tvName.setText(cat.getName());
         holder.ivIcon.setImageResource(cat.getIconResId());
 
-        boolean isSelected = (position == selectedPosition);
+        // Dashboard tiles navigate. Only the expense picker retains a selection.
+        boolean isSelected = listener == null && position == selectedPosition;
+        holder.itemView.setSelected(isSelected);
         if (isSelected) {
             holder.flIconBg.setBackgroundResource(R.drawable.bg_chip_selected);
             holder.ivIcon.setColorFilter(ContextCompat.getColor(holder.itemView.getContext(), R.color.smartspend_white));
             holder.tvName.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.smartspend_primary));
         } else {
-            holder.flIconBg.setBackgroundResource(R.drawable.bg_chip_unselected);
+            int color = ContextCompat.getColor(holder.itemView.getContext(), cat.getColorResId());
+            android.graphics.drawable.GradientDrawable circle = new android.graphics.drawable.GradientDrawable();
+            circle.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            circle.setColor(androidx.core.graphics.ColorUtils.setAlphaComponent(color, 30));
+            holder.flIconBg.setBackground(circle);
             holder.ivIcon.setColorFilter(ContextCompat.getColor(holder.itemView.getContext(), cat.getColorResId()));
             holder.tvName.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.smartspend_text));
         }
 
         holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onCategorySelected(cat);
+                return;
+            }
+            int pos = holder.getAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION || pos == selectedPosition) return;
             int prevPos = selectedPosition;
-            selectedPosition = holder.getAdapterPosition();
+            selectedPosition = pos;
             notifyItemChanged(prevPos);
             notifyItemChanged(selectedPosition);
-            if (listener != null) listener.onCategorySelected(cat);
         });
     }
 

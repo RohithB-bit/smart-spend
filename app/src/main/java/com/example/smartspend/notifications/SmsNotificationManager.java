@@ -39,15 +39,12 @@ public class SmsNotificationManager {
     private static boolean isReceiverRegistered = false;
 
     public static String buildSmsMessage(String childName, double limitAmount, double actualSpending, double excessAmount) {
-        String safeName = (childName != null && !childName.trim().isEmpty()) ? childName.trim() : "Child";
-        return String.format(
-                Locale.US,
-                "SMARTSPEND ALERT: %s exceeded limit. Limit: Rs.%.0f, Spent: Rs.%.0f, Excess: Rs.%.0f. - SmartSpend",
-                safeName,
-                limitAmount,
-                actualSpending,
-                excessAmount
-        );
+        String name = childName == null ? "" : childName.replaceAll("[^a-zA-Z0-9 ]", "").trim();
+        if (name.isEmpty()) name = "Student";
+        String level = Math.round(actualSpending * 100) >= Math.round(limitAmount * 100)
+                ? "100% used. Budget exhausted." : "80% threshold reached.";
+        return String.format(Locale.US, "SmartSpend: %s - %s Spent Rs.%.2f of Rs.%.2f.",
+                name.substring(0, Math.min(24, name.length())), level, actualSpending, limitAmount);
     }
 
     public static boolean hasSmsPermission(Context context) {
@@ -103,11 +100,6 @@ public class SmsNotificationManager {
         );
 
         Context appContext = context != null ? context.getApplicationContext() : null;
-
-        // 1. Always show a visible Android status-bar notification
-        if (appContext != null) {
-            showLocalNotification(appContext, messageBody);
-        }
 
         String destination = alert.getParentPhone().replaceAll("[\\s-]", "");
 
@@ -172,7 +164,7 @@ public class SmsNotificationManager {
         }
     }
 
-    private static void showLocalNotification(Context context, String messageBody) {
+    public static void showLocalNotification(Context context, String messageBody) {
         if (!hasNotificationPermission(context)) {
             Log.w(TAG, "POST_NOTIFICATIONS permission not granted; local notification skipped.");
             return;
@@ -193,13 +185,13 @@ public class SmsNotificationManager {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_warning)
-                .setContentTitle("SmartSpend Limit Exceeded!")
+                .setContentTitle("SmartSpend budget alert")
                 .setContentText(messageBody)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(messageBody))
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(true);
 
-        manager.notify((int) (System.currentTimeMillis() & 0xfffffff), builder.build());
+        manager.notify(8080, builder.build());
     }
 
     private static void showToast(Context context, String text) {

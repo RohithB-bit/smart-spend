@@ -4,34 +4,33 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/smartspend_background">
-
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/smartspend_surface"
-        app:elevation="2dp">
-
+        android:background="@color/smartspend_background"
+        app:elevation="0dp"
+        android:stateListAnimator="@null">
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="@string/parent_setup_title"
             app:titleTextColor="@color/smartspend_text"
-            app:navigationIcon="?attr/homeAsUpIndicator" />
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            android:background="@color/smartspend_background"
+            app:navigationIconTint="@color/smartspend_text" />
     </com.google.android.material.appbar.AppBarLayout>
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="20dp">
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -39,33 +38,29 @@
                 android:textColor="@color/smartspend_text_secondary"
                 android:textSize="14sp"
                 android:layout_marginBottom="18dp" />
-
             <!-- Parent Information Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
                 app:strokeColor="@color/smartspend_divider"
                 app:strokeWidth="1dp"
                 app:cardBackgroundColor="@color/smartspend_surface">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Parent Contact Information"
-                        android:textColor="@color/smartspend_primary"
-                        android:textSize="15sp"
+                        android:text="Your details"
+                        android:textColor="@color/smartspend_text"
+                        android:textSize="17sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="12dp" />
-
                     <!-- Parent Name -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilParentName"
@@ -74,12 +69,12 @@
                         android:layout_marginBottom="12dp"
                         android:hint="@string/parent_name_hint"
                         app:boxStrokeColor="@color/smartspend_primary"
-                        app:boxCornerRadiusTopStart="10dp"
-                        app:boxCornerRadiusTopEnd="10dp"
-                        app:boxCornerRadiusBottomStart="10dp"
-                        app:boxCornerRadiusBottomEnd="10dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        app:boxBackgroundColor="@color/smartspend_surface">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etParentName"
                             android:layout_width="match_parent"
@@ -87,7 +82,6 @@
                             android:inputType="textPersonName"
                             android:maxLines="1" />
                     </com.google.android.material.textfield.TextInputLayout>
-
                     <!-- Parent Phone -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilParentPhone"
@@ -97,12 +91,12 @@
                         android:hint="@string/parent_phone_hint"
                         app:prefixText="+91 "
                         app:boxStrokeColor="@color/smartspend_primary"
-                        app:boxCornerRadiusTopStart="10dp"
-                        app:boxCornerRadiusTopEnd="10dp"
-                        app:boxCornerRadiusBottomStart="10dp"
-                        app:boxCornerRadiusBottomEnd="10dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        app:boxBackgroundColor="@color/smartspend_surface">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etParentPhone"
                             android:layout_width="match_parent"
@@ -111,7 +105,6 @@
                             android:maxLength="10"
                             android:maxLines="1" />
                     </com.google.android.material.textfield.TextInputLayout>
-
                     <!-- Phone Verification Row -->
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -119,19 +112,16 @@
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
                         android:layout_marginBottom="14dp">
-
                         <com.google.android.material.button.MaterialButton
+                            style="@style/SpendButtonPrimary"
                             android:id="@+id/btnVerifyPhone"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/btn_verify_phone"
-                            android:textSize="12sp"
-                            android:backgroundTint="@color/smartspend_surface"
+                            app:backgroundTint="@color/smartspend_surface"
                             android:textColor="@color/smartspend_primary"
                             app:strokeColor="@color/smartspend_primary"
-                            app:strokeWidth="1dp"
-                            app:cornerRadius="8dp" />
-
+                            app:strokeWidth="1dp" />
                         <TextView
                             android:id="@+id/tvVerificationStatus"
                             android:layout_width="wrap_content"
@@ -142,7 +132,6 @@
                             android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
-
                     <!-- Parent Email -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilParentEmail"
@@ -150,12 +139,12 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/parent_email_hint"
                         app:boxStrokeColor="@color/smartspend_primary"
-                        app:boxCornerRadiusTopStart="10dp"
-                        app:boxCornerRadiusTopEnd="10dp"
-                        app:boxCornerRadiusBottomStart="10dp"
-                        app:boxCornerRadiusBottomEnd="10dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        app:boxBackgroundColor="@color/smartspend_surface">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etParentEmail"
                             android:layout_width="match_parent"
@@ -165,48 +154,44 @@
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <!-- Spending Limit Configuration Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
                 app:strokeColor="@color/smartspend_divider"
                 app:strokeWidth="1dp"
                 app:cardBackgroundColor="@color/smartspend_surface">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Spending Limit Configuration"
-                        android:textColor="@color/smartspend_primary"
-                        android:textSize="15sp"
+                        android:text="Set a budget"
+                        android:textColor="@color/smartspend_text"
+                        android:textSize="17sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="12dp" />
-
                     <!-- Spending Limit Amount -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilLimitAmount"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="16dp"
-                        android:hint="@string/spending_limit_hint"
+                        android:hint="Spending limit"
                         app:prefixText="₹ "
                         app:boxStrokeColor="@color/smartspend_primary"
-                        app:boxCornerRadiusTopStart="10dp"
-                        app:boxCornerRadiusTopEnd="10dp"
-                        app:boxCornerRadiusBottomStart="10dp"
-                        app:boxCornerRadiusBottomEnd="10dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        app:boxBackgroundColor="@color/smartspend_surface">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etLimitAmount"
                             android:layout_width="match_parent"
@@ -214,7 +199,6 @@
                             android:inputType="numberDecimal"
                             android:maxLines="1" />
                     </com.google.android.material.textfield.TextInputLayout>
-
                     <!-- Limit Period Selection -->
                     <TextView
                         android:layout_width="wrap_content"
@@ -224,21 +208,20 @@
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:layout_marginBottom="6dp" />
-
                     <RadioGroup
                         android:id="@+id/rgLimitPeriod"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">
-
                         <RadioButton
                             android:id="@+id/rbPerTx"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/period_per_tx"
                             android:textColor="@color/smartspend_text"
-                            android:textSize="14sp" />
-
+                            android:textSize="14sp"
+                            android:minHeight="48dp"
+                            android:buttonTint="@color/smartspend_primary" />
                         <RadioButton
                             android:id="@+id/rbDaily"
                             android:layout_width="wrap_content"
@@ -246,39 +229,39 @@
                             android:text="@string/period_daily"
                             android:textColor="@color/smartspend_text"
                             android:textSize="14sp"
-                            android:checked="true" />
-
+                            android:checked="true"
+                            android:minHeight="48dp"
+                            android:buttonTint="@color/smartspend_primary" />
                         <RadioButton
                             android:id="@+id/rbWeekly"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/period_weekly"
                             android:textColor="@color/smartspend_text"
-                            android:textSize="14sp" />
-
+                            android:textSize="14sp"
+                            android:minHeight="48dp"
+                            android:buttonTint="@color/smartspend_primary" />
                         <RadioButton
                             android:id="@+id/rbMonthly"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/period_monthly"
                             android:textColor="@color/smartspend_text"
-                            android:textSize="14sp" />
+                            android:textSize="14sp"
+                            android:minHeight="48dp"
+                            android:buttonTint="@color/smartspend_primary" />
                     </RadioGroup>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <!-- Save Setup Button -->
             <com.google.android.material.button.MaterialButton
+                style="@style/SpendButtonPrimary"
                 android:id="@+id/btnSaveSetup"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="wrap_content"
                 android:text="@string/btn_save_setup"
                 android:textColor="@color/smartspend_white"
-                android:backgroundTint="@color/smartspend_primary"
-                app:cornerRadius="12dp"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
+                app:backgroundTint="@color/primary_button" />
             <!-- Progress Indicator -->
             <ProgressBar
                 android:id="@+id/progressBar"
@@ -289,5 +272,4 @@
                 android:visibility="gone" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

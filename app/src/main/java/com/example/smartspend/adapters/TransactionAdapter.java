@@ -14,6 +14,7 @@ import com.example.smartspend.R;
 import com.example.smartspend.models.Category;
 import com.example.smartspend.models.SpendTransaction;
 import com.example.smartspend.utils.DateUtils;
+import com.example.smartspend.utils.DashboardMoney;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,12 +22,18 @@ import java.util.List;
 public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.ViewHolder> {
     private List<SpendTransaction> transactionList = new ArrayList<>();
     private final OnItemClickListener listener;
+    private final boolean compact;
 
     public interface OnItemClickListener {
         void onItemClick(SpendTransaction transaction);
     }
 
     public TransactionAdapter(OnItemClickListener listener) {
+        this(listener, false);
+    }
+
+    public TransactionAdapter(OnItemClickListener listener, boolean compact) {
+        this.compact = compact;
         this.listener = listener;
     }
 
@@ -45,16 +52,33 @@ public class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         SpendTransaction tx = transactionList.get(position);
-        holder.tvCategory.setText(tx.getCategory());
-        holder.tvDescription.setText(tx.getDescription() != null && !tx.getDescription().isEmpty() ? tx.getDescription() : tx.getCategory());
-        holder.tvDateTime.setText(DateUtils.formatDateTime(tx.getTransactionDate()));
-        holder.tvAmount.setText(String.format("- ₹%.2f", tx.getAmount()));
+        String note = tx.getDescription() == null ? "" : tx.getDescription().trim();
+        String category = tx.getCategory();
+        holder.tvCategory.setText(note.isEmpty() ? category : note);
+        holder.tvDescription.setText(category);
+        holder.tvDescription.setVisibility(compact || note.isEmpty() || note.equalsIgnoreCase(category) ? View.GONE : View.VISIBLE);
+        holder.tvCategory.setContentDescription(note.isEmpty() ? category : note + ", " + category);
+        long when = tx.getTransactionDate();
+        long today = DateUtils.getStartOfDay(System.currentTimeMillis());
+        java.util.Calendar yesterday = java.util.Calendar.getInstance();
+        yesterday.setTimeInMillis(today);
+        yesterday.add(java.util.Calendar.DATE, -1);
+        long day = DateUtils.getStartOfDay(when);
+        String date = day == today ? "Today" : day == yesterday.getTimeInMillis() ? "Yesterday" : DateUtils.formatDate(when);
+        holder.tvDateTime.setText(date + ", " + DateUtils.formatTime(when));
+        holder.tvAmount.setText(DashboardMoney.format(-tx.getAmount()));
 
-        int iconRes = Category.getCategoryIcon(tx.getCategory());
-        int colorRes = Category.getCategoryColor(tx.getCategory());
-
-        holder.ivCategoryIcon.setImageResource(iconRes);
-        holder.ivCategoryIcon.setColorFilter(ContextCompat.getColor(holder.itemView.getContext(), colorRes));
+        int icon = Category.getCategoryIcon(category);
+        int art = icon == R.drawable.ic_food ? R.drawable.clay_food
+                : icon == R.drawable.ic_shopping ? R.drawable.clay_shopping
+                : icon == R.drawable.ic_education ? R.drawable.clay_education
+                : icon == R.drawable.ic_travel ? R.drawable.clay_travel
+                : icon == R.drawable.ic_entertainment ? R.drawable.clay_entertainment : icon;
+        if (note.toLowerCase(java.util.Locale.ROOT).contains("print shop")) art = R.drawable.clay_printer;
+        holder.ivCategoryIcon.setImageResource(art);
+        holder.ivCategoryIcon.clearColorFilter();
+        if (art == icon) holder.ivCategoryIcon.setColorFilter(ContextCompat.getColor(
+                holder.itemView.getContext(), Category.getCategoryColor(category)));
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) listener.onItemClick(tx);

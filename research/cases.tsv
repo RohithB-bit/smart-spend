@@ -1,0 +1,15 @@
+# id	initial_spent	first_sms	second_sms	actual_total_new_spending
+repeat50	50	Rs.6 debited via UPI Ref 111	Rs.6 debited via UPI Ref 111	6
+distinct50	50	Rs.6 debited via UPI Ref 111	Rs.6 debited via UPI Ref 222	12
+unknown_repeat50	50	Rs.6 debited via UPI	Rs.6 debited via UPI	6
+unknown_distinct50	50	Rs.6 debited via UPI	Rs.6 debited via UPI	12
+repeat70	70	Rs.6 debited via UPI Ref 111	Rs.6 debited via UPI Ref 111	6
+distinct70	70	Rs.6 debited via UPI Ref 111	Rs.6 debited via UPI Ref 222	12
+unknown_repeat70	70	Rs.6 debited via UPI	Rs.6 debited via UPI	6
+unknown_distinct70	70	Rs.6 debited via UPI	Rs.6 debited via UPI	12
+repeat90	90	Rs.6 debited via UPI Ref 111	Rs.6 debited via UPI Ref 111	6
+distinct90	90	Rs.6 debited via UPI Ref 111	Rs.6 debited via UPI Ref 222	12
+unknown_repeat90	90	Rs.6 debited via UPI	Rs.6 debited via UPI	6
+unknown_distinct90	90	Rs.6 debited via UPI	Rs.6 debited via UPI	12
+balance_first	70	Rs.6 debited via UPI Ref 111	Available balance Rs.18. Account debited Rs.2 via UPI Ref 222	8
+failed_payment	90	Rs.6 debited via UPI Ref 111	UPI payment Rs.8 failed. Account not debited.	6

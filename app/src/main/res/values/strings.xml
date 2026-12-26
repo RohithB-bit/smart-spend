@@ -1,94 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App Info -->
-    <string name="app_name">SMARTSPEND</string>
-    <string name="tagline">Manage spending. Build better money habits.</string>
-    <string name="welcome_headline">Welcome to SmartSpend</string>
-    <string name="welcome_subheadline">Choose your portal to continue</string>
+    <string name="app_name">SmartSpend</string>
+    <string name="tagline">Family budgeting</string>
+    <string name="welcome_headline">Who’s signing in?</string>
+    <string name="welcome_subheadline">Choose your dashboard to continue.</string>
 
     <!-- Role Selection -->
     <string name="role_parent_title">Parent Portal</string>
     <string name="role_parent_desc">Configure spending limits, verify contact &amp; receive SMS alerts</string>
-    <string name="role_parent_button">Parent Setup</string>
+    <string name="role_parent_button">Set up a parent account</string>
     <string name="role_child_title">Student Portal</string>
     <string name="role_child_desc">Track personal expenses, view budget progress &amp; stay within limits</string>
-    <string name="role_child_button">Child Login</string>
-    <string name="register_prompt">New student? Register account</string>
+    <string name="role_child_button">Student sign in</string>
+    <string name="register_prompt">Create a student account</string>
 
     <!-- Parent Setup -->
-    <string name="parent_setup_title">Parent Spending Setup</string>
-    <string name="parent_setup_subtitle">Set spending bounds for your child without recurring logins</string>
-    <string name="parent_name_hint">Parent Full Name</string>
-    <string name="parent_phone_hint">Parent Mobile Number (10 digits)</string>
-    <string name="parent_email_hint">Parent Email Address</string>
-    <string name="spending_limit_hint">Spending Limit Amount (₹)</string>
-    <string name="limit_period_label">Limit Period</string>
+    <string name="parent_setup_title">Parent setup</string>
+    <string name="parent_setup_subtitle">Verify your number and choose a budget for your student.</string>
+    <string name="parent_name_hint">Full name</string>
+    <string name="parent_phone_hint">Mobile number (10 digits)</string>
+    <string name="parent_email_hint">Email address</string>
+    <string name="spending_limit_hint">Spending limit (₹)</string>
+    <string name="limit_period_label">Budget period</string>
     <string name="period_per_tx">Per Transaction</string>
     <string name="period_daily">Daily</string>
     <string name="period_weekly">Weekly</string>
     <string name="period_monthly">Monthly</string>
-    <string name="btn_verify_phone">Verify Phone via OTP</string>
-    <string name="btn_save_setup">Save Spending Limit</string>
-    <string name="phone_verified_badge">✓ Phone Verified</string>
+    <string name="btn_verify_phone">Verify number</string>
+    <string name="btn_save_setup">Save budget</string>
+    <string name="phone_verified_badge">Verified</string>
 
     <!-- OTP Verification -->
-    <string name="otp_title">Verify Mobile Number</string>
+    <string name="otp_title">Verify your number</string>
     <string name="otp_subtitle">Enter the 6-digit OTP sent to</string>
     <string name="otp_hint">Enter 6-digit OTP</string>
-    <string name="btn_verify_otp">Confirm &amp; Verify</string>
+    <string name="btn_verify_otp">Verify code</string>
     <string name="resend_otp_in">Resend OTP in %1$ds</string>
     <string name="btn_resend_otp">Resend OTP</string>
 
     <!-- Parent Confirmation -->
-    <string name="setup_complete_title">Setup Complete!</string>
-    <string name="setup_complete_desc">Your contact and spending limits are securely recorded. Your child can now link this account using your phone number.</string>
+    <string name="setup_complete_title">Your budget is ready</string>
+    <string name="setup_complete_desc">Use the verified number to link your student’s account.</string>
     <string name="summary_parent_name">Parent Name: %1$s</string>
     <string name="summary_phone">Verified Phone: %1$s</string>
-    <string name="summary_limit">Spending Limit: ₹%1$s (%2$s)</string>
-    <string name="btn_done">Back to Welcome</string>
+    <string name="summary_limit">Spending limit: ₹%1$s (%2$s)</string>
+    <string name="btn_done">Back to sign in</string>
 
     <!-- Child Registration -->
-    <string name="child_reg_title">Student Registration</string>
-    <string name="child_reg_subtitle">Create your personal account linked to your parent</string>
+    <string name="child_reg_title">Student account</string>
+    <string name="child_reg_subtitle">Link your account using your parent’s registered number.</string>
     <string name="child_name_hint">Student Full Name</string>
-    <string name="child_username_hint">Child Username / ID</string>
-    <string name="child_parent_phone_hint">Parent\'s Registered Mobile Number</string>
+    <string name="child_username_hint">Student username</string>
+    <string name="child_parent_phone_hint">Parent’s mobile number</string>
     <string name="child_pin_hint">Create 6-digit PIN</string>
     <string name="child_confirm_pin_hint">Confirm 6-digit PIN</string>
-    <string name="btn_register">Create Account</string>
-    <string name="login_prompt">Already registered? Log in here</string>
+    <string name="btn_register">Create account</string>
+    <string name="login_prompt">Already registered? Sign in</string>
 
     <!-- Child Login -->
-    <string name="child_login_title">Student Login</string>
-    <string name="child_login_subtitle">Enter credentials to access your spending dashboard</string>
-    <string name="btn_login">Sign In</string>
+    <string name="child_login_title">Student sign in</string>
+    <string name="child_login_subtitle">Use your parent’s number, your username and your PIN.</string>
+    <string name="btn_login">Sign in</string>
     <string name="forgot_pin">Forgot PIN?</string>
 
     <!-- Dashboard -->
-    <string name="greeting_format">Hello, %1$s 👋</string>
-    <string name="dashboard_total_spent">Total Spent</string>
-    <string name="dashboard_remaining">Remaining</string>
-    <string name="dashboard_limit">Limit (%1$s)</string>
-    <string name="recent_transactions_header">Recent Transactions</string>
-    <string name="view_all">View All</string>
-    <string name="spending_by_category">Spending by Category</string>
-    <string name="btn_add_transaction">+ Add Transaction</string>
-    <string name="no_recent_transactions">No transactions recorded yet.</string>
-    <string name="alert_banner_warning">⚠️ Warning: You have exceeded your parent spending limit!</string>
+    <string name="greeting_format">Hi, %1$s</string>
+    <string name="dashboard_total_spent">Spent</string>
+    <string name="dashboard_remaining">Left to spend</string>
+    <string name="dashboard_limit">Limit</string>
+    <string name="recent_transactions_header">Recent activity</string>
+    <string name="view_all">View all</string>
+    <string name="spending_by_category">Browse expenses</string>
+    <string name="btn_add_transaction">Add expense</string>
+    <string name="no_recent_transactions">No expenses yet. Tap Add expense to get started.</string>
+    <string name="alert_banner_warning">You’ve exceeded your spending limit.</string>
 
     <!-- Add Transaction -->
-    <string name="add_tx_title">Record Spending</string>
+    <string name="add_tx_title">Add expense</string>
     <string name="amount_hint">Amount (₹)</string>
     <string name="category_hint">Category</string>
-    <string name="description_hint">Description (e.g. Lunch with friends)</string>
+    <string name="description_hint">Note (optional)</string>
     <string name="date_label">Date: %1$s</string>
     <string name="time_label">Time: %1$s</string>
-    <string name="btn_select_date">Change Date</string>
-    <string name="btn_select_time">Change Time</string>
-    <string name="btn_save_tx">Save Transaction</string>
+    <string name="btn_select_date">Edit date</string>
+    <string name="btn_select_time">Edit time</string>
+    <string name="btn_save_tx">Save expense</string>
 
     <!-- Transaction History -->
-    <string name="history_title">Transaction History</string>
+    <string name="history_title">Expenses</string>
     <string name="filter_all">All</string>
     <string name="filter_food">Food</string>
     <string name="filter_shopping">Shopping</string>
@@ -97,17 +97,17 @@
     <string name="filter_entertainment">Entertainment</string>
     <string name="filter_other">Other</string>
     <string name="total_transactions_count">%1$d transactions found</string>
-    <string name="no_transactions_found">No transactions match current filters.</string>
+    <string name="no_transactions_found">No expenses in this category yet.</string>
 
     <!-- Spending Alerts -->
-    <string name="alerts_title">Spending Alerts</string>
-    <string name="alert_details_header">Limit Exceeded Details</string>
-    <string name="alert_limit_val">Approved Limit: ₹%1$.2f</string>
-    <string name="alert_actual_val">Actual Spending: ₹%1$.2f</string>
-    <string name="alert_excess_val">Excess Amount: ₹%1$.2f</string>
+    <string name="alerts_title">Budget alerts</string>
+    <string name="alert_details_header">Budget status</string>
+    <string name="alert_limit_val">Limit: ₹%1$.2f</string>
+    <string name="alert_actual_val">Spending: ₹%1$.2f</string>
+    <string name="alert_excess_val">Over budget: ₹%1$.2f</string>
     <string name="alert_status_val">SMS Alert Status: %1$s</string>
-    <string name="past_alerts_header">Past Alert History</string>
-    <string name="no_alerts_message">Great job! No spending limits exceeded.</string>
+    <string name="past_alerts_header">Alert history</string>
+    <string name="no_alerts_message">No budget alerts yet.</string>
 
     <!-- Common Errors & Messages -->
     <string name="err_empty_field">This field cannot be empty</string>
@@ -118,4 +118,32 @@
     <string name="err_invalid_amount">Please enter a valid amount greater than 0</string>
     <string name="err_verify_phone_first">Please verify your phone via OTP first</string>
     <string name="err_no_category">Please select a spending category</string>
+    <string name="parent_sign_in">Parent sign in</string>
+    <string name="first_time">First time here?</string>
+    <string name="parent_login_title">Parent sign in</string>
+    <string name="parent_login_subtitle">Enter the linked student’s details. You’ll verify your phone in the next step.</string>
+    <string name="parent_title">Parent dashboard</string>
+    <string name="percent_used">%1$d%% used</string>
+    <string name="over_label">Over budget</string>
+    <string name="budget_label">%1$s budget</string>
+    <string name="see_reports">Reports</string>
+    <string name="request_more">Request extra allowance</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="report_row_details">Tap a bar for details</string>
+    <string name="report_details">%1$d expenses · Largest %2$s</string>
+    <string name="report_single">1 expense · %1$s</string>
+    <string name="near_budget">Approaching your limit</string>
+    <string name="at_budget">Budget used up</string>
+    <string name="past_budget">Over budget</string>
+    <string name="activity_tab">Activity</string>
+    <string name="request_money">Request money</string>
+    <string name="alert_at">Alert at 80%</string>
+    <string name="left_month">Left this month</string>
+    <string name="left_week">Left this week</string>
+    <string name="left_day">Left today</string>
+    <string name="left_tx">Left per purchase</string>
+    <string name="limit_line">of %1$s %2$s limit</string>
+    <string name="spent_line">%1$s spent</string>
+    <string name="budget_unavailable">Budget unavailable</string>
 </resources>

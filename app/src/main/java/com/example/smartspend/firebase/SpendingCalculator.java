@@ -2,7 +2,10 @@ package com.example.smartspend.firebase;
 
 import android.content.Context;
 import android.util.Log;
+import com.example.smartspend.utils.Constants;
 import com.example.smartspend.utils.BudgetNudgeHelper;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
 import com.example.smartspend.models.Alert;
 import com.example.smartspend.models.SpendTransaction;
 import com.example.smartspend.models.SpendingLimit;
@@ -15,6 +18,7 @@ public class SpendingCalculator {
 
     public interface OnCalculationCallback {
         void onCalculated(double totalSpent, double limitAmount, double remainingOrExcess, boolean isExceeded);
+        default void onMonthSaved(long monthStart) {}
         void onError(String message);
     }
 
@@ -62,18 +66,33 @@ public class SpendingCalculator {
 
         FirebaseHelper.getInstance().getTransactionsInDateRange(childId, periodStart, currentTime, task -> {
             if (task.isSuccessful() && task.getResult() != null) {
+                // Reuse the existing child history. Only celebrate a completed month with a known limit.
+                java.util.Calendar previous = java.util.Calendar.getInstance();
+                previous.setTimeInMillis(periodStart);
+                previous.add(java.util.Calendar.MONTH, -1);
+                long previousStart = previous.getTimeInMillis();
+                double previousSpent = 0;
                 double total = 0.0;
                 for (DocumentSnapshot doc : task.getResult().getDocuments()) {
                     SpendTransaction tx = doc.toObject(SpendTransaction.class);
                     long txTime = extractTimestamp(doc);
                     if (tx != null && txTime >= periodStart && txTime <= currentTime) {
                         total += tx.getAmount();
+                    } else if (tx != null && txTime >= previousStart && txTime < periodStart) {
+                        previousSpent += tx.getAmount();
                     }
                 }
 
+                total = Math.round(total * 100) / 100.0;
                 boolean exceeded = total > limit.getLimitAmount();
                 double diff = exceeded ? (total - limit.getLimitAmount()) : (limit.getLimitAmount() - total);
                 callback.onCalculated(total, limit.getLimitAmount(), diff, exceeded);
+                if (SpendingLimit.PERIOD_MONTHLY.equalsIgnoreCase(period)
+                        && limit.getCreatedAt() > 0 && limit.getCreatedAt() < periodStart
+                        && limit.getUpdatedAt() < periodStart && !task.getResult().getMetadata().isFromCache()
+                        && previousSpent > 0 && Math.round(previousSpent * 100) < Math.round(limit.amountAt(periodStart - 1) * 100)) {
+                    callback.onMonthSaved(previousStart);
+                }
             } else {
                 callback.onError(task.getException() != null ? task.getException().getMessage() : "Failed to calculate spending.");
             }
@@ -91,48 +110,46 @@ public class SpendingCalculator {
         calculateSpending(childId, limit, new OnCalculationCallback() {
             @Override
             public void onCalculated(double totalSpent, double limitAmount, double remainingOrExcess, boolean isExceeded) {
-                if (!isExceeded) {
-                    boolean isPerTx = SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(limit.getLimitPeriod());
-                    if (!isPerTx && context != null && limitAmount > 0 && (totalSpent / limitAmount) >= 0.80) {
-                        long periodStart = getPeriodStartTime(limit.getLimitPeriod(), System.currentTimeMillis());
-                        BudgetNudgeHelper.show80PercentWarning(context, periodStart, totalSpent, limitAmount, remainingOrExcess);
-                    }
-                    if (callback != null) callback.onAlertProcessed(false, "Spending is within approved limit.");
+                if (BudgetThreshold.next(totalSpent, limitAmount, 0) == 0) {
+                    callback.onAlertProcessed(false, "Below 80%.");
                     return;
                 }
-
-                long currentTime = System.currentTimeMillis();
-                long periodStart = SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(limit.getLimitPeriod())
-                        ? (currentTime - 60000)
-                        : getPeriodStartTime(limit.getLimitPeriod(), currentTime);
-
-                FirebaseHelper.getInstance().checkDuplicateAlert(childId, periodStart, task -> {
-                    if (task.isSuccessful() && task.getResult() != null && !task.getResult().isEmpty()) {
-                        Log.d(TAG, "Duplicate alert prevented for child " + childId);
-                        if (callback != null) callback.onAlertProcessed(false, "Alert already recorded for this period.");
+                BudgetNudgeHelper.notifyChild(context, childId, limit.getLimitPeriod(),
+                        getPeriodStartTime(limit.getLimitPeriod(), System.currentTimeMillis()), totalSpent, limitAmount);
+                if (context == null || !SmsNotificationManager.hasSmsPermission(context)) {
+                    callback.onAlertProcessed(false, "Allow SMS to send budget alerts.");
+                    return;
+                }
+                long now = System.currentTimeMillis();
+                String period = limit.getLimitPeriod();
+                long start = getPeriodStartTime(period, now);
+                // Per-transaction budgets use the largest threshold seen today.
+                String key = "budget" + period.replace(" ", "");
+                FirebaseFirestore db = FirebaseHelper.getInstance().getDb();
+                DocumentReference user = db.collection(Constants.COLLECTION_USERS).document(childId);
+                DocumentReference record = db.collection(Constants.COLLECTION_ALERTS).document();
+                // Firestore may retry this block. Dispatch the SMS only after it commits.
+                db.<Alert>runTransaction(tx -> {
+                    DocumentSnapshot profile = tx.get(user);
+                    Long last = profile.getLong(key + "Start");
+                    Long level = profile.getLong(key + "Level");
+                    int previous = last != null && last == start && level != null ? level.intValue() : 0;
+                    int next = BudgetThreshold.next(totalSpent, limitAmount, previous);
+                    if (next == 0) return null;
+                    Alert alert = new Alert(record.getId(), childId, childName, parentId, parentPhone,
+                            limitAmount, totalSpent, Math.max(0, totalSpent - limitAmount),
+                            period + " " + next + "%", Alert.STATUS_PENDING, now);
+                    tx.update(user, key + "Start", start, key + "Level", next);
+                    tx.set(record, alert.toMap());
+                    return alert;
+                }).addOnCompleteListener(task -> {
+                    if (!task.isSuccessful()) {
+                        callback.onAlertProcessed(false, "Could not save the budget alert. Check connection.");
+                    } else if (task.getResult() == null) {
+                        callback.onAlertProcessed(false, "Already alerted.");
                     } else {
-                        Alert alert = new Alert(
-                                null,
-                                childId,
-                                childName,
-                                parentId,
-                                parentPhone,
-                                limitAmount,
-                                totalSpent,
-                                remainingOrExcess,
-                                limit.getLimitPeriod(),
-                                Alert.STATUS_SENT,
-                                currentTime
-                        );
-
-                        FirebaseHelper.getInstance().saveAlert(alert, saveTask -> {
-                            if (saveTask.isSuccessful()) {
-                                SmsNotificationManager.dispatchAlertSms(context, alert);
-                                if (callback != null) callback.onAlertProcessed(true, "SMS alert sent to parent.");
-                            } else {
-                                if (callback != null) callback.onAlertProcessed(false, "Failed to record alert in database.");
-                            }
-                        });
+                        SmsNotificationManager.dispatchAlertSms(context, task.getResult());
+                        callback.onAlertProcessed(true, "Budget threshold reached.");
                     }
                 });
             }
@@ -142,12 +159,6 @@ public class SpendingCalculator {
                 if (callback != null) callback.onAlertProcessed(false, message);
             }
         });
-    }
-
-    public static void checkAndTriggerAlert(String childId, String childName, String parentId,
-                                            String parentPhone, SpendingLimit limit,
-                                            OnAlertTriggeredCallback callback) {
-        checkAndTriggerAlert(null, childId, childName, parentId, parentPhone, limit, callback);
     }
 
     private static long getPeriodStartTime(String period, long currentTime) {
@@ -160,7 +171,8 @@ public class SpendingCalculator {
     }
 
     private static long extractTimestamp(DocumentSnapshot doc) {
-        Long ts = doc.getLong("timestamp");
+        Long ts = doc.getLong("transactionDate");
+        if (ts == null) ts = doc.getLong("timestamp");
         if (ts == null) ts = doc.getLong("createdAt");
         if (ts == null) ts = doc.getLong("date");
         return (ts != null) ? ts : 0L;

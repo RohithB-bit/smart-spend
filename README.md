@@ -1,118 +1,32 @@
-# SmartSpend — Android Mobile Application
+# SmartSpend
 
-> **Tagline:** Manage spending. Build better money habits.
+SmartSpend is a native Android expense tracker for students and parents. It records spending against an agreed allowance. It does not transfer funds or block bank or UPI payments.
 
-SmartSpend is a native Android application designed to help parents monitor their children's financial activity and receive automatic SMS alerts whenever a child exceeds a parent-approved spending limit.
+## Demo workflow
 
----
+1. Use the same build mode on both phones. Set up a parent with a reachable mobile number, verify the setup code and choose a budget.
+2. Register the linked student. Sign in on the student phone with the parent number, student username and PIN.
+3. Use the parent sign-in flow and the parent login code on the second phone. Both screens use the linked Firebase identity in this prototype.
+4. Set a daily limit of ₹100 in a fresh test period. Add ₹80, then ₹10 and another ₹10. Expect an 80% warning, no repeat at 90%, then a 100% alert. Check alert history and actual SMS receipt separately.
+5. Request an increase on the student phone. Review the request and enter the corresponding code on the parent phone. An approval changes the tracked allowance for the active period.
 
-## Key Features & Architecture
+## Features and limits
 
-### Two-Role Architecture
-1. **Parent Portal (Setup Only):**
-   - No recurring login, dashboard, or parent password required.
-   - Enter contact details (Name, Mobile, Email).
-   - Verify mobile number via OTP.
-   - Configure custom spending limit and limit period (**Per Transaction**, **Daily**, **Weekly**, or **Monthly**).
-2. **Student Portal (Child Account):**
-   - Register account linked to verified parent mobile number.
-   - Secure login via Parent Phone + Username + PIN.
-   - Visual dashboard with real-time budget progress bar, spending summary, and recent transactions.
-   - Record transactions with categories (Food, Shopping, Travel, Education, Entertainment, Other).
-   - Filterable transaction history and dedicated Spending Alerts log.
+- Manual expenses and rule-based capture from supported incoming debit SMS messages. Carrier wording and permissions affect capture.
+- Per-transaction, daily, weekly and monthly budgets. A direct jump past both thresholds selects only the 100% alert.
+- Expense filters, category totals, month, year and all-time reports, and a shareable summary.
+- The student device sends budget SMS messages through Android. A database alert record alone does not prove delivery. Use test data and consenting phone owners. SMS charges may apply.
 
-### Real-Time Spending Limit & Automatic Parent SMS Alert
-- Whenever a transaction is saved, the app queries Cloud Firestore for the approved limit and period boundaries.
-- If spending exceeds the limit, an alert is recorded in Firestore and Firebase Cloud Function sends an SMS to the parent:
-  ```text
-  SMARTSPEND ALERT!
+## Build and test
 
-  Your child has exceeded the approved spending limit.
+Open the repository root in Android Studio with JDK 17 and Android SDK 35. Minimum Android API level is 23. The Firebase Android application ID is com.example.smartsspend. Use the authorised project configuration in app/google-services.json, Firebase Authentication and Cloud Firestore. Review firebase/firestore.rules before deploying to a separate environment. A Git push does not deploy Firestore rules.
 
-  Child: Rahul
-  Spending limit: ₹1,000.00
-  Actual spending: ₹1,150.00
-  Excess amount: ₹150.00
+From PowerShell at the repository root:
 
-  Please check your child's spending activity.
+    .\gradlew.bat testDebugUnitTest
+    .\gradlew.bat assembleDebug
+    .\gradlew.bat -Prehearsal assembleDebug
 
-  — SmartSpend
-  ```
-- Duplicate alert detection prevents repeated SMS notifications for the same event window.
+The default debug build is Demo. The rehearsal flag selects Practice. They use the same Android application ID and different account namespaces. Installing one over the other can change which credentials work. The output for either build is app/build/outputs/apk/debug/app-debug.apk.
 
----
-
-## Project Structure
-
-```text
-SmartSpend/
-├── app/
-│   ├── src/main/
-│   │   ├── AndroidManifest.xml
-│   │   ├── java/com/example/smartspend/
-│   │   │   ├── SmartSpendApplication.java
-│   │   │   ├── activities/
-│   │   │   │   ├── MainActivity.java
-│   │   │   │   ├── ParentSetupActivity.java
-│   │   │   │   ├── ParentOtpActivity.java
-│   │   │   │   ├── ParentConfirmationActivity.java
-│   │   │   │   ├── ChildRegistrationActivity.java
-│   │   │   │   ├── ChildLoginActivity.java
-│   │   │   │   ├── ChildDashboardActivity.java
-│   │   │   │   ├── AddTransactionActivity.java
-│   │   │   │   ├── TransactionHistoryActivity.java
-│   │   │   │   └── SpendingAlertActivity.java
-│   │   │   ├── adapters/
-│   │   │   │   ├── TransactionAdapter.java
-│   │   │   │   ├── CategoryAdapter.java
-│   │   │   │   └── AlertAdapter.java
-│   │   │   ├── firebase/
-│   │   │   │   ├── FirebaseHelper.java
-│   │   │   │   └── SpendingCalculator.java
-│   │   │   ├── models/
-│   │   │   │   ├── User.java
-│   │   │   │   ├── Parent.java
-│   │   │   │   ├── SpendingLimit.java
-│   │   │   │   ├── SpendTransaction.java
-│   │   │   │   ├── Alert.java
-│   │   │   │   └── Category.java
-│   │   │   └── utils/
-│   │   │       ├── Constants.java
-│   │   │       ├── DateUtils.java
-│   │   │       ├── ValidationUtils.java
-│   │   │       └── PreferenceManager.java
-│   │   └── res/
-│   │       ├── drawable/
-│   │       ├── layout/
-│   │       ├── menu/
-│   │       └── values/
-├── firebase/
-│   ├── firestore.rules
-│   ├── firestore.indexes.json
-│   ├── firebase.json
-│   └── functions/
-│       ├── index.js
-│       └── package.json
-├── settings.gradle
-├── build.gradle
-└── gradle.properties
-```
-
----
-
-## Setup & Running in Android Studio
-
-1. **Open Project**:
-   - Open Android Studio.
-   - Click **File > Open** and select:
-     `C:\Users\bljra\.gemini\antigravity\scratch\SmartSpend`
-2. **Add Firebase Configuration**:
-   - Create a project on [Firebase Console](https://console.firebase.google.com/).
-   - Add an Android app with package name `com.example.smartspend`.
-   - Download `google-services.json` and place it in the `SmartSpend/app/` folder.
-   - In Firebase Console, enable:
-     - **Authentication**: Email/Password and Phone providers.
-     - **Cloud Firestore**: Start in production mode with provided `firestore.rules`.
-3. **Run App**:
-   - Select an Android Virtual Device (AVD Emulator) or connected physical device.
-   - Click the green **Run (▶)** button (`Shift + F10`).
+The local unit tests cover currency formatting, balance and threshold boundaries. Test real SMS, OTP and synchronisation on two physical devices before a live demonstration. Any experiments under research/ are separate from the installed app.

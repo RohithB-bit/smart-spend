@@ -8,25 +8,26 @@
     android:gravity="center"
     android:paddingStart="4dp"
     android:paddingEnd="4dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp"
-    android:background="@drawable/bg_rounded_card">
-
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp"
+    android:background="@drawable/bg_category_tile"
+    android:layout_margin="3dp"
+    android:foreground="?attr/selectableItemBackground"
+    android:focusable="true">
     <FrameLayout
         android:id="@+id/flIconBg"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:background="@drawable/bg_chip_unselected">
-
         <ImageView
             android:id="@+id/ivCategoryIcon"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="23dp"
+            android:layout_height="23dp"
             android:layout_gravity="center"
             android:src="@drawable/ic_food"
-            android:contentDescription="Category Icon" />
+            android:contentDescription="Category Icon"
+            android:importantForAccessibility="no" />
     </FrameLayout>
-
     <TextView
         android:id="@+id/tvCategoryName"
         android:layout_width="match_parent"
@@ -34,9 +35,8 @@
         android:layout_marginTop="6dp"
         android:text="Food"
         android:textColor="@color/smartspend_text"
-        android:textSize="11sp"
+        android:textSize="12sp"
         android:textStyle="bold"
-        android:maxLines="1"
-        android:ellipsize="end"
+        android:maxLines="2"
         android:gravity="center" />
 </LinearLayout>

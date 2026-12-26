@@ -50,6 +50,14 @@ public class ChildLoginActivity extends AppCompatActivity {
         tvForgotPin = findViewById(R.id.tvForgotPin);
         tvRegisterLink = findViewById(R.id.tvRegisterLink);
 
+        if (getIntent().getBooleanExtra("parentMode", false)) {
+            toolbar.setTitle(R.string.parent_login_title);
+            ((TextView) findViewById(R.id.loginHint)).setText(R.string.parent_login_subtitle);
+            ((android.widget.ImageView) findViewById(R.id.loginIcon)).setImageResource(R.drawable.ic_family);
+            btnLogin.setText("Continue to verification");
+            tvRegisterLink.setVisibility(View.GONE);
+        }
+
         String prefillPhone = getIntent().getStringExtra(Constants.EXTRA_PARENT_PHONE);
         if (prefillPhone != null && !prefillPhone.isEmpty()) {
             etParentPhone.setText(prefillPhone);
@@ -99,7 +107,7 @@ public class ChildLoginActivity extends AppCompatActivity {
         progressBar.setVisibility(View.VISIBLE);
         btnLogin.setEnabled(false);
 
-        String authEmail = username + "@smartspendapp.com";
+        String authEmail = Constants.childEmail(username);
         String authPassword = "SP_" + pin + "_PIN";
 
         FirebaseHelper helper = FirebaseHelper.getInstance();
@@ -116,10 +124,17 @@ public class ChildLoginActivity extends AppCompatActivity {
 
                     if (userTask.isSuccessful() && userTask.getResult() != null && userTask.getResult().exists()) {
                         User user = userTask.getResult().toObject(User.class);
-                        if (user != null && user.getParentPhone() != null && user.getParentPhone().equals(parentPhone)) {
+                        if (user != null && uid.equals(user.getUid()) && Constants.parentKey(parentPhone).equals(user.getParentPhone())) {
+                            if (getIntent().getBooleanExtra("parentMode", false)) {
+                                startActivity(new Intent(this, ParentDashboardActivity.class)
+                                        .putExtra("CHILD_ID", uid).putExtra("CHILD_NAME", user.getName())
+                                        .putExtra("PARENT_PHONE", parentPhone));
+                                finish();
+                                return;
+                            }
                             // Save session
                             PreferenceManager pref = new PreferenceManager(ChildLoginActivity.this);
-                            pref.saveLoginSession(user.getUid(), user.getName(), user.getUsername(), user.getParentPhone(), user.getParentId());
+                            pref.saveLoginSession(user.getUid(), user.getName(), user.getUsername(), parentPhone, user.getParentId());
 
                             Intent intent = new Intent(ChildLoginActivity.this, ChildDashboardActivity.class);
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -130,14 +145,8 @@ public class ChildLoginActivity extends AppCompatActivity {
                             Toast.makeText(this, "Parent phone number does not match registered account.", Toast.LENGTH_LONG).show();
                         }
                     } else {
-                        // User logged in via Auth, save default session
-                        PreferenceManager pref = new PreferenceManager(ChildLoginActivity.this);
-                        pref.saveLoginSession(uid, username, username, parentPhone, parentPhone);
-
-                        Intent intent = new Intent(ChildLoginActivity.this, ChildDashboardActivity.class);
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(intent);
-                        finish();
+                        auth.signOut();
+                        Toast.makeText(this, "Could not verify the student profile. Check your connection and try again.", Toast.LENGTH_LONG).show();
                     }
                 });
             } else {

@@ -18,8 +18,8 @@ public class SmartSpendApplication extends Application {
     public void onCreate() {
         super.onCreate();
 
-        // Keep app in Light Mode so dark text stays readable on white cards
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        // Respect the device theme, including scheduled changes.
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
 
         // Register UPI SMS receiver dynamically so ColorOS delivers SMS broadcasts
         try {

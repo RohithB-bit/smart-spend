@@ -4,129 +4,121 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/smartspend_background">
-
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/smartspend_surface"
-        app:elevation="2dp">
-
+        android:background="@color/smartspend_background"
+        app:elevation="0dp"
+        android:stateListAnimator="@null">
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="@string/add_tx_title"
             app:titleTextColor="@color/smartspend_text"
-            app:navigationIcon="?attr/homeAsUpIndicator" />
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            android:background="@color/smartspend_background"
+            app:navigationIconTint="@color/smartspend_text" />
     </com.google.android.material.appbar.AppBarLayout>
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="20dp">
-
             <!-- Amount Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
                 app:strokeColor="@color/smartspend_divider"
                 app:strokeWidth="1dp"
                 app:cardBackgroundColor="@color/smartspend_surface">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="20dp">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Spending Amount"
-                        android:textColor="@color/smartspend_text_secondary"
-                        android:textSize="13sp" />
-
+                        android:text="How much did you spend?"
+                        android:textColor="@color/smartspend_text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilAmount"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="@string/amount_hint"
+                        android:hint="Amount"
                         app:prefixText="₹ "
                         app:boxStrokeColor="@color/smartspend_primary"
-                        app:boxCornerRadiusTopStart="10dp"
-                        app:boxCornerRadiusTopEnd="10dp"
-                        app:boxCornerRadiusBottomStart="10dp"
-                        app:boxCornerRadiusBottomEnd="10dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        app:boxBackgroundColor="@color/smartspend_surface">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etAmount"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="numberDecimal"
-                            android:textSize="24sp"
+                            android:textSize="30sp"
                             android:textStyle="bold"
                             android:maxLines="1" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <!-- Category Selector Grid -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Select Category"
+                android:text="Category"
                 android:textColor="@color/smartspend_text"
-                android:textSize="15sp"
+                android:textSize="17sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="10dp" />
-
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvCategories"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="18dp"
                 android:nestedScrollingEnabled="false" />
-
             <!-- Description Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
                 app:strokeColor="@color/smartspend_divider"
                 app:strokeWidth="1dp"
                 app:cardBackgroundColor="@color/smartspend_surface">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilDescription"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/description_hint"
                         app:boxStrokeColor="@color/smartspend_primary"
-                        app:boxCornerRadiusTopStart="10dp"
-                        app:boxCornerRadiusTopEnd="10dp"
-                        app:boxCornerRadiusBottomStart="10dp"
-                        app:boxCornerRadiusBottomEnd="10dp"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
+                        app:boxCornerRadiusTopStart="14dp"
+                        app:boxCornerRadiusTopEnd="14dp"
+                        app:boxCornerRadiusBottomStart="14dp"
+                        app:boxCornerRadiusBottomEnd="14dp"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        app:boxBackgroundColor="@color/smartspend_surface">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etDescription"
                             android:layout_width="match_parent"
@@ -137,95 +129,87 @@
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <!-- Date & Time Row -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
                 app:strokeColor="@color/smartspend_divider"
                 app:strokeWidth="1dp"
                 app:cardBackgroundColor="@color/smartspend_surface">
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical"
                         android:layout_marginBottom="12dp">
-
                         <TextView
                             android:id="@+id/tvDateDisplay"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Date: 19 Nov 2026"
+                            android:text=""
                             android:textColor="@color/smartspend_text"
                             android:textSize="14sp" />
-
                         <com.google.android.material.button.MaterialButton
+                            style="@style/SpendButtonPrimary"
                             android:id="@+id/btnChangeDate"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/btn_select_date"
-                            android:textSize="12sp"
-                            android:backgroundTint="@color/smartspend_surface"
+                            android:textSize="13sp"
+                            app:backgroundTint="@color/smartspend_surface"
                             android:textColor="@color/smartspend_primary"
                             app:strokeColor="@color/smartspend_primary"
                             app:strokeWidth="1dp"
-                            app:cornerRadius="8dp" />
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp" />
                     </LinearLayout>
-
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
                         android:gravity="center_vertical">
-
                         <TextView
                             android:id="@+id/tvTimeDisplay"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Time: 05:00 PM"
+                            android:text=""
                             android:textColor="@color/smartspend_text"
                             android:textSize="14sp" />
-
                         <com.google.android.material.button.MaterialButton
+                            style="@style/SpendButtonPrimary"
                             android:id="@+id/btnChangeTime"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/btn_select_time"
-                            android:textSize="12sp"
-                            android:backgroundTint="@color/smartspend_surface"
+                            android:textSize="13sp"
+                            app:backgroundTint="@color/smartspend_surface"
                             android:textColor="@color/smartspend_primary"
                             app:strokeColor="@color/smartspend_primary"
                             app:strokeWidth="1dp"
-                            app:cornerRadius="8dp" />
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
             <!-- Save Transaction Button -->
             <com.google.android.material.button.MaterialButton
+                style="@style/SpendButtonPrimary"
                 android:id="@+id/btnSaveTransaction"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
+                android:layout_height="wrap_content"
                 android:text="@string/btn_save_tx"
                 android:textColor="@color/smartspend_white"
-                android:backgroundTint="@color/smartspend_primary"
-                app:cornerRadius="12dp"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
+                app:backgroundTint="@color/primary_button" />
             <ProgressBar
                 android:id="@+id/progressBar"
                 android:layout_width="wrap_content"
@@ -235,5 +219,4 @@
                 android:visibility="gone" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

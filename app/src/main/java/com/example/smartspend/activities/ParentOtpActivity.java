@@ -125,36 +125,11 @@ public class ParentOtpActivity extends AppCompatActivity {
         if (smsDispatched) {
             Toast.makeText(this, "OTP sent via SMS to +91 " + phoneNumber, Toast.LENGTH_SHORT).show();
         } else {
-            // Fallback notification if SMS permission was denied or SIM unavailable
-            showFallbackOtpNotification(generatedOtp);
-            Toast.makeText(this, "SMS unavailable. Check notification bar for OTP.", Toast.LENGTH_LONG).show();
+            generatedOtp = "";
+            Toast.makeText(this, "SMS unavailable. Check SIM and SMS permission, then retry.", Toast.LENGTH_LONG).show();
         }
 
         startResendTimer();
-    }
-
-    private void showFallbackOtpNotification(String otp) {
-        if (!SmsNotificationManager.hasNotificationPermission(this)) return;
-        NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-        if (manager == null) return;
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel channel = new NotificationChannel(
-                    OTP_CHANNEL_ID,
-                    "OTP Verification",
-                    NotificationManager.IMPORTANCE_HIGH
-            );
-            manager.createNotificationChannel(channel);
-        }
-
-        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, OTP_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_warning)
-                .setContentTitle("SmartSpend Verification OTP")
-                .setContentText("Your OTP is: " + otp)
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setAutoCancel(true);
-
-        manager.notify(2001, builder.build());
     }
 
     private void startResendTimer() {

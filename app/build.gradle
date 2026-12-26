@@ -11,12 +11,13 @@ android {
     namespace 'com.example.smartspend'
     compileSdk 35
 
+    def rehearsal = project.hasProperty('rehearsal')
     defaultConfig {
         applicationId 'com.example.smartsspend'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode (rehearsal ? 4 : 5)
+        versionName (rehearsal ? '1.3' : '1.4')
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
@@ -24,9 +25,11 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix ''
+            buildConfigField 'String', 'RUN_NAME', rehearsal ? '"practice04"' : '"demo05"'
         }
 
         release {
+            buildConfigField 'String', 'RUN_NAME', '""'
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
                     'proguard-rules.pro'

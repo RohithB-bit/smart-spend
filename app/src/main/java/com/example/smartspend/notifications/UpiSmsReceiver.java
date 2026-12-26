@@ -55,7 +55,6 @@ public class UpiSmsReceiver extends BroadcastReceiver {
         }
 
         String smsText = fullBody.toString().trim();
-        Log.d(TAG, "SMS received from [" + sender + "]: " + smsText);
         if (smsText.isEmpty()) return;
 
         String lower = smsText.toLowerCase(Locale.US);
@@ -143,15 +142,9 @@ public class UpiSmsReceiver extends BroadcastReceiver {
                     limit = limitTask.getResult().toObject(SpendingLimit.class);
                 }
                 if (limit == null) {
-                    limit = new SpendingLimit(
-                            childId,
-                            parentPhone,
-                            childId,
-                            1000.0,
-                            SpendingLimit.PERIOD_DAILY,
-                            now,
-                            now
-                    );
+                    showToast(appContext, "Saved, but budget unavailable. No SMS sent.");
+                    pendingResult.finish();
+                    return;
                 }
 
                 SpendingCalculator.checkAndTriggerAlert(

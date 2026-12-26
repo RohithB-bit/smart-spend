@@ -11,7 +11,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.smartspend.R;
 import com.example.smartspend.firebase.FirebaseHelper;
-import com.example.smartspend.models.SpendingLimit;
 import com.example.smartspend.models.User;
 import com.example.smartspend.utils.Constants;
 import com.example.smartspend.utils.ValidationUtils;
@@ -52,6 +51,8 @@ public class ChildRegistrationActivity extends AppCompatActivity {
         progressBar = findViewById(R.id.progressBar);
         tvLoginLink = findViewById(R.id.tvLoginLink);
 
+        String phone = getIntent().getStringExtra(Constants.EXTRA_PARENT_PHONE);
+        if (phone != null) etParentPhone.setText(phone);
         btnRegister.setOnClickListener(v -> registerChildAccount());
 
         tvLoginLink.setOnClickListener(v -> {
@@ -102,67 +103,77 @@ public class ChildRegistrationActivity extends AppCompatActivity {
 
         FirebaseHelper helper = FirebaseHelper.getInstance();
 
-        // 1. Validate parent phone against Firestore parents collection
-        helper.getParentByPhone(parentPhone, parentTask -> {
-            if (!parentTask.isSuccessful() || parentTask.getResult() == null || !parentTask.getResult().exists()) {
-                progressBar.setVisibility(View.GONE);
-                btnRegister.setEnabled(true);
-                etParentPhone.setError("Parent phone number is not registered. Please ask parent to complete Parent Setup first.");
-                Toast.makeText(this, "Parent not found. Please complete Parent Setup first.", Toast.LENGTH_LONG).show();
-                return;
-            }
+        android.content.SharedPreferences setup = getSharedPreferences(Constants.SETUP_PREFS, MODE_PRIVATE);
+        long verified = setup.getLong("time", 0);
+        if (!parentPhone.equals(setup.getString("phone", "")) ||
+                System.currentTimeMillis() - verified > 30 * 60_000L) {
+            progressBar.setVisibility(View.GONE);
+            btnRegister.setEnabled(true);
+            etParentPhone.setError("Complete Parent Setup on this phone within 30 minutes of registration.");
+            return;
+        }
 
-            // 2. Register child via Firebase Auth (email pattern username@smartspend.local)
-            String authEmail = username + "@smartspendapp.com";
-            String authPassword = "SP_" + pin + "_PIN"; // Secure salt ensuring >=6 chars
+        // Register the student, then commit the three linked records together.
+        String authEmail = Constants.childEmail(username);
+        String authPassword = "SP_" + pin + "_PIN";
 
-            FirebaseAuth auth = helper.getAuth();
-            auth.createUserWithEmailAndPassword(authEmail, authPassword).addOnCompleteListener(authTask -> {
-                if (authTask.isSuccessful() && authTask.getResult() != null) {
-                    FirebaseUser fUser = authTask.getResult().getUser();
-                    String uid = (fUser != null) ? fUser.getUid() : username;
-
-                    long now = System.currentTimeMillis();
-                    User newUser = new User(
-                            uid,
-                            studentName,
-                            username,
-                            authEmail,
-                            Constants.ROLE_CHILD,
-                            parentPhone,
-                            parentPhone,
-                            "ACTIVE",
-                            now
-                    );
-
-                    // 3. Save User record in Firestore
-                    helper.saveUser(newUser, userTask -> {
-                        progressBar.setVisibility(View.GONE);
-                        btnRegister.setEnabled(true);
-
-                        if (userTask.isSuccessful()) {
-                            // Link childId with parent's limit
-                            SpendingLimit childLimit = new SpendingLimit(uid, parentPhone, uid, 1000.0, SpendingLimit.PERIOD_DAILY, now, now);
-                            helper.saveSpendingLimit(childLimit, lTask -> {});
-
-                            Toast.makeText(ChildRegistrationActivity.this, "Account created successfully! Please sign in.", Toast.LENGTH_LONG).show();
-                            auth.signOut();
-
-                            Intent intent = new Intent(ChildRegistrationActivity.this, ChildLoginActivity.class);
-                            intent.putExtra(Constants.EXTRA_PARENT_PHONE, parentPhone);
-                            startActivity(intent);
-                            finish();
-                        } else {
-                            Toast.makeText(ChildRegistrationActivity.this, "Failed to save profile: " + (userTask.getException() != null ? userTask.getException().getMessage() : "Error"), Toast.LENGTH_LONG).show();
-                        }
-                    });
-                } else {
+        FirebaseAuth auth = helper.getAuth();
+        auth.createUserWithEmailAndPassword(authEmail, authPassword).addOnCompleteListener(authTask -> {
+            if (authTask.isSuccessful() && authTask.getResult() != null) {
+                FirebaseUser fUser = authTask.getResult().getUser();
+                if (fUser == null) {
                     progressBar.setVisibility(View.GONE);
                     btnRegister.setEnabled(true);
-                    String err = (authTask.getException() != null) ? authTask.getException().getMessage() : "Registration failed.";
-                    Toast.makeText(ChildRegistrationActivity.this, err, Toast.LENGTH_LONG).show();
+                    return;
                 }
-            });
+                String uid = fUser.getUid();
+
+                long now = System.currentTimeMillis();
+                User newUser = new User(
+                        uid,
+                        studentName,
+                        username,
+                        authEmail,
+                        Constants.ROLE_CHILD,
+                        parentPhone,
+                        Constants.parentKey(parentPhone),
+                        "ACTIVE",
+                        now
+                );
+
+                // 3. Save User record in Firestore
+                helper.registerFamily(newUser, setup, userTask -> {
+                    progressBar.setVisibility(View.GONE);
+                    btnRegister.setEnabled(true);
+
+                    if (userTask.isSuccessful()) {
+                        setup.edit().clear().apply();
+                        Toast.makeText(ChildRegistrationActivity.this, "Account created successfully! Please sign in.", Toast.LENGTH_LONG).show();
+                        auth.signOut();
+
+                        Intent intent = new Intent(ChildRegistrationActivity.this, ChildLoginActivity.class);
+                        intent.putExtra(Constants.EXTRA_PARENT_PHONE, parentPhone);
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        // Undo only the just-created sign-in if Firestore rejected the batch.
+                        btnRegister.setEnabled(false);
+                        fUser.delete().addOnCompleteListener(rollback -> {
+                            auth.signOut();
+                            btnRegister.setEnabled(true);
+                            Toast.makeText(this, rollback.isSuccessful()
+                                    ? "Could not save account. Check connection and parent number, then retry."
+                                    : "Registration incomplete. Check Firebase Authentication before retrying.",
+                                    Toast.LENGTH_LONG).show();
+                        });
+                    }
+                });
+            } else {
+                progressBar.setVisibility(View.GONE);
+                btnRegister.setEnabled(true);
+                String err = (authTask.getException() != null) ? authTask.getException().getMessage() : "Registration failed.";
+                Toast.makeText(ChildRegistrationActivity.this, err, Toast.LENGTH_LONG).show();
+            }
         });
     }
 }

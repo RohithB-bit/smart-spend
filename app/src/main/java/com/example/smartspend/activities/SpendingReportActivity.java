@@ -73,7 +73,21 @@ public class SpendingReportActivity extends AppCompatActivity {
         }
     }
 
+    private static class RowStats {
+        int count;
+        double largest;
+
+        void record(double amount) {
+            count++;
+            largest = Math.max(largest, amount);
+        }
+    }
+
+    // Collect details in the same pass as the totals so both use identical period filters.
+    private final Map<String, RowStats> categoryStats = new HashMap<>();
+
     private static class MonthBucket {
+        final RowStats stats = new RowStats();
         final int year;
         final int month; // 0-11
         double total = 0.0;
@@ -110,7 +124,7 @@ public class SpendingReportActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_spending_report);
+        StudentTabs.show(this, R.layout.activity_spending_report, R.id.nav_reports);
 
         prefManager = new PreferenceManager(this);
 
@@ -185,6 +199,7 @@ public class SpendingReportActivity extends AppCompatActivity {
     }
 
     private void renderReport() {
+        categoryStats.clear();
         Calendar now = Calendar.getInstance();
         int currentYear = now.get(Calendar.YEAR);
         int currentMonth = now.get(Calendar.MONTH);
@@ -217,6 +232,7 @@ public class SpendingReportActivity extends AppCompatActivity {
                 total += tx.amount;
                 count++;
                 addAmount(catTotals, tx.category, tx.amount);
+                categoryStats.computeIfAbsent(tx.category, key -> new RowStats()).record(tx.amount);
             }
         }
 
@@ -267,6 +283,7 @@ public class SpendingReportActivity extends AppCompatActivity {
                     monthMap.put(m, bucket);
                 }
                 bucket.total += tx.amount;
+                bucket.stats.record(tx.amount);
                 addAmount(bucket.categoryTotals, tx.category, tx.amount);
             }
         }
@@ -315,6 +332,7 @@ public class SpendingReportActivity extends AppCompatActivity {
         for (TxRecord tx : allTransactions) {
             total += tx.amount;
             addAmount(catTotals, tx.category, tx.amount);
+            categoryStats.computeIfAbsent(tx.category, key -> new RowStats()).record(tx.amount);
 
             if (tx.timestamp > 0) {
                 cal.setTimeInMillis(tx.timestamp);
@@ -327,6 +345,7 @@ public class SpendingReportActivity extends AppCompatActivity {
                     monthMap.put(key, bucket);
                 }
                 bucket.total += tx.amount;
+                bucket.stats.record(tx.amount);
                 addAmount(bucket.categoryTotals, tx.category, tx.amount);
             }
         }
@@ -362,9 +381,24 @@ public class SpendingReportActivity extends AppCompatActivity {
         buildShareText("All-Time Report", total, count, insight, sortedCats, null);
     }
 
+    private void bindBar(View row, LinearProgressIndicator bar, int pct, RowStats stats) {
+        bar.post(() -> bar.setProgressCompat(Math.min(100, pct), true));
+        if (stats == null || stats.count == 0) return;
+        TextView details = row.findViewById(R.id.rowDetail);
+        String amount = formatRs(stats.largest);
+        details.setText(stats.count == 1 ? getString(R.string.report_single, amount)
+                : getString(R.string.report_details, stats.count, amount));
+        row.setOnClickListener(v -> {
+            boolean expand = details.getVisibility() != View.VISIBLE;
+            details.setVisibility(expand ? View.VISIBLE : View.GONE);
+            if (expand) details.announceForAccessibility(details.getText());
+        });
+    }
+
     private void populateCategoryBars(List<CategoryTotal> sortedCats, double total) {
         layoutBreakdownContainer.removeAllViews();
         tvEmptyBreakdown.setVisibility(View.GONE);
+        findViewById(R.id.reportInteractionHint).setVisibility(View.VISIBLE);
         LayoutInflater inflater = LayoutInflater.from(this);
 
         for (CategoryTotal item : sortedCats) {
@@ -378,7 +412,8 @@ public class SpendingReportActivity extends AppCompatActivity {
             tvTitle.setText(item.name);
             tvAmount.setText(formatRs(item.amount));
             tvSub.setText(pct + "% of total");
-            bar.setProgress(Math.min(100, pct));
+            bar.setIndicatorColor(getColor(com.example.smartspend.models.Category.getCategoryColor(item.name)));
+            bindBar(row, bar, pct, categoryStats.get(item.name));
 
             layoutBreakdownContainer.addView(row);
         }
@@ -387,6 +422,7 @@ public class SpendingReportActivity extends AppCompatActivity {
     private void populateMonthBars(List<MonthBucket> buckets, double peakTotal) {
         layoutBreakdownContainer.removeAllViews();
         tvEmptyBreakdown.setVisibility(View.GONE);
+        findViewById(R.id.reportInteractionHint).setVisibility(View.VISIBLE);
         LayoutInflater inflater = LayoutInflater.from(this);
 
         for (MonthBucket bucket : buckets) {
@@ -405,7 +441,7 @@ public class SpendingReportActivity extends AppCompatActivity {
             tvTitle.setText(bucket.label());
             tvAmount.setText(formatRs(bucket.total));
             tvSub.setText(subText);
-            bar.setProgress(Math.min(100, pct));
+            bindBar(row, bar, pct, bucket.stats);
 
             layoutBreakdownContainer.addView(row);
         }
@@ -414,6 +450,7 @@ public class SpendingReportActivity extends AppCompatActivity {
     private void showEmptyBreakdown() {
         layoutBreakdownContainer.removeAllViews();
         tvEmptyBreakdown.setVisibility(View.VISIBLE);
+        findViewById(R.id.reportInteractionHint).setVisibility(View.GONE);
     }
 
     private void buildShareText(String title, double total, int count, String insight,

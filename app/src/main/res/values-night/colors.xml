@@ -1,0 +1,33 @@
+<resources>
+    <color name="smartspend_primary">#82D7AC</color>
+    <color name="smartspend_primary_dark">#B4E8CB</color>
+    <color name="smartspend_primary_light">#263F33</color>
+    <color name="smartspend_background">#111514</color>
+    <color name="smartspend_surface">#1C2320</color>
+    <color name="smartspend_card">#1C2320</color>
+    <color name="smartspend_divider">#303A35</color>
+    <color name="smartspend_border">#53675B</color>
+    <color name="smartspend_text">#F3F4ED</color>
+    <color name="smartspend_text_secondary">#C1CAC4</color>
+    <color name="smartspend_muted">#A5B1AA</color>
+    <color name="smartspend_success">#67E7C3</color>
+    <color name="smartspend_warning">#FFD080</color>
+    <color name="smartspend_error">#FFABB3</color>
+    <color name="smartspend_success_light">#133D35</color>
+    <color name="smartspend_error_light">#44212F</color>
+    <color name="smartspend_warning_light">#3D2D1D</color>
+    <color name="cat_food">#FFAA6E</color>
+    <color name="cat_shopping">#C599FF</color>
+    <color name="cat_travel">#82BEFF</color>
+    <color name="cat_education">#5EE6C6</color>
+    <color name="cat_entertainment">#FF91BE</color>
+    <color name="cat_other">#A1B9DD</color>
+    <color name="action_fill">#166343</color>
+    <color name="tile_fill">#212B26</color>
+    <color name="art_back">#20382F</color>
+    <color name="art_shadow">#162E24</color>
+    <bool name="light_system_bars">false</bool>
+    <color name="on_primary">#10231B</color>
+    <color name="meter_fill">#48B68A</color>
+    <color name="meter_track">#35443C</color>
+</resources>

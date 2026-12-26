@@ -1,12 +1,7 @@
 package com.example.smartspend.activities;
 
-import android.Manifest;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
-import android.telephony.SmsManager;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -18,22 +13,19 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
 import com.example.smartspend.R;
+import com.example.smartspend.utils.DashboardMoney;
+import com.example.smartspend.firebase.ParentCodes;
+import com.example.smartspend.utils.Constants;
 import com.example.smartspend.firebase.FirebaseHelper;
 import com.example.smartspend.firebase.SpendingCalculator;
 import com.example.smartspend.models.SpendingLimit;
-import com.example.smartspend.models.User;
-import com.example.smartspend.notifications.SmsNotificationManager;
-import com.example.smartspend.utils.PreferenceManager;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-import com.google.firebase.firestore.DocumentSnapshot;
 
 import java.util.Locale;
-import java.util.Random;
 
 public class ParentDashboardActivity extends AppCompatActivity {
     private ProgressBar parentProgressBar;
@@ -64,9 +56,8 @@ public class ParentDashboardActivity extends AppCompatActivity {
     private MaterialButton btnParentViewAlerts;
     private MaterialButton btnParentViewHistory;
 
-    private PreferenceManager prefManager;
+    private com.google.firebase.firestore.ListenerRegistration spendingListener;
     private SpendingLimit currentLimit;
-    private String generatedOtp = "";
     private boolean isUnlocked = false;
 
     private String targetChildId = "";
@@ -78,7 +69,7 @@ public class ParentDashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_parent_dashboard);
 
-        prefManager = new PreferenceManager(this);
+
 
         MaterialToolbar toolbar = findViewById(R.id.toolbarParent);
         setSupportActionBar(toolbar);
@@ -115,9 +106,19 @@ public class ParentDashboardActivity extends AppCompatActivity {
         btnParentViewAlerts = findViewById(R.id.btnParentViewAlerts);
         btnParentViewHistory = findViewById(R.id.btnParentViewHistory);
 
-        btnSendParentOtp.setOnClickListener(v -> lookupChildAndSendOtp());
-        btnVerifyParentOtp.setOnClickListener(v -> verifyOtp());
-        btnResendParentOtp.setOnClickListener(v -> lookupChildAndSendOtp());
+        btnSendParentOtp.setVisibility(View.GONE);
+        btnResendParentOtp.setVisibility(View.GONE);
+        btnVerifyParentOtp.setOnClickListener(v -> verifyCode(etParentOtp, false));
+        findViewById(R.id.approveExtra).setOnClickListener(v -> {
+            EditText input = new EditText(this);
+            input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+            input.setHint("6-digit allowance OTP");
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle("Approve extra allowance")
+                    .setMessage("Check the amount in the SMS. Extra funds last for this budget period only (today for per-transaction limits). Saving a new regular limit replaces the extra.")
+                    .setView(input).setNegativeButton("Cancel", null)
+                    .setPositiveButton("Approve", (d, w) -> verifyCode(input, true)).show();
+        });
         btnSaveParentLimit.setOnClickListener(v -> saveUpdatedLimit());
 
         btnParentViewReports.setOnClickListener(v -> {
@@ -128,6 +129,7 @@ public class ParentDashboardActivity extends AppCompatActivity {
         });
         btnParentViewAlerts.setOnClickListener(v -> {
             Intent intent = new Intent(this, SpendingAlertActivity.class);
+            intent.putExtra("PARENT_PHONE", targetParentPhone);
             intent.putExtra("CHILD_ID", targetChildId);
             startActivity(intent);
         });
@@ -138,117 +140,68 @@ public class ParentDashboardActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        if (!SmsNotificationManager.hasSmsPermission(this)) {
-            SmsNotificationManager.requestSmsPermission(this, SmsNotificationManager.SMS_PERMISSION_REQUEST_CODE);
-        }
-
-        // Pre-fill if opened from an active child session
-        String savedParentPhone = prefManager.getParentPhone();
-        String savedChildId = prefManager.getUserUid();
-        if (savedParentPhone != null && !savedParentPhone.trim().isEmpty()
-                && savedChildId != null && !savedChildId.trim().isEmpty()) {
-            targetParentPhone = savedParentPhone.trim();
-            targetChildId = savedChildId.trim();
-            targetChildName = prefManager.getChildName();
-            etParentPhoneGate.setText(targetParentPhone);
-            sendParentAccessOtp(targetParentPhone);
-        } else {
-            tvOtpSentInfo.setText("Enter your registered parent mobile number to receive a 6-digit verification OTP.");
-        }
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (isUnlocked) {
-            loadParentOverview();
-        }
-    }
-
-    private void lookupChildAndSendOtp() {
-        String enteredPhone = etParentPhoneGate.getText().toString().trim();
-        if (enteredPhone.length() < 10) {
-            Toast.makeText(this, "Enter a valid 10-digit parent mobile number.", Toast.LENGTH_SHORT).show();
+        targetChildId = getIntent().getStringExtra("CHILD_ID");
+        targetParentPhone = getIntent().getStringExtra("PARENT_PHONE");
+        targetChildName = getIntent().getStringExtra("CHILD_NAME");
+        if (targetChildId == null || targetParentPhone == null) {
+            finish();
             return;
         }
+        etParentPhoneGate.setText(targetParentPhone);
+        etParentPhoneGate.setEnabled(false);
+        tvOtpSentInfo.setText("On your student’s phone, open the dashboard menu and tap “Send parent login OTP”. Enter the code here within 5 minutes.");
+    }
 
-        parentProgressBar.setVisibility(View.VISIBLE);
-        btnSendParentOtp.setEnabled(false);
-
-        FirebaseHelper.getInstance().getChildByParentPhone(enteredPhone, task -> {
+    private void verifyCode(EditText input, boolean allowance) {
+        String code = input.getText().toString().trim();
+        if (!code.matches("[0-9]{6}")) {
+            Toast.makeText(this, "Enter a six-digit code.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        btnVerifyParentOtp.setEnabled(false);
+        ParentCodes.verify(targetChildId, targetParentPhone, code, allowance).addOnCompleteListener(task -> {
             if (isFinishing() || isDestroyed()) return;
-            parentProgressBar.setVisibility(View.GONE);
-            btnSendParentOtp.setEnabled(true);
-
-            if (task.isSuccessful() && task.getResult() != null && !task.getResult().isEmpty()) {
-                DocumentSnapshot doc = task.getResult().getDocuments().get(0);
-                User child = doc.toObject(User.class);
-                if (child != null && child.getUid() != null) {
-                    targetChildId = child.getUid();
-                    targetChildName = child.getName() != null ? child.getName() : "Child";
-                    targetParentPhone = enteredPhone;
-                    sendParentAccessOtp(targetParentPhone);
-                    return;
-                }
-            }
-
-            // Fallback if opened from an active session with matching phone
-            if (enteredPhone.equals(prefManager.getParentPhone()) && prefManager.getUserUid() != null) {
-                targetChildId = prefManager.getUserUid();
-                targetChildName = prefManager.getChildName();
-                targetParentPhone = enteredPhone;
-                sendParentAccessOtp(targetParentPhone);
+            btnVerifyParentOtp.setEnabled(true);
+            if (!task.isSuccessful() || !Boolean.TRUE.equals(task.getResult())) {
+                Toast.makeText(this, task.isSuccessful() ? "Code invalid, expired or already used." :
+                        "Verification failed. Check the connection.", Toast.LENGTH_LONG).show();
+            } else if (allowance) {
+                Toast.makeText(this, "Allowance approved.", Toast.LENGTH_SHORT).show();
+                loadParentOverview();
             } else {
-                Toast.makeText(this, "No linked student found for this parent mobile number.", Toast.LENGTH_LONG).show();
+                unlockDashboard();
             }
         });
     }
 
-    private void sendParentAccessOtp(String phone) {
-        int code = 100000 + new Random().nextInt(900000);
-        generatedOtp = String.valueOf(code);
-        tvOtpSentInfo.setText("A 6-digit verification OTP was sent to " + phone + ".");
-
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS)
-                != PackageManager.PERMISSION_GRANTED) {
-            Toast.makeText(this, "SMS permission missing. Please allow SMS permission and tap Send OTP again.", Toast.LENGTH_LONG).show();
-            return;
-        }
-
-        try {
-            SmsManager smsManager = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
-                    ? getSystemService(SmsManager.class)
-                    : SmsManager.getDefault();
-
-            if (smsManager != null) {
-                String msg = "SmartSpend Parent Access OTP: " + generatedOtp + ". Do not share.";
-                smsManager.sendTextMessage(phone, null, msg, null, null);
-                Toast.makeText(this, "Parent OTP sent via SMS.", Toast.LENGTH_SHORT).show();
-            }
-        } catch (Exception e) {
-            Toast.makeText(this, "Failed to send OTP SMS: " + e.getMessage(), Toast.LENGTH_LONG).show();
-        }
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (isUnlocked) watchSpending();
     }
 
-    private void verifyOtp() {
-        String entered = etParentOtp.getText().toString().trim();
-        if (generatedOtp.isEmpty()) {
-            Toast.makeText(this, "Tap 'Send Verification OTP' first.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (entered.isEmpty()) {
-            Toast.makeText(this, "Enter the 6-digit OTP.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (entered.equals(generatedOtp)) {
-            unlockDashboard();
-        } else {
-            Toast.makeText(this, "Invalid OTP. Please try again.", Toast.LENGTH_SHORT).show();
-        }
+    private void watchSpending() {
+        if (spendingListener != null) return;
+        spendingListener = FirebaseHelper.getInstance().getDb().collection(Constants.COLLECTION_TRANSACTIONS)
+                .whereEqualTo("childId", targetChildId).addSnapshotListener((snapshot, error) -> {
+                    if (error != null) {
+                        Toast.makeText(this, "Live spending unavailable. Sign in again.", Toast.LENGTH_LONG).show();
+                    } else if (currentLimit != null) {
+                        refreshLiveSpending(targetChildId, currentLimit);
+                    }
+                });
+    }
+
+    @Override
+    protected void onStop() {
+        if (spendingListener != null) spendingListener.remove();
+        spendingListener = null;
+        super.onStop();
     }
 
     private void unlockDashboard() {
         isUnlocked = true;
+        watchSpending();
         layoutOtpGate.setVisibility(View.GONE);
         scrollParentContent.setVisibility(View.VISIBLE);
 
@@ -272,10 +225,9 @@ public class ParentDashboardActivity extends AppCompatActivity {
             }
 
             if (currentLimit == null) {
-                currentLimit = new SpendingLimit(
-                        targetChildId, targetParentPhone, targetChildId, 1000.0,
-                        SpendingLimit.PERIOD_DAILY, System.currentTimeMillis(), System.currentTimeMillis()
-                );
+                parentProgressBar.setVisibility(View.GONE);
+                Toast.makeText(this, "Budget unavailable. Check your connection.", Toast.LENGTH_LONG).show();
+                return;
             }
 
             populateLimitForm(currentLimit);
@@ -284,9 +236,9 @@ public class ParentDashboardActivity extends AppCompatActivity {
     }
 
     private void populateLimitForm(SpendingLimit limit) {
-        etNewLimitAmount.setText(String.format(Locale.US, "%.0f", limit.getLimitAmount()));
+        etNewLimitAmount.setText(String.format(Locale.US, "%.2f", limit.regularAmount()));
         String period = limit.getLimitPeriod();
-        tvParentPeriodBadge.setText(period + " Limit");
+        tvParentPeriodBadge.setText(period + " limit");
 
         if (SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(period)) {
             rbParentPerTx.setChecked(true);
@@ -306,26 +258,29 @@ public class ParentDashboardActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) return;
                 parentProgressBar.setVisibility(View.GONE);
 
-                tvParentSpentAmount.setText(String.format(Locale.US, "₹%.2f / ₹%.2f", totalSpent, limitAmount));
-                int progress = (limitAmount > 0) ? (int) Math.min(100, (totalSpent / limitAmount) * 100) : 0;
-                parentSpendingBar.setProgress(progress);
+                tvParentSpentAmount.setText(DashboardMoney.format(totalSpent) + " / " + DashboardMoney.format(limitAmount));
+                int progress = DashboardMoney.percent(totalSpent, limitAmount);
+                parentSpendingBar.setProgressCompat(progress, true);
 
-                boolean isPerTx = SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(limit.getLimitPeriod());
-                boolean isNear = !isExceeded && !isPerTx && limitAmount > 0 && (totalSpent / limitAmount) >= 0.80;
+                boolean isNear = progress >= 80;
 
-                if (isExceeded) {
+                if (totalSpent == limitAmount) {
+                    tvParentLimitStatus.setText("Full budget used");
+                    tvParentLimitStatus.setTextColor(getColor(R.color.budget_over));
+                    parentSpendingBar.setIndicatorColor(getColor(R.color.budget_over));
+                } else if (isExceeded) {
                     tvParentLimitStatus.setText(String.format(Locale.US, "Limit exceeded by ₹%.2f", remainingOrExcess));
-                    tvParentLimitStatus.setTextColor(getColor(R.color.smartspend_error));
-                    parentSpendingBar.setIndicatorColor(getColor(R.color.smartspend_error));
+                    tvParentLimitStatus.setTextColor(getColor(R.color.budget_over));
+                    parentSpendingBar.setIndicatorColor(getColor(R.color.budget_over));
                 } else if (isNear) {
-                    int amber = Color.parseColor("#D97706");
-                    tvParentLimitStatus.setText(String.format(Locale.US, "Near limit (80%%+) — ₹%.2f left", remainingOrExcess));
+                    int amber = getColor(R.color.budget_warning);
+                    tvParentLimitStatus.setText(String.format(Locale.US, "80%% or more used · ₹%,.2f left", remainingOrExcess));
                     tvParentLimitStatus.setTextColor(amber);
                     parentSpendingBar.setIndicatorColor(amber);
                 } else {
-                    tvParentLimitStatus.setText(String.format(Locale.US, "Within budget — ₹%.2f remaining", remainingOrExcess));
-                    tvParentLimitStatus.setTextColor(getColor(R.color.smartspend_success));
-                    parentSpendingBar.setIndicatorColor(getColor(R.color.smartspend_primary));
+                    tvParentLimitStatus.setText(String.format(Locale.US, "₹%,.2f left to spend", remainingOrExcess));
+                    tvParentLimitStatus.setTextColor(getColor(R.color.smartspend_accent));
+                    parentSpendingBar.setIndicatorColor(getColor(R.color.smartspend_accent));
                 }
             }
 
@@ -390,7 +345,7 @@ public class ParentDashboardActivity extends AppCompatActivity {
 
             if (task.isSuccessful()) {
                 currentLimit = updated;
-                tvParentPeriodBadge.setText(updated.getLimitPeriod() + " Limit");
+                tvParentPeriodBadge.setText(updated.getLimitPeriod() + " limit");
                 Toast.makeText(this, "Spending limit updated!", Toast.LENGTH_SHORT).show();
                 refreshLiveSpending(targetChildId, updated);
             } else {

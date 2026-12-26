@@ -1,45 +1,39 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Parent contact and limit records
-    match /parents/{phone} {
-      allow read: if true; // Needed for child verification during registration
-      allow create: if true; // Setup flow
-      allow update: if request.auth != null;
-      allow delete: if false;
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
     }
 
-    // User accounts
-    match /users/{userId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null && request.auth.uid == userId;
-      allow update: if request.auth != null && request.auth.uid == userId;
-      allow delete: if false;
+    match /users/{uid} {
+      allow get: if owns(uid);
+      allow create: if owns(uid) && request.resource.data.uid == uid;
+      allow update: if owns(uid) && request.resource.data.uid == uid
+        && request.resource.data.parentPhone == resource.data.parentPhone
+        && request.resource.data.parentId == resource.data.parentId;
     }
 
-    // Spending limits configured by parent
-    match /spendingLimits/{limitId} {
-      allow read: if request.auth != null;
-      allow create: if true; // During parent setup
-      allow update: if true; // During parent setup
-      allow delete: if false;
+    match /parents/{key} {
+      allow create: if owns(request.resource.data.childId)
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.parentPhone == key;
+      allow get: if owns(resource.data.childId);
     }
 
-    // Transactions created by child
-    match /transactions/{txId} {
-      allow read: if request.auth != null && resource.data.childId == request.auth.uid;
-      allow create: if request.auth != null && request.resource.data.childId == request.auth.uid;
-      allow update: if request.auth != null && resource.data.childId == request.auth.uid;
-      allow delete: if request.auth != null && resource.data.childId == request.auth.uid;
+    match /spendingLimits/{uid} {
+      allow get: if owns(uid);
+      allow create, update: if owns(uid) && request.resource.data.childId == uid
+        && request.resource.data.limitAmount is number && request.resource.data.limitAmount > 0;
     }
 
-    // Alerts collection
-    match /alerts/{alertId} {
-      allow read: if request.auth != null && resource.data.childId == request.auth.uid;
-      allow create: if request.auth != null;
-      allow update: if false; // Only backend Cloud Functions can update delivery state
-      allow delete: if false;
+    match /transactions/{id} {
+      allow read, delete: if owns(resource.data.childId);
+      allow create: if owns(request.resource.data.childId)
+        && request.resource.data.amount is number && request.resource.data.amount > 0;
+    }
+
+    match /alerts/{id} {
+      allow read: if owns(resource.data.childId);
+      allow create: if owns(request.resource.data.childId);
     }
   }
 }

@@ -128,47 +128,17 @@ public class ParentSetupActivity extends AppCompatActivity {
         RadioButton rb = findViewById(selectedRadioId);
         String limitPeriod = (rb != null) ? rb.getText().toString() : SpendingLimit.PERIOD_DAILY;
 
-        progressBar.setVisibility(View.VISIBLE);
-        btnSaveSetup.setEnabled(false);
-
-        long now = System.currentTimeMillis();
-        Parent parent = new Parent(phone, name, phone, email, true, now);
-        SpendingLimit limit = new SpendingLimit(phone, phone, null, limitAmount, limitPeriod, now, now);
-
-        FirebaseHelper helper = FirebaseHelper.getInstance();
-
-        Runnable doSave = () -> {
-            helper.saveParent(parent, parentTask -> {
-                if (parentTask.isSuccessful()) {
-                    helper.saveSpendingLimit(limit, limitTask -> {
-                        progressBar.setVisibility(View.GONE);
-                        btnSaveSetup.setEnabled(true);
-                        if (limitTask.isSuccessful()) {
-                            Intent intent = new Intent(ParentSetupActivity.this, ParentConfirmationActivity.class);
-                            intent.putExtra(Constants.EXTRA_PARENT_NAME, name);
-                            intent.putExtra(Constants.EXTRA_PARENT_PHONE, phone);
-                            intent.putExtra(Constants.EXTRA_LIMIT_AMOUNT, limitAmount);
-                            intent.putExtra(Constants.EXTRA_LIMIT_PERIOD, limitPeriod);
-                            startActivity(intent);
-                            finish();
-                        } else {
-                            String err = (limitTask.getException() != null) ? limitTask.getException().getMessage() : "Error";
-                            Toast.makeText(ParentSetupActivity.this, "Limit save error: " + err, Toast.LENGTH_LONG).show();
-                        }
-                    });
-                } else {
-                    progressBar.setVisibility(View.GONE);
-                    btnSaveSetup.setEnabled(true);
-                    String err = (parentTask.getException() != null) ? parentTask.getException().getMessage() : "Error";
-                    Toast.makeText(ParentSetupActivity.this, "Parent save error: " + err, Toast.LENGTH_LONG).show();
-                }
-            });
-        };
-
-        if (helper.getAuth().getCurrentUser() == null) {
-            helper.getAuth().signInAnonymously().addOnCompleteListener(authTask -> doSave.run());
-        } else {
-            doSave.run();
-        }
+        // Stage verified details privately until the student can authenticate.
+        getSharedPreferences(Constants.SETUP_PREFS, MODE_PRIVATE).edit().clear()
+                .putString("phone", phone).putString("name", name).putString("email", email)
+                .putString("period", limitPeriod).putString("amount", limitStr)
+                .putLong("time", System.currentTimeMillis()).apply();
+        Intent intent = new Intent(this, ParentConfirmationActivity.class);
+        intent.putExtra(Constants.EXTRA_PARENT_NAME, name);
+        intent.putExtra(Constants.EXTRA_PARENT_PHONE, phone);
+        intent.putExtra(Constants.EXTRA_LIMIT_AMOUNT, limitAmount);
+        intent.putExtra(Constants.EXTRA_LIMIT_PERIOD, limitPeriod);
+        startActivity(intent);
+        finish();
     }
 }
