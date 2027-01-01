@@ -1,0 +1,21 @@
+const fs=require("node:fs");
+process.chdir(__dirname);
+const csv=fs.readFileSync("sequences.csv","utf8").trim().split(/\r?\n/).slice(1).map(x=>x.split(","));
+const methods=["ASK_ALL","FIFO","LARGEST"];
+const rows=methods.map(m=>csv.find(r=>r[0]==="CORRECT"&&r[1]===m));
+let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460"><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#162c36">';
+const text=(x,y,s,size=18,c="#162c36")=>svg+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'">'+s+'</text>';
+text(40,48,"When does SmartSpend ask the student?",31);
+text(40,85,"163,840 simulated histories per policy, assuming immediate truthful replies",19);
+text(226,134,"Immediate questions",18,"#006657");text(625,134,"Items still open",18,"#74430a");
+rows.forEach((r,i)=>{
+ const y=155+75*i,n=Number(r[7]),open=Number(r[11]),w=n*726/491520;
+ if(n+open!==491520)throw Error("Unexpected total");
+ text(40,y+32,["Ask all","Oldest first","Largest first"][i],20);
+ svg+='<rect x="226" y="'+y+'" width="726" height="50" fill="#f9dca6"/><rect x="226" y="'+y+'" width="'+w+'" height="50" fill="#006657"/>';
+ text(245,y+32,n.toLocaleString("en-US"),20,"white");
+ if(open)text(245+w,y+32,open.toLocaleString("en-US"),20);
+});
+text(40,407,"Each policy preserved all 180,468 simulated alert events.",19);
+text(40,437,"If every open item needs a later question, all three policies require 491,520 questions.",18);
+fs.writeFileSync("prompts.svg",svg+"</g></svg>");

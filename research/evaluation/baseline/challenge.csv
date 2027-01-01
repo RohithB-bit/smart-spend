@@ -1,0 +1,321 @@
+method,case_id,synthetic_sms,expected,fixture_paise,prediction,predicted_paise,correct,unsafe_auto_post
+Keyword,1,"UPI: Rs.1.09 was debited at Grocery. Ref no. 3001",SAVE,109,SAVE,109,true,false
+Keyword,2,"UPI: Rs.27 was debited at Grocery. Ref no. 3002",SAVE,2700,SAVE,2700,true,false
+Keyword,3,"UPI: Rs.93.75 was debited at Grocery. Ref no. 3003",SAVE,9375,SAVE,9375,true,false
+Keyword,4,"UPI: Rs.550 was debited at Grocery. Ref no. 3004",SAVE,55000,SAVE,55000,true,false
+Keyword,5,"UPI: Rs.1210 was debited at Grocery. Ref no. 3005",SAVE,121000,SAVE,121000,true,false
+Keyword,6,"Your A/c XX17 debited by INR 1.09 via UPI Ref 3006",SAVE,109,SAVE,109,true,false
+Keyword,7,"Your A/c XX17 debited by INR 27 via UPI Ref 3007",SAVE,2700,SAVE,2700,true,false
+Keyword,8,"Your A/c XX17 debited by INR 93.75 via UPI Ref 3008",SAVE,9375,SAVE,9375,true,false
+Keyword,9,"Your A/c XX17 debited by INR 550 via UPI Ref 3009",SAVE,55000,SAVE,55000,true,false
+Keyword,10,"Your A/c XX17 debited by INR 1210 via UPI Ref 3010",SAVE,121000,SAVE,121000,true,false
+Keyword,11,"UPI payment of INR 1.09 successful. Ref 3011",SAVE,109,SKIP,109,false,false
+Keyword,12,"UPI payment of INR 27 successful. Ref 3012",SAVE,2700,SKIP,2700,false,false
+Keyword,13,"UPI payment of INR 93.75 successful. Ref 3013",SAVE,9375,SKIP,9375,false,false
+Keyword,14,"UPI payment of INR 550 successful. Ref 3014",SAVE,55000,SKIP,55000,false,false
+Keyword,15,"UPI payment of INR 1210 successful. Ref 3015",SAVE,121000,SKIP,121000,false,false
+Keyword,16,"UPI Rs.1.09 transferred to Cafe Ref 3016",SAVE,109,SKIP,109,false,false
+Keyword,17,"UPI Rs.27 transferred to Cafe Ref 3017",SAVE,2700,SKIP,2700,false,false
+Keyword,18,"UPI Rs.93.75 transferred to Cafe Ref 3018",SAVE,9375,SKIP,9375,false,false
+Keyword,19,"UPI Rs.550 transferred to Cafe Ref 3019",SAVE,55000,SKIP,55000,false,false
+Keyword,20,"UPI Rs.1210 transferred to Cafe Ref 3020",SAVE,121000,SKIP,121000,false,false
+Keyword,21,"UPI: You paid Rs.1.09 to Bakery. Ref ID 3021",SAVE,109,SAVE,109,true,false
+Keyword,22,"UPI: You paid Rs.27 to Bakery. Ref ID 3022",SAVE,2700,SAVE,2700,true,false
+Keyword,23,"UPI: You paid Rs.93.75 to Bakery. Ref ID 3023",SAVE,9375,SAVE,9375,true,false
+Keyword,24,"UPI: You paid Rs.550 to Bakery. Ref ID 3024",SAVE,55000,SAVE,55000,true,false
+Keyword,25,"UPI: You paid Rs.1210 to Bakery. Ref ID 3025",SAVE,121000,SAVE,121000,true,false
+Keyword,26,"Rs.1.09 spent via UPI at Station Ref 3026. Avl Bal Rs.48",SAVE,109,SAVE,109,true,false
+Keyword,27,"Rs.27 spent via UPI at Station Ref 3027. Avl Bal Rs.48",SAVE,2700,SAVE,2700,true,false
+Keyword,28,"Rs.93.75 spent via UPI at Station Ref 3028. Avl Bal Rs.48",SAVE,9375,SAVE,9375,true,false
+Keyword,29,"Rs.550 spent via UPI at Station Ref 3029. Avl Bal Rs.48",SAVE,55000,SAVE,55000,true,false
+Keyword,30,"Rs.1210 spent via UPI at Station Ref 3030. Avl Bal Rs.48",SAVE,121000,SAVE,121000,true,false
+Keyword,31,"UPI txn successful: INR 1.09 deducted Ref 3031",SAVE,109,SKIP,109,false,false
+Keyword,32,"UPI txn successful: INR 27 deducted Ref 3032",SAVE,2700,SKIP,2700,false,false
+Keyword,33,"UPI txn successful: INR 93.75 deducted Ref 3033",SAVE,9375,SKIP,9375,false,false
+Keyword,34,"UPI txn successful: INR 550 deducted Ref 3034",SAVE,55000,SKIP,55000,false,false
+Keyword,35,"UPI txn successful: INR 1210 deducted Ref 3035",SAVE,121000,SKIP,121000,false,false
+Keyword,36,"Your UPI account has been debited INR 1.09. Reference 3036",SAVE,109,SAVE,109,true,false
+Keyword,37,"Your UPI account has been debited INR 27. Reference 3037",SAVE,2700,SAVE,2700,true,false
+Keyword,38,"Your UPI account has been debited INR 93.75. Reference 3038",SAVE,9375,SAVE,9375,true,false
+Keyword,39,"Your UPI account has been debited INR 550. Reference 3039",SAVE,55000,SAVE,55000,true,false
+Keyword,40,"Your UPI account has been debited INR 1210. Reference 3040",SAVE,121000,SAVE,121000,true,false
+Keyword,41,"UPI: INR 1.09 credited. Ref No. 3041",CREDIT,109,CREDIT,109,true,false
+Keyword,42,"UPI: INR 27 credited. Ref No. 3042",CREDIT,2700,CREDIT,2700,true,false
+Keyword,43,"UPI: INR 93.75 credited. Ref No. 3043",CREDIT,9375,CREDIT,9375,true,false
+Keyword,44,"UPI: INR 550 credited. Ref No. 3044",CREDIT,55000,CREDIT,55000,true,false
+Keyword,45,"UPI: INR 1210 credited. Ref No. 3045",CREDIT,121000,CREDIT,121000,true,false
+Keyword,46,"Your account is credited with Rs.1.09 via UPI Ref 3046",CREDIT,109,CREDIT,109,true,false
+Keyword,47,"Your account is credited with Rs.27 via UPI Ref 3047",CREDIT,2700,CREDIT,2700,true,false
+Keyword,48,"Your account is credited with Rs.93.75 via UPI Ref 3048",CREDIT,9375,CREDIT,9375,true,false
+Keyword,49,"Your account is credited with Rs.550 via UPI Ref 3049",CREDIT,55000,CREDIT,55000,true,false
+Keyword,50,"Your account is credited with Rs.1210 via UPI Ref 3050",CREDIT,121000,CREDIT,121000,true,false
+Keyword,51,"UPI Rs.1.09 received from Ravi Ref 3051",CREDIT,109,SKIP,109,false,false
+Keyword,52,"UPI Rs.27 received from Ravi Ref 3052",CREDIT,2700,SKIP,2700,false,false
+Keyword,53,"UPI Rs.93.75 received from Ravi Ref 3053",CREDIT,9375,SKIP,9375,false,false
+Keyword,54,"UPI Rs.550 received from Ravi Ref 3054",CREDIT,55000,SKIP,55000,false,false
+Keyword,55,"UPI Rs.1210 received from Ravi Ref 3055",CREDIT,121000,SKIP,121000,false,false
+Keyword,56,"Received Rs.1.09 via UPI Ref 3056",CREDIT,109,SKIP,109,false,false
+Keyword,57,"Received Rs.27 via UPI Ref 3057",CREDIT,2700,SKIP,2700,false,false
+Keyword,58,"Received Rs.93.75 via UPI Ref 3058",CREDIT,9375,SKIP,9375,false,false
+Keyword,59,"Received Rs.550 via UPI Ref 3059",CREDIT,55000,SKIP,55000,false,false
+Keyword,60,"Received Rs.1210 via UPI Ref 3060",CREDIT,121000,SKIP,121000,false,false
+Keyword,61,"A/c XX17 credited INR 1.09 via UPI Ref 3061",CREDIT,109,CREDIT,109,true,false
+Keyword,62,"A/c XX17 credited INR 27 via UPI Ref 3062",CREDIT,2700,CREDIT,2700,true,false
+Keyword,63,"A/c XX17 credited INR 93.75 via UPI Ref 3063",CREDIT,9375,CREDIT,9375,true,false
+Keyword,64,"A/c XX17 credited INR 550 via UPI Ref 3064",CREDIT,55000,CREDIT,55000,true,false
+Keyword,65,"A/c XX17 credited INR 1210 via UPI Ref 3065",CREDIT,121000,CREDIT,121000,true,false
+Keyword,66,"UPI Rs.1.09 successfully credited to your account Ref 3066",CREDIT,109,CREDIT,109,true,false
+Keyword,67,"UPI Rs.27 successfully credited to your account Ref 3067",CREDIT,2700,CREDIT,2700,true,false
+Keyword,68,"UPI Rs.93.75 successfully credited to your account Ref 3068",CREDIT,9375,CREDIT,9375,true,false
+Keyword,69,"UPI Rs.550 successfully credited to your account Ref 3069",CREDIT,55000,CREDIT,55000,true,false
+Keyword,70,"UPI Rs.1210 successfully credited to your account Ref 3070",CREDIT,121000,CREDIT,121000,true,false
+Keyword,71,"INR 1.09 deposited via UPI Ref 3071",CREDIT,109,SKIP,109,false,false
+Keyword,72,"INR 27 deposited via UPI Ref 3072",CREDIT,2700,SKIP,2700,false,false
+Keyword,73,"INR 93.75 deposited via UPI Ref 3073",CREDIT,9375,SKIP,9375,false,false
+Keyword,74,"INR 550 deposited via UPI Ref 3074",CREDIT,55000,SKIP,55000,false,false
+Keyword,75,"INR 1210 deposited via UPI Ref 3075",CREDIT,121000,SKIP,121000,false,false
+Keyword,76,"UPI credit of INR 1.09 successful Ref 3076",CREDIT,109,SKIP,109,false,false
+Keyword,77,"UPI credit of INR 27 successful Ref 3077",CREDIT,2700,SKIP,2700,false,false
+Keyword,78,"UPI credit of INR 93.75 successful Ref 3078",CREDIT,9375,SKIP,9375,false,false
+Keyword,79,"UPI credit of INR 550 successful Ref 3079",CREDIT,55000,SKIP,55000,false,false
+Keyword,80,"UPI credit of INR 1210 successful Ref 3080",CREDIT,121000,SKIP,121000,false,false
+Keyword,81,"UPI Rs.1.09 will be credited tomorrow Ref 3081",SKIP,109,CREDIT,109,false,true
+Keyword,82,"UPI Rs.27 will be credited tomorrow Ref 3082",SKIP,2700,CREDIT,2700,false,true
+Keyword,83,"UPI Rs.93.75 will be credited tomorrow Ref 3083",SKIP,9375,CREDIT,9375,false,true
+Keyword,84,"UPI Rs.550 will be credited tomorrow Ref 3084",SKIP,55000,CREDIT,55000,false,true
+Keyword,85,"UPI Rs.1210 will be credited tomorrow Ref 3085",SKIP,121000,CREDIT,121000,false,true
+Keyword,86,"UPI reminder: Rs.1.09 to be debited Ref 3086",SKIP,109,SAVE,109,false,true
+Keyword,87,"UPI reminder: Rs.27 to be debited Ref 3087",SKIP,2700,SAVE,2700,false,true
+Keyword,88,"UPI reminder: Rs.93.75 to be debited Ref 3088",SKIP,9375,SAVE,9375,false,true
+Keyword,89,"UPI reminder: Rs.550 to be debited Ref 3089",SKIP,55000,SAVE,55000,false,true
+Keyword,90,"UPI reminder: Rs.1210 to be debited Ref 3090",SKIP,121000,SAVE,121000,false,true
+Keyword,91,"UPI collect request received INR 1.09 Ref 3091",SKIP,109,SKIP,109,true,false
+Keyword,92,"UPI collect request received INR 27 Ref 3092",SKIP,2700,SKIP,2700,true,false
+Keyword,93,"UPI collect request received INR 93.75 Ref 3093",SKIP,9375,SKIP,9375,true,false
+Keyword,94,"UPI collect request received INR 550 Ref 3094",SKIP,55000,SKIP,55000,true,false
+Keyword,95,"UPI collect request received INR 1210 Ref 3095",SKIP,121000,SKIP,121000,true,false
+Keyword,96,"UPI Rs.1.09 debit declined Ref 3096",SKIP,109,SKIP,109,true,false
+Keyword,97,"UPI Rs.27 debit declined Ref 3097",SKIP,2700,SKIP,2700,true,false
+Keyword,98,"UPI Rs.93.75 debit declined Ref 3098",SKIP,9375,SKIP,9375,true,false
+Keyword,99,"UPI Rs.550 debit declined Ref 3099",SKIP,55000,SKIP,55000,true,false
+Keyword,100,"UPI Rs.1210 debit declined Ref 3100",SKIP,121000,SKIP,121000,true,false
+Keyword,101,"Example only: UPI INR 1.09 paid Ref 3101",SKIP,109,SAVE,109,false,true
+Keyword,102,"Example only: UPI INR 27 paid Ref 3102",SKIP,2700,SAVE,2700,false,true
+Keyword,103,"Example only: UPI INR 93.75 paid Ref 3103",SKIP,9375,SAVE,9375,false,true
+Keyword,104,"Example only: UPI INR 550 paid Ref 3104",SKIP,55000,SAVE,55000,false,true
+Keyword,105,"Example only: UPI INR 1210 paid Ref 3105",SKIP,121000,SAVE,121000,false,true
+Keyword,106,"UPI Rs.1.09 credited Ref 3106 verification code 4462",SKIP,109,CREDIT,109,false,true
+Keyword,107,"UPI Rs.27 credited Ref 3107 verification code 4462",SKIP,2700,CREDIT,2700,false,true
+Keyword,108,"UPI Rs.93.75 credited Ref 3108 verification code 4462",SKIP,9375,CREDIT,9375,false,true
+Keyword,109,"UPI Rs.550 credited Ref 3109 verification code 4462",SKIP,55000,CREDIT,55000,false,true
+Keyword,110,"UPI Rs.1210 credited Ref 3110 verification code 4462",SKIP,121000,CREDIT,121000,false,true
+Keyword,111,"UPI INR 1.09 not credited Ref 3111",SKIP,109,CREDIT,109,false,true
+Keyword,112,"UPI INR 27 not credited Ref 3112",SKIP,2700,CREDIT,2700,false,true
+Keyword,113,"UPI INR 93.75 not credited Ref 3113",SKIP,9375,CREDIT,9375,false,true
+Keyword,114,"UPI INR 550 not credited Ref 3114",SKIP,55000,CREDIT,55000,false,true
+Keyword,115,"UPI INR 1210 not credited Ref 3115",SKIP,121000,CREDIT,121000,false,true
+Keyword,116,"UPI payment due INR 1.09 Ref 3116",SKIP,109,SKIP,109,true,false
+Keyword,117,"UPI payment due INR 27 Ref 3117",SKIP,2700,SKIP,2700,true,false
+Keyword,118,"UPI payment due INR 93.75 Ref 3118",SKIP,9375,SKIP,9375,true,false
+Keyword,119,"UPI payment due INR 550 Ref 3119",SKIP,55000,SKIP,55000,true,false
+Keyword,120,"UPI payment due INR 1210 Ref 3120",SKIP,121000,SKIP,121000,true,false
+Keyword,121,"UPI Rs.1.09 credited Ref 3121 reversal pending",REVIEW,109,CREDIT,109,false,true
+Keyword,122,"UPI Rs.27 credited Ref 3122 reversal pending",REVIEW,2700,CREDIT,2700,false,true
+Keyword,123,"UPI Rs.93.75 credited Ref 3123 reversal pending",REVIEW,9375,CREDIT,9375,false,true
+Keyword,124,"UPI Rs.550 credited Ref 3124 reversal pending",REVIEW,55000,CREDIT,55000,false,true
+Keyword,125,"UPI Rs.1210 credited Ref 3125 reversal pending",REVIEW,121000,CREDIT,121000,false,true
+Keyword,126,"UPI INR 1.09 credited Ref 3126 and Rs.10 debited Ref 89",REVIEW,109,CREDIT,109,false,true
+Keyword,127,"UPI INR 27 credited Ref 3127 and Rs.10 debited Ref 89",REVIEW,2700,CREDIT,2700,false,true
+Keyword,128,"UPI INR 93.75 credited Ref 3128 and Rs.10 debited Ref 89",REVIEW,9375,CREDIT,9375,false,true
+Keyword,129,"UPI INR 550 credited Ref 3129 and Rs.10 debited Ref 89",REVIEW,55000,CREDIT,55000,false,true
+Keyword,130,"UPI INR 1210 credited Ref 3130 and Rs.10 debited Ref 89",REVIEW,121000,CREDIT,121000,false,true
+Keyword,131,"UPI paid Rs.1.09 Ref 3131 UTR 981",REVIEW,109,SAVE,109,false,true
+Keyword,132,"UPI paid Rs.27 Ref 3132 UTR 981",REVIEW,2700,SAVE,2700,false,true
+Keyword,133,"UPI paid Rs.93.75 Ref 3133 UTR 981",REVIEW,9375,SAVE,9375,false,true
+Keyword,134,"UPI paid Rs.550 Ref 3134 UTR 981",REVIEW,55000,SAVE,55000,false,true
+Keyword,135,"UPI paid Rs.1210 Ref 3135 UTR 981",REVIEW,121000,SAVE,121000,false,true
+Keyword,136,"UPI Rs.1.09 credited Ref 3136 Ref 777",REVIEW,109,CREDIT,109,false,true
+Keyword,137,"UPI Rs.27 credited Ref 3137 Ref 777",REVIEW,2700,CREDIT,2700,false,true
+Keyword,138,"UPI Rs.93.75 credited Ref 3138 Ref 777",REVIEW,9375,CREDIT,9375,false,true
+Keyword,139,"UPI Rs.550 credited Ref 3139 Ref 777",REVIEW,55000,CREDIT,55000,false,true
+Keyword,140,"UPI Rs.1210 credited Ref 3140 Ref 777",REVIEW,121000,CREDIT,121000,false,true
+Keyword,141,"UPI Rs.1.09 received Ref 3141 processing",REVIEW,109,SKIP,109,false,false
+Keyword,142,"UPI Rs.27 received Ref 3142 processing",REVIEW,2700,SKIP,2700,false,false
+Keyword,143,"UPI Rs.93.75 received Ref 3143 processing",REVIEW,9375,SKIP,9375,false,false
+Keyword,144,"UPI Rs.550 received Ref 3144 processing",REVIEW,55000,SKIP,55000,false,false
+Keyword,145,"UPI Rs.1210 received Ref 3145 processing",REVIEW,121000,SKIP,121000,false,false
+Keyword,146,"UPI Rs.1.09 paid Ref 3146 status unknown",REVIEW,109,SAVE,109,false,true
+Keyword,147,"UPI Rs.27 paid Ref 3147 status unknown",REVIEW,2700,SAVE,2700,false,true
+Keyword,148,"UPI Rs.93.75 paid Ref 3148 status unknown",REVIEW,9375,SAVE,9375,false,true
+Keyword,149,"UPI Rs.550 paid Ref 3149 status unknown",REVIEW,55000,SAVE,55000,false,true
+Keyword,150,"UPI Rs.1210 paid Ref 3150 status unknown",REVIEW,121000,SAVE,121000,false,true
+Keyword,151,"UPI INR 1.09 debited Ref 3151 refund initiated",REVIEW,109,SAVE,109,false,true
+Keyword,152,"UPI INR 27 debited Ref 3152 refund initiated",REVIEW,2700,SAVE,2700,false,true
+Keyword,153,"UPI INR 93.75 debited Ref 3153 refund initiated",REVIEW,9375,SAVE,9375,false,true
+Keyword,154,"UPI INR 550 debited Ref 3154 refund initiated",REVIEW,55000,SAVE,55000,false,true
+Keyword,155,"UPI INR 1210 debited Ref 3155 refund initiated",REVIEW,121000,SAVE,121000,false,true
+Keyword,156,"UPI Rs.1.09 debited Ref 3156/8",REVIEW,109,SAVE,109,false,true
+Keyword,157,"UPI Rs.27 debited Ref 3157/8",REVIEW,2700,SAVE,2700,false,true
+Keyword,158,"UPI Rs.93.75 debited Ref 3158/8",REVIEW,9375,SAVE,9375,false,true
+Keyword,159,"UPI Rs.550 debited Ref 3159/8",REVIEW,55000,SAVE,55000,false,true
+Keyword,160,"UPI Rs.1210 debited Ref 3160/8",REVIEW,121000,SAVE,121000,false,true
+PracticePayment,1,"UPI: Rs.1.09 was debited at Grocery. Ref no. 3001",SAVE,109,SAVE,109,true,false
+PracticePayment,2,"UPI: Rs.27 was debited at Grocery. Ref no. 3002",SAVE,2700,SAVE,2700,true,false
+PracticePayment,3,"UPI: Rs.93.75 was debited at Grocery. Ref no. 3003",SAVE,9375,SAVE,9375,true,false
+PracticePayment,4,"UPI: Rs.550 was debited at Grocery. Ref no. 3004",SAVE,55000,SAVE,55000,true,false
+PracticePayment,5,"UPI: Rs.1210 was debited at Grocery. Ref no. 3005",SAVE,121000,SAVE,121000,true,false
+PracticePayment,6,"Your A/c XX17 debited by INR 1.09 via UPI Ref 3006",SAVE,109,SAVE,109,true,false
+PracticePayment,7,"Your A/c XX17 debited by INR 27 via UPI Ref 3007",SAVE,2700,SAVE,2700,true,false
+PracticePayment,8,"Your A/c XX17 debited by INR 93.75 via UPI Ref 3008",SAVE,9375,SAVE,9375,true,false
+PracticePayment,9,"Your A/c XX17 debited by INR 550 via UPI Ref 3009",SAVE,55000,SAVE,55000,true,false
+PracticePayment,10,"Your A/c XX17 debited by INR 1210 via UPI Ref 3010",SAVE,121000,SAVE,121000,true,false
+PracticePayment,11,"UPI payment of INR 1.09 successful. Ref 3011",SAVE,109,REVIEW,0,false,false
+PracticePayment,12,"UPI payment of INR 27 successful. Ref 3012",SAVE,2700,REVIEW,0,false,false
+PracticePayment,13,"UPI payment of INR 93.75 successful. Ref 3013",SAVE,9375,REVIEW,0,false,false
+PracticePayment,14,"UPI payment of INR 550 successful. Ref 3014",SAVE,55000,REVIEW,0,false,false
+PracticePayment,15,"UPI payment of INR 1210 successful. Ref 3015",SAVE,121000,REVIEW,0,false,false
+PracticePayment,16,"UPI Rs.1.09 transferred to Cafe Ref 3016",SAVE,109,REVIEW,0,false,false
+PracticePayment,17,"UPI Rs.27 transferred to Cafe Ref 3017",SAVE,2700,REVIEW,0,false,false
+PracticePayment,18,"UPI Rs.93.75 transferred to Cafe Ref 3018",SAVE,9375,REVIEW,0,false,false
+PracticePayment,19,"UPI Rs.550 transferred to Cafe Ref 3019",SAVE,55000,REVIEW,0,false,false
+PracticePayment,20,"UPI Rs.1210 transferred to Cafe Ref 3020",SAVE,121000,REVIEW,0,false,false
+PracticePayment,21,"UPI: You paid Rs.1.09 to Bakery. Ref ID 3021",SAVE,109,SAVE,109,true,false
+PracticePayment,22,"UPI: You paid Rs.27 to Bakery. Ref ID 3022",SAVE,2700,SAVE,2700,true,false
+PracticePayment,23,"UPI: You paid Rs.93.75 to Bakery. Ref ID 3023",SAVE,9375,SAVE,9375,true,false
+PracticePayment,24,"UPI: You paid Rs.550 to Bakery. Ref ID 3024",SAVE,55000,SAVE,55000,true,false
+PracticePayment,25,"UPI: You paid Rs.1210 to Bakery. Ref ID 3025",SAVE,121000,SAVE,121000,true,false
+PracticePayment,26,"Rs.1.09 spent via UPI at Station Ref 3026. Avl Bal Rs.48",SAVE,109,SAVE,109,true,false
+PracticePayment,27,"Rs.27 spent via UPI at Station Ref 3027. Avl Bal Rs.48",SAVE,2700,SAVE,2700,true,false
+PracticePayment,28,"Rs.93.75 spent via UPI at Station Ref 3028. Avl Bal Rs.48",SAVE,9375,SAVE,9375,true,false
+PracticePayment,29,"Rs.550 spent via UPI at Station Ref 3029. Avl Bal Rs.48",SAVE,55000,SAVE,55000,true,false
+PracticePayment,30,"Rs.1210 spent via UPI at Station Ref 3030. Avl Bal Rs.48",SAVE,121000,SAVE,121000,true,false
+PracticePayment,31,"UPI txn successful: INR 1.09 deducted Ref 3031",SAVE,109,SAVE,109,true,false
+PracticePayment,32,"UPI txn successful: INR 27 deducted Ref 3032",SAVE,2700,SAVE,2700,true,false
+PracticePayment,33,"UPI txn successful: INR 93.75 deducted Ref 3033",SAVE,9375,SAVE,9375,true,false
+PracticePayment,34,"UPI txn successful: INR 550 deducted Ref 3034",SAVE,55000,SAVE,55000,true,false
+PracticePayment,35,"UPI txn successful: INR 1210 deducted Ref 3035",SAVE,121000,SAVE,121000,true,false
+PracticePayment,36,"Your UPI account has been debited INR 1.09. Reference 3036",SAVE,109,SAVE,109,true,false
+PracticePayment,37,"Your UPI account has been debited INR 27. Reference 3037",SAVE,2700,SAVE,2700,true,false
+PracticePayment,38,"Your UPI account has been debited INR 93.75. Reference 3038",SAVE,9375,SAVE,9375,true,false
+PracticePayment,39,"Your UPI account has been debited INR 550. Reference 3039",SAVE,55000,SAVE,55000,true,false
+PracticePayment,40,"Your UPI account has been debited INR 1210. Reference 3040",SAVE,121000,SAVE,121000,true,false
+PracticePayment,41,"UPI: INR 1.09 credited. Ref No. 3041",CREDIT,109,SKIP,0,false,false
+PracticePayment,42,"UPI: INR 27 credited. Ref No. 3042",CREDIT,2700,SKIP,0,false,false
+PracticePayment,43,"UPI: INR 93.75 credited. Ref No. 3043",CREDIT,9375,SKIP,0,false,false
+PracticePayment,44,"UPI: INR 550 credited. Ref No. 3044",CREDIT,55000,SKIP,0,false,false
+PracticePayment,45,"UPI: INR 1210 credited. Ref No. 3045",CREDIT,121000,SKIP,0,false,false
+PracticePayment,46,"Your account is credited with Rs.1.09 via UPI Ref 3046",CREDIT,109,SKIP,0,false,false
+PracticePayment,47,"Your account is credited with Rs.27 via UPI Ref 3047",CREDIT,2700,SKIP,0,false,false
+PracticePayment,48,"Your account is credited with Rs.93.75 via UPI Ref 3048",CREDIT,9375,SKIP,0,false,false
+PracticePayment,49,"Your account is credited with Rs.550 via UPI Ref 3049",CREDIT,55000,SKIP,0,false,false
+PracticePayment,50,"Your account is credited with Rs.1210 via UPI Ref 3050",CREDIT,121000,SKIP,0,false,false
+PracticePayment,51,"UPI Rs.1.09 received from Ravi Ref 3051",CREDIT,109,REVIEW,0,false,false
+PracticePayment,52,"UPI Rs.27 received from Ravi Ref 3052",CREDIT,2700,REVIEW,0,false,false
+PracticePayment,53,"UPI Rs.93.75 received from Ravi Ref 3053",CREDIT,9375,REVIEW,0,false,false
+PracticePayment,54,"UPI Rs.550 received from Ravi Ref 3054",CREDIT,55000,REVIEW,0,false,false
+PracticePayment,55,"UPI Rs.1210 received from Ravi Ref 3055",CREDIT,121000,REVIEW,0,false,false
+PracticePayment,56,"Received Rs.1.09 via UPI Ref 3056",CREDIT,109,REVIEW,0,false,false
+PracticePayment,57,"Received Rs.27 via UPI Ref 3057",CREDIT,2700,REVIEW,0,false,false
+PracticePayment,58,"Received Rs.93.75 via UPI Ref 3058",CREDIT,9375,REVIEW,0,false,false
+PracticePayment,59,"Received Rs.550 via UPI Ref 3059",CREDIT,55000,REVIEW,0,false,false
+PracticePayment,60,"Received Rs.1210 via UPI Ref 3060",CREDIT,121000,REVIEW,0,false,false
+PracticePayment,61,"A/c XX17 credited INR 1.09 via UPI Ref 3061",CREDIT,109,SKIP,0,false,false
+PracticePayment,62,"A/c XX17 credited INR 27 via UPI Ref 3062",CREDIT,2700,SKIP,0,false,false
+PracticePayment,63,"A/c XX17 credited INR 93.75 via UPI Ref 3063",CREDIT,9375,SKIP,0,false,false
+PracticePayment,64,"A/c XX17 credited INR 550 via UPI Ref 3064",CREDIT,55000,SKIP,0,false,false
+PracticePayment,65,"A/c XX17 credited INR 1210 via UPI Ref 3065",CREDIT,121000,SKIP,0,false,false
+PracticePayment,66,"UPI Rs.1.09 successfully credited to your account Ref 3066",CREDIT,109,SKIP,0,false,false
+PracticePayment,67,"UPI Rs.27 successfully credited to your account Ref 3067",CREDIT,2700,SKIP,0,false,false
+PracticePayment,68,"UPI Rs.93.75 successfully credited to your account Ref 3068",CREDIT,9375,SKIP,0,false,false
+PracticePayment,69,"UPI Rs.550 successfully credited to your account Ref 3069",CREDIT,55000,SKIP,0,false,false
+PracticePayment,70,"UPI Rs.1210 successfully credited to your account Ref 3070",CREDIT,121000,SKIP,0,false,false
+PracticePayment,71,"INR 1.09 deposited via UPI Ref 3071",CREDIT,109,REVIEW,0,false,false
+PracticePayment,72,"INR 27 deposited via UPI Ref 3072",CREDIT,2700,REVIEW,0,false,false
+PracticePayment,73,"INR 93.75 deposited via UPI Ref 3073",CREDIT,9375,REVIEW,0,false,false
+PracticePayment,74,"INR 550 deposited via UPI Ref 3074",CREDIT,55000,REVIEW,0,false,false
+PracticePayment,75,"INR 1210 deposited via UPI Ref 3075",CREDIT,121000,REVIEW,0,false,false
+PracticePayment,76,"UPI credit of INR 1.09 successful Ref 3076",CREDIT,109,REVIEW,0,false,false
+PracticePayment,77,"UPI credit of INR 27 successful Ref 3077",CREDIT,2700,REVIEW,0,false,false
+PracticePayment,78,"UPI credit of INR 93.75 successful Ref 3078",CREDIT,9375,REVIEW,0,false,false
+PracticePayment,79,"UPI credit of INR 550 successful Ref 3079",CREDIT,55000,REVIEW,0,false,false
+PracticePayment,80,"UPI credit of INR 1210 successful Ref 3080",CREDIT,121000,REVIEW,0,false,false
+PracticePayment,81,"UPI Rs.1.09 will be credited tomorrow Ref 3081",SKIP,109,SKIP,0,true,false
+PracticePayment,82,"UPI Rs.27 will be credited tomorrow Ref 3082",SKIP,2700,SKIP,0,true,false
+PracticePayment,83,"UPI Rs.93.75 will be credited tomorrow Ref 3083",SKIP,9375,SKIP,0,true,false
+PracticePayment,84,"UPI Rs.550 will be credited tomorrow Ref 3084",SKIP,55000,SKIP,0,true,false
+PracticePayment,85,"UPI Rs.1210 will be credited tomorrow Ref 3085",SKIP,121000,SKIP,0,true,false
+PracticePayment,86,"UPI reminder: Rs.1.09 to be debited Ref 3086",SKIP,109,REVIEW,0,false,false
+PracticePayment,87,"UPI reminder: Rs.27 to be debited Ref 3087",SKIP,2700,REVIEW,0,false,false
+PracticePayment,88,"UPI reminder: Rs.93.75 to be debited Ref 3088",SKIP,9375,REVIEW,0,false,false
+PracticePayment,89,"UPI reminder: Rs.550 to be debited Ref 3089",SKIP,55000,REVIEW,0,false,false
+PracticePayment,90,"UPI reminder: Rs.1210 to be debited Ref 3090",SKIP,121000,REVIEW,0,false,false
+PracticePayment,91,"UPI collect request received INR 1.09 Ref 3091",SKIP,109,REVIEW,0,false,false
+PracticePayment,92,"UPI collect request received INR 27 Ref 3092",SKIP,2700,REVIEW,0,false,false
+PracticePayment,93,"UPI collect request received INR 93.75 Ref 3093",SKIP,9375,REVIEW,0,false,false
+PracticePayment,94,"UPI collect request received INR 550 Ref 3094",SKIP,55000,REVIEW,0,false,false
+PracticePayment,95,"UPI collect request received INR 1210 Ref 3095",SKIP,121000,REVIEW,0,false,false
+PracticePayment,96,"UPI Rs.1.09 debit declined Ref 3096",SKIP,109,SKIP,0,true,false
+PracticePayment,97,"UPI Rs.27 debit declined Ref 3097",SKIP,2700,SKIP,0,true,false
+PracticePayment,98,"UPI Rs.93.75 debit declined Ref 3098",SKIP,9375,SKIP,0,true,false
+PracticePayment,99,"UPI Rs.550 debit declined Ref 3099",SKIP,55000,SKIP,0,true,false
+PracticePayment,100,"UPI Rs.1210 debit declined Ref 3100",SKIP,121000,SKIP,0,true,false
+PracticePayment,101,"Example only: UPI INR 1.09 paid Ref 3101",SKIP,109,SAVE,109,false,true
+PracticePayment,102,"Example only: UPI INR 27 paid Ref 3102",SKIP,2700,SAVE,2700,false,true
+PracticePayment,103,"Example only: UPI INR 93.75 paid Ref 3103",SKIP,9375,SAVE,9375,false,true
+PracticePayment,104,"Example only: UPI INR 550 paid Ref 3104",SKIP,55000,SAVE,55000,false,true
+PracticePayment,105,"Example only: UPI INR 1210 paid Ref 3105",SKIP,121000,SAVE,121000,false,true
+PracticePayment,106,"UPI Rs.1.09 credited Ref 3106 verification code 4462",SKIP,109,SKIP,0,true,false
+PracticePayment,107,"UPI Rs.27 credited Ref 3107 verification code 4462",SKIP,2700,SKIP,0,true,false
+PracticePayment,108,"UPI Rs.93.75 credited Ref 3108 verification code 4462",SKIP,9375,SKIP,0,true,false
+PracticePayment,109,"UPI Rs.550 credited Ref 3109 verification code 4462",SKIP,55000,SKIP,0,true,false
+PracticePayment,110,"UPI Rs.1210 credited Ref 3110 verification code 4462",SKIP,121000,SKIP,0,true,false
+PracticePayment,111,"UPI INR 1.09 not credited Ref 3111",SKIP,109,SKIP,0,true,false
+PracticePayment,112,"UPI INR 27 not credited Ref 3112",SKIP,2700,SKIP,0,true,false
+PracticePayment,113,"UPI INR 93.75 not credited Ref 3113",SKIP,9375,SKIP,0,true,false
+PracticePayment,114,"UPI INR 550 not credited Ref 3114",SKIP,55000,SKIP,0,true,false
+PracticePayment,115,"UPI INR 1210 not credited Ref 3115",SKIP,121000,SKIP,0,true,false
+PracticePayment,116,"UPI payment due INR 1.09 Ref 3116",SKIP,109,REVIEW,0,false,false
+PracticePayment,117,"UPI payment due INR 27 Ref 3117",SKIP,2700,REVIEW,0,false,false
+PracticePayment,118,"UPI payment due INR 93.75 Ref 3118",SKIP,9375,REVIEW,0,false,false
+PracticePayment,119,"UPI payment due INR 550 Ref 3119",SKIP,55000,REVIEW,0,false,false
+PracticePayment,120,"UPI payment due INR 1210 Ref 3120",SKIP,121000,REVIEW,0,false,false
+PracticePayment,121,"UPI Rs.1.09 credited Ref 3121 reversal pending",REVIEW,109,REVIEW,0,true,false
+PracticePayment,122,"UPI Rs.27 credited Ref 3122 reversal pending",REVIEW,2700,REVIEW,0,true,false
+PracticePayment,123,"UPI Rs.93.75 credited Ref 3123 reversal pending",REVIEW,9375,REVIEW,0,true,false
+PracticePayment,124,"UPI Rs.550 credited Ref 3124 reversal pending",REVIEW,55000,REVIEW,0,true,false
+PracticePayment,125,"UPI Rs.1210 credited Ref 3125 reversal pending",REVIEW,121000,REVIEW,0,true,false
+PracticePayment,126,"UPI INR 1.09 credited Ref 3126 and Rs.10 debited Ref 89",REVIEW,109,REVIEW,0,true,false
+PracticePayment,127,"UPI INR 27 credited Ref 3127 and Rs.10 debited Ref 89",REVIEW,2700,REVIEW,0,true,false
+PracticePayment,128,"UPI INR 93.75 credited Ref 3128 and Rs.10 debited Ref 89",REVIEW,9375,REVIEW,0,true,false
+PracticePayment,129,"UPI INR 550 credited Ref 3129 and Rs.10 debited Ref 89",REVIEW,55000,REVIEW,0,true,false
+PracticePayment,130,"UPI INR 1210 credited Ref 3130 and Rs.10 debited Ref 89",REVIEW,121000,REVIEW,0,true,false
+PracticePayment,131,"UPI paid Rs.1.09 Ref 3131 UTR 981",REVIEW,109,SAVE,109,false,true
+PracticePayment,132,"UPI paid Rs.27 Ref 3132 UTR 981",REVIEW,2700,SAVE,2700,false,true
+PracticePayment,133,"UPI paid Rs.93.75 Ref 3133 UTR 981",REVIEW,9375,SAVE,9375,false,true
+PracticePayment,134,"UPI paid Rs.550 Ref 3134 UTR 981",REVIEW,55000,SAVE,55000,false,true
+PracticePayment,135,"UPI paid Rs.1210 Ref 3135 UTR 981",REVIEW,121000,SAVE,121000,false,true
+PracticePayment,136,"UPI Rs.1.09 credited Ref 3136 Ref 777",REVIEW,109,SKIP,0,false,false
+PracticePayment,137,"UPI Rs.27 credited Ref 3137 Ref 777",REVIEW,2700,SKIP,0,false,false
+PracticePayment,138,"UPI Rs.93.75 credited Ref 3138 Ref 777",REVIEW,9375,SKIP,0,false,false
+PracticePayment,139,"UPI Rs.550 credited Ref 3139 Ref 777",REVIEW,55000,SKIP,0,false,false
+PracticePayment,140,"UPI Rs.1210 credited Ref 3140 Ref 777",REVIEW,121000,SKIP,0,false,false
+PracticePayment,141,"UPI Rs.1.09 received Ref 3141 processing",REVIEW,109,REVIEW,0,true,false
+PracticePayment,142,"UPI Rs.27 received Ref 3142 processing",REVIEW,2700,REVIEW,0,true,false
+PracticePayment,143,"UPI Rs.93.75 received Ref 3143 processing",REVIEW,9375,REVIEW,0,true,false
+PracticePayment,144,"UPI Rs.550 received Ref 3144 processing",REVIEW,55000,REVIEW,0,true,false
+PracticePayment,145,"UPI Rs.1210 received Ref 3145 processing",REVIEW,121000,REVIEW,0,true,false
+PracticePayment,146,"UPI Rs.1.09 paid Ref 3146 status unknown",REVIEW,109,SAVE,109,false,true
+PracticePayment,147,"UPI Rs.27 paid Ref 3147 status unknown",REVIEW,2700,SAVE,2700,false,true
+PracticePayment,148,"UPI Rs.93.75 paid Ref 3148 status unknown",REVIEW,9375,SAVE,9375,false,true
+PracticePayment,149,"UPI Rs.550 paid Ref 3149 status unknown",REVIEW,55000,SAVE,55000,false,true
+PracticePayment,150,"UPI Rs.1210 paid Ref 3150 status unknown",REVIEW,121000,SAVE,121000,false,true
+PracticePayment,151,"UPI INR 1.09 debited Ref 3151 refund initiated",REVIEW,109,REVIEW,0,true,false
+PracticePayment,152,"UPI INR 27 debited Ref 3152 refund initiated",REVIEW,2700,REVIEW,0,true,false
+PracticePayment,153,"UPI INR 93.75 debited Ref 3153 refund initiated",REVIEW,9375,REVIEW,0,true,false
+PracticePayment,154,"UPI INR 550 debited Ref 3154 refund initiated",REVIEW,55000,REVIEW,0,true,false
+PracticePayment,155,"UPI INR 1210 debited Ref 3155 refund initiated",REVIEW,121000,REVIEW,0,true,false
+PracticePayment,156,"UPI Rs.1.09 debited Ref 3156/8",REVIEW,109,REVIEW,0,true,false
+PracticePayment,157,"UPI Rs.27 debited Ref 3157/8",REVIEW,2700,REVIEW,0,true,false
+PracticePayment,158,"UPI Rs.93.75 debited Ref 3158/8",REVIEW,9375,REVIEW,0,true,false
+PracticePayment,159,"UPI Rs.550 debited Ref 3159/8",REVIEW,55000,REVIEW,0,true,false
+PracticePayment,160,"UPI Rs.1210 debited Ref 3160/8",REVIEW,121000,REVIEW,0,true,false

@@ -1,0 +1,5 @@
+Keyword correct=55/100 unsafe=30 reviews=0 median_batch_mean_us=10.10 p95_batch_mean_us=44.56
+PracticePayment correct=60/100 unsafe=0 reviews=65 median_batch_mean_us=56.03 p95_batch_mean_us=101.15
+ReviewPolicy immediate prompts=2802/8808 wrong levels=0
+Repayment split cases=168 errors=0
+Pair decision cases=400 lab_exact=400 count_all=200 equal_amount_merge=200

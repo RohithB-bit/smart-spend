@@ -1,0 +1,20 @@
+CREDIT|INR {a} credited to A/c XX673 via UPI. Ref {r}
+CREDIT|Rs.{a} credited by UPI transfer. UTR {r}
+CREDIT|UPI: Received INR {a} from Arun Kumar. Ref {r}
+CREDIT|UPI INR {a} credited Ref {r}. Available balance INR 930
+CREDIT|UPI INR {a} credited Ref {r}. Bal INR 900
+SAVE|UPI: INR {a} debited from account *80. Ref {r}
+SAVE|Rs.{a} paid to Tea House via UPI. UTR {r}
+SAVE|UPI successful payment Rs.{a} Ref {r}
+SAVE|UPI paid INR {a} towards fees Reference No {r}
+SAVE|UPI debited Rs.{a} Ref {r}. Balance Rs.33
+SKIP|UPI INR {a} will be debited on Monday Ref {r}
+SKIP|UPI request for INR {a} has expired Ref {r}
+SKIP|UPI OTP to pay Rs.{a} Ref {r}
+SKIP|UPI failed: INR {a} not debited. Ref {r}
+SKIP|UPI payment of Rs.{a} due next week Ref {r}
+REVIEW|UPI Rs.{a} paid Ref {r}. Amount reversed
+REVIEW|UPI Rs.{a} paid Ref {r} and INR 9 debited
+REVIEW|UPI INR {a} credited Ref {r} refund pending
+REVIEW|UPI Rs.{a} paid via QR
+REVIEW|UPI debit Rs.{a} Ref {r} processing

@@ -11,3 +11,6 @@ local.properties
 *.aab
 *.jks
 *.keystore
+
+/app/buildPrivacy/
+/app/buildSms22/

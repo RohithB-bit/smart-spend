@@ -21,8 +21,8 @@ public class SmartSpendApplication extends Application {
         // Respect the device theme, including scheduled changes.
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
 
-        // Register UPI SMS receiver dynamically so ColorOS delivers SMS broadcasts
-        try {
+        // Practice already has a manifest receiver. Never process a broadcast twice.
+        if (!BuildConfig.VERIFICATION_PREVIEW) try {
             upiSmsReceiver = new UpiSmsReceiver();
             IntentFilter filter = new IntentFilter(Telephony.Sms.Intents.SMS_RECEIVED_ACTION);
             filter.setPriority(IntentFilter.SYSTEM_HIGH_PRIORITY);

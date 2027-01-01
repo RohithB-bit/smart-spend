@@ -1,0 +1,32 @@
+CREDIT|UPI - Rs.{a} credited to account **12. UTR {r}
+CREDIT|UPI Received INR {a} from Neha Rao RRN {r}
+CREDIT|INR {a} credited to A/c XX328 via UPI. RRN: {r}. Avl Bal INR 4000
+CREDIT|You received INR {a} from Mohan on UPI. Ref {r}
+CREDIT|UPI Rs.{a} credited by UPI transfer. RRN {r}
+CREDIT|Your A/C ending 1234 is credited INR {a} UPI Ref {r}
+CREDIT|UPI received Rs.{a} from Asha R. UTR {r}. Available balance INR 33
+CREDIT|UPI: INR {a} credited to acct XX09. UTR {r}
+SAVE|UPI successful payment Rs.{a} UTR {r}. Available balance Rs.19
+SAVE|INR {a} paid to North Campus Store via UPI RRN: {r}
+SAVE|UPI transaction at Station completed for INR {a}. Ref {r}
+SAVE|UPI Rs.{a} debited from account XX06 UTR {r}
+SAVE|UPI INR {a} paid to Cafe 24 UTR {r}
+SAVE|A/c *331 debited INR {a} via UPI. Ref no {r}
+SAVE|UPI sent Rs.{a} to Ravi. Ref {r}
+SAVE|UPI Rs.{a} paid to J K Bakery. UTR {r}
+SKIP|OTP for UPI successful payment Rs.{a} RRN {r}
+SKIP|UPI payment reminder for INR {a} UTR {r}
+SKIP|UPI collect request for Rs.{a} UTR {r}
+SKIP|UPI Rs.{a} was not debited RRN {r}
+SKIP|UPI payment of INR {a} due tomorrow Ref {r}
+SKIP|UPI request for Rs.{a} expired Ref {r}
+SKIP|UPI AutoPay Rs.{a} will be debited tomorrow UTR {r}
+SKIP|UPI bank offer on purchases above INR {a} Ref {r}
+REVIEW|UPI Rs.{a} debited from account XX06 RRN {r} pending
+REVIEW|UPI received INR {a} from Asha UTR {r} but reversed
+REVIEW|UPI successful payment INR {a} UTR {r} RRN 1098
+REVIEW|UPI INR {a} paid to Fresh Mart UTR {r}/04
+REVIEW|UPI INR {a} debited from account XX01. Ref {r} status unknown
+REVIEW|UPI INR {a} paid to North Store Ref {r} refund processing
+REVIEW|UPI received Rs.{a} from Deepa RRN {r} and Rs.10 paid
+REVIEW|UPI Rs.{a} paid Ref {r} cancelled

@@ -1,0 +1,32 @@
+SAVE|UPI: Rs.{a} was debited at Grocery. Ref no. {r}
+SAVE|Your A/c XX17 debited by INR {a} via UPI Ref {r}
+SAVE|UPI payment of INR {a} successful. Ref {r}
+SAVE|UPI Rs.{a} transferred to Cafe Ref {r}
+SAVE|UPI: You paid Rs.{a} to Bakery. Ref ID {r}
+SAVE|Rs.{a} spent via UPI at Station Ref {r}. Avl Bal Rs.48
+SAVE|UPI txn successful: INR {a} deducted Ref {r}
+SAVE|Your UPI account has been debited INR {a}. Reference {r}
+CREDIT|UPI: INR {a} credited. Ref No. {r}
+CREDIT|Your account is credited with Rs.{a} via UPI Ref {r}
+CREDIT|UPI Rs.{a} received from Ravi Ref {r}
+CREDIT|Received Rs.{a} via UPI Ref {r}
+CREDIT|A/c XX17 credited INR {a} via UPI Ref {r}
+CREDIT|UPI Rs.{a} successfully credited to your account Ref {r}
+CREDIT|INR {a} deposited via UPI Ref {r}
+CREDIT|UPI credit of INR {a} successful Ref {r}
+SKIP|UPI Rs.{a} will be credited tomorrow Ref {r}
+SKIP|UPI reminder: Rs.{a} to be debited Ref {r}
+SKIP|UPI collect request received INR {a} Ref {r}
+SKIP|UPI Rs.{a} debit declined Ref {r}
+SKIP|Example only: UPI INR {a} paid Ref {r}
+SKIP|UPI Rs.{a} credited Ref {r} verification code 4462
+SKIP|UPI INR {a} not credited Ref {r}
+SKIP|UPI payment due INR {a} Ref {r}
+REVIEW|UPI Rs.{a} credited Ref {r} reversal pending
+REVIEW|UPI INR {a} credited Ref {r} and Rs.10 debited Ref 89
+REVIEW|UPI paid Rs.{a} Ref {r} UTR 981
+REVIEW|UPI Rs.{a} credited Ref {r} Ref 777
+REVIEW|UPI Rs.{a} received Ref {r} processing
+REVIEW|UPI Rs.{a} paid Ref {r} status unknown
+REVIEW|UPI INR {a} debited Ref {r} refund initiated
+REVIEW|UPI Rs.{a} debited Ref {r}/8

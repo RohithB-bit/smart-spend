@@ -5,6 +5,9 @@ import com.example.smartspend.utils.DashboardMoney;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.Menu;
+import com.example.smartspend.BuildConfig;
+import com.example.smartspend.notifications.PracticePayment;
+import com.example.smartspend.notifications.PaymentReview;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
@@ -59,6 +62,32 @@ public class ChildDashboardActivity extends AppCompatActivity {
     private ProgressBar progressBar;
 
     private PreferenceManager prefManager;
+    private PaymentReview reviews;
+    private void updateReviewCount(){
+        if(reviews==null)return;
+        MaterialButton queue=findViewById(R.id.reviewQueue);
+        int count=reviews.count();
+        queue.setVisibility(count==0?View.GONE:View.VISIBLE);
+        queue.setText("Review payments ("+count+")");
+        queue.setOnClickListener(v->reviews.showList());
+    }
+    private final android.content.SharedPreferences.OnSharedPreferenceChangeListener smsUpdates =
+            (prefs,key) -> {
+                if(reviews!=null && reviews.queueChanged(key) && !isDestroyed())updateReviewCount();
+                if (reviews!=null && reviews.isPending(key) && !isDestroyed()) {
+                    updateSpendingSummary();
+                }
+                if (("smsStatus:" + prefManager.getUserUid()).equals(key)
+                          && (prefManager.smsStatus().endsWith("Saved to Activity")
+                          || prefManager.smsStatus().endsWith("Repayment applied")) && !isDestroyed()) {
+                    refreshSmsExpenses();
+                }
+            };
+
+    private void refreshSmsExpenses() {
+        loadDashboardData();
+        if (currentLimit != null && !justSaved) updateSpendingSummary();
+    }
     private TransactionAdapter transactionAdapter;
     private CategoryAdapter categoryAdapter;
     private SpendingLimit currentLimit;
@@ -68,6 +97,11 @@ public class ChildDashboardActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         if (!prefManager.isLoggedIn()) return;
+        updateReviewCount();
+        if (BuildConfig.VERIFICATION_PREVIEW) {
+            getSharedPreferences(Constants.PREFS_NAME,MODE_PRIVATE).registerOnSharedPreferenceChangeListener(smsUpdates);
+            com.example.smartspend.notifications.CreditReview.sync(this,prefManager,()->{});
+        }
         budgetWatch = FirebaseHelper.getInstance().getDb().collection(Constants.COLLECTION_SPENDING_LIMITS)
                 .document(prefManager.getUserUid()).addSnapshotListener((doc, error) -> {
                     if (isDestroyed() || isFinishing()) return;
@@ -83,6 +117,8 @@ public class ChildDashboardActivity extends AppCompatActivity {
 
     @Override
     protected void onStop() {
+        if (BuildConfig.VERIFICATION_PREVIEW)
+            getSharedPreferences(Constants.PREFS_NAME,MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(smsUpdates);
         ++summaryVersion;
         currentLimit = null;
         if (budgetWatch != null) budgetWatch.remove();
@@ -95,6 +131,7 @@ public class ChildDashboardActivity extends AppCompatActivity {
         StudentTabs.show(this, R.layout.activity_child_dashboard, R.id.nav_home);
 
         prefManager = new PreferenceManager(this);
+        if (BuildConfig.VERIFICATION_PREVIEW) reviews=new PaymentReview(this,prefManager);
         if (!prefManager.isLoggedIn()) {
             startActivity(new Intent(this, MainActivity.class));
             finish();
@@ -127,7 +164,8 @@ public class ChildDashboardActivity extends AppCompatActivity {
 
         setupRecyclerViews();
 
-        if (!SmsNotificationManager.hasSmsPermission(this) || !SmsNotificationManager.hasNotificationPermission(this)) {
+        if (!SmsNotificationManager.hasSmsPermission(this) || !SmsNotificationManager.hasNotificationPermission(this)
+                || (BuildConfig.VERIFICATION_PREVIEW && !SmsNotificationManager.hasReceiveSmsPermission(this))) {
             SmsNotificationManager.requestSmsPermission(this, SmsNotificationManager.SMS_PERMISSION_REQUEST_CODE);
         }
 
@@ -190,8 +228,11 @@ public class ChildDashboardActivity extends AppCompatActivity {
             progressBar.setVisibility(View.GONE);
             if (txTask.isSuccessful() && txTask.getResult() != null && !txTask.getResult().isEmpty()) {
                 List<SpendTransaction> txList = new ArrayList<>();
+                  var local=BuildConfig.VERIFICATION_PREVIEW ?
+                          new com.example.smartspend.utils.LocalExpenseDetails(this,childId) : null;
                 for (DocumentSnapshot doc : txTask.getResult().getDocuments()) {
                     SpendTransaction tx = doc.toObject(SpendTransaction.class);
+                      if(tx!=null && local!=null) local.restore(doc.getId(),tx);
                     if (tx != null) txList.add(tx);
                 }
                 transactionAdapter.setTransactions(txList);
@@ -217,6 +258,9 @@ public class ChildDashboardActivity extends AppCompatActivity {
 
     private Finn finn;
     private int summaryVersion;
+    private long previewStart, previewLimit;
+    private long advisorPeriodStart;
+    private int previewVersion = -1;
     private boolean justSaved;
     private final androidx.activity.result.ActivityResultLauncher<Intent> addExpense =
             registerForActivityResult(new androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
@@ -232,6 +276,8 @@ public class ChildDashboardActivity extends AppCompatActivity {
         if (currentLimit == null) return;
         int version = ++summaryVersion;
         String period = currentLimit.getLimitPeriod();
+        final long periodStart = BuildConfig.ADAPTIVE_REVIEW
+                ? SpendingCalculator.getPeriodStartTime(period,System.currentTimeMillis()) : 0;
         boolean perPurchase = SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(period);
         int heading = perPurchase ? R.string.left_tx
                 : SpendingLimit.PERIOD_MONTHLY.equalsIgnoreCase(period) ? R.string.left_month
@@ -242,6 +288,13 @@ public class ChildDashboardActivity extends AppCompatActivity {
             public void onCalculated(double spent, double limit, double difference, boolean over) {
                 if (version != summaryVersion || isDestroyed()) return;
                 int percent = DashboardMoney.percent(spent, limit);
+                if (BuildConfig.VERIFICATION_PREVIEW && !perPurchase && spent >= 0 && limit > 0) {
+                    previewStart = Math.round(spent * 100);
+                    previewLimit = Math.round(limit * 100);
+                    previewVersion = version;
+                    advisorPeriodStart = periodStart;
+                    reviews.consider(previewStart,previewLimit,period);
+                }
                 boolean exhausted = over || percent == 100;
                 boolean near = !exhausted && percent >= 80;
                 int ink = getColor(exhausted ? R.color.smartspend_error : near
@@ -347,6 +400,84 @@ public class ChildDashboardActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_dashboard, menu);
+        if (BuildConfig.VERIFICATION_PREVIEW) {
+            menu.add("Review credits").setOnMenuItemClickListener(item -> {
+                new com.example.smartspend.notifications.CreditReview(this,prefManager).show();
+                return true;
+            });
+            if(BuildConfig.PRIVACY_USB)menu.add("Try a review example").setOnMenuItemClickListener(item->{
+                reviews.sample();
+                return true;
+            });
+            menu.add("Review payments").setOnMenuItemClickListener(item -> {
+                reviews.showList();
+                return true;
+            });
+            if (BuildConfig.ADAPTIVE_REVIEW && android.os.Build.VERSION.SDK_INT >= 26) {
+                menu.add("Estimate pending spending").setOnMenuItemClickListener(item -> {
+                    int revision = previewVersion;
+                    if (currentLimit == null || revision < 0 || revision != summaryVersion ||
+                            advisorPeriodStart != SpendingCalculator.getPeriodStartTime(
+                                    currentLimit.getLimitPeriod(), System.currentTimeMillis())) {
+                        android.widget.Toast.makeText(this, "Refresh a daily, weekly or monthly budget first.",
+                                android.widget.Toast.LENGTH_SHORT).show();
+                        return true;
+                    }
+                    reviews.estimate(previewStart, previewLimit, advisorPeriodStart,
+                            () -> revision == summaryVersion && currentLimit != null &&
+                                    advisorPeriodStart == SpendingCalculator.getPeriodStartTime(
+                                            currentLimit.getLimitPeriod(), System.currentTimeMillis()));
+                    return true;
+                });
+            }
+            menu.add("Practice SMS sender").setOnMenuItemClickListener(item -> {
+                android.widget.EditText input = new android.widget.EditText(this);
+                input.setInputType(android.text.InputType.TYPE_CLASS_PHONE);
+                input.setHint("10-digit Indian mobile number");
+                input.setText(prefManager.practiceSender());
+                var dialog = new androidx.appcompat.app.AlertDialog.Builder(this)
+                        .setTitle("Practice SMS sender")
+                        .setMessage("Use a teammate’s phone. Matching messages add practice expenses and may send real budget alerts. Send by SMS, not RCS.\n\nUPI Rs.10 debited Ref 501")
+                        .setView(input).setPositiveButton("Enable", null)
+                        .setNeutralButton("Disable", (d, w) -> prefManager.setPracticeSender(""))
+                        .setNegativeButton("Cancel", null).show();
+                dialog.getButton(-1).setOnClickListener(v -> {
+                    String number = PracticePayment.number(input.getText().toString());
+                    if (number.isEmpty()) {
+                        input.setError("Enter a valid Indian mobile number");
+                        return;
+                    }
+                    prefManager.setPracticeSender(number);
+                    dialog.dismiss();
+                    android.widget.Toast.makeText(this,"Practice sender enabled",android.widget.Toast.LENGTH_SHORT).show();
+                });
+                return true;
+            });
+            menu.add("SMS status").setOnMenuItemClickListener(item -> {
+                boolean permission = SmsNotificationManager.hasReceiveSmsPermission(this);
+                boolean enabled = !prefManager.practiceSender().isEmpty();
+                var status = new AlertDialog.Builder(this).setTitle("Practice SMS status")
+                        .setMessage("Receive SMS permission  ·  " + (permission ? "Allowed" : "Missing")
+                                + "\nPractice sender  ·  " + (enabled ? "Enabled" : "Disabled")
+                                + "\n\n" + prefManager.smsStatus())
+                        .setPositiveButton("Close",null);
+                if (!permission) status.setNeutralButton("App settings",(d,w) ->
+                        startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.parse("package:" + getPackageName()))));
+                status.show();
+                return true;
+            });
+            menu.add("Test duplicate payments").setOnMenuItemClickListener(item -> {
+                if (previewVersion != summaryVersion || currentLimit == null || previewLimit <= 0) {
+                    android.widget.Toast.makeText(this, "Wait for a daily, weekly or monthly budget.",
+                            android.widget.Toast.LENGTH_LONG).show();
+                    return true;
+                }
+                startActivity(new Intent().setClassName(this, "com.example.smartspend.lab.LabActivity")
+                        .putExtra("startPaise", previewStart).putExtra("limitPaise", previewLimit));
+                return true;
+            });
+        }
         return true;
     }
 

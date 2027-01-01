@@ -64,7 +64,7 @@ public class SpendingCalculator {
 
         long periodStart = getPeriodStartTime(period, currentTime);
 
-        FirebaseHelper.getInstance().getTransactionsInDateRange(childId, periodStart, currentTime, task -> {
+        FirebaseHelper.getInstance().getNetHistory(childId, task -> {
             if (task.isSuccessful() && task.getResult() != null) {
                 // Reuse the existing child history. Only celebrate a completed month with a known limit.
                 java.util.Calendar previous = java.util.Calendar.getInstance();
@@ -73,13 +73,15 @@ public class SpendingCalculator {
                 long previousStart = previous.getTimeInMillis();
                 double previousSpent = 0;
                 double total = 0.0;
-                for (DocumentSnapshot doc : task.getResult().getDocuments()) {
+                for (DocumentSnapshot doc : task.getResult().rows().getDocuments()) {
                     SpendTransaction tx = doc.toObject(SpendTransaction.class);
                     long txTime = extractTimestamp(doc);
-                    if (tx != null && txTime >= periodStart && txTime <= currentTime) {
-                        total += tx.getAmount();
-                    } else if (tx != null && txTime >= previousStart && txTime < periodStart) {
-                        previousSpent += tx.getAmount();
+                    if (tx == null) continue;
+                    double net=task.getResult().repayments().net(doc.getId(),tx.getAmount());
+                    if (txTime >= periodStart && txTime <= currentTime) {
+                        total += net;
+                    } else if (txTime >= previousStart && txTime < periodStart) {
+                        previousSpent += net;
                     }
                 }
 
@@ -89,7 +91,7 @@ public class SpendingCalculator {
                 callback.onCalculated(total, limit.getLimitAmount(), diff, exceeded);
                 if (SpendingLimit.PERIOD_MONTHLY.equalsIgnoreCase(period)
                         && limit.getCreatedAt() > 0 && limit.getCreatedAt() < periodStart
-                        && limit.getUpdatedAt() < periodStart && !task.getResult().getMetadata().isFromCache()
+                        && limit.getUpdatedAt() < periodStart && !task.getResult().rows().getMetadata().isFromCache()
                         && previousSpent > 0 && Math.round(previousSpent * 100) < Math.round(limit.amountAt(periodStart - 1) * 100)) {
                     callback.onMonthSaved(previousStart);
                 }
@@ -161,7 +163,7 @@ public class SpendingCalculator {
         });
     }
 
-    private static long getPeriodStartTime(String period, long currentTime) {
+    public static long getPeriodStartTime(String period, long currentTime) {
         if (SpendingLimit.PERIOD_WEEKLY.equalsIgnoreCase(period)) {
             return DateUtils.getStartOfWeek(currentTime);
         } else if (SpendingLimit.PERIOD_MONTHLY.equalsIgnoreCase(period)) {

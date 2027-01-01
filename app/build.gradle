@@ -3,7 +3,8 @@ plugins {
 }
 
 // Apply Google Services when the Firebase configuration has been added.
-if (file("google-services.json").exists()) {
+def privacyUsb = project.hasProperty('privacyUsb')
+if (!privacyUsb && file("google-services.json").exists()) {
     apply plugin: 'com.google.gms.google-services'
 }
 
@@ -12,19 +13,59 @@ android {
     compileSdk 35
 
     def rehearsal = project.hasProperty('rehearsal')
+    def preview = privacyUsb || (rehearsal && project.hasProperty('verificationPreview'))
+    def advisor = preview && !privacyUsb && project.hasProperty('adaptiveReview')
+    if (advisor) {
+        def prepareAdvisor = tasks.register('prepareAdvisor', Sync) {
+            filteringCharset = 'UTF-8'
+            into layout.buildDirectory.dir('generated/advisor')
+            from(rootProject.file('research/androidPractice/engine')) {
+                include 'ledger/*.java', 'relevance/*.java', 'voi/*.java',
+                        'scheduler/AskWaitSkipModel.java', 'scheduler/CausalPrefixResolver.java',
+                        'timing/DiscreteArrivalLaw.java', 'timing/TimingModel.java',
+                        'delayedtwostage/DelayedTwoStageModel.java', 'scalable/*.java'
+                exclude 'ledger/Demo.java', 'scalable/ScalableBenchmarkEvaluator.java'
+                filter { line -> line.replace('.toList()', '.collect(java.util.stream.Collectors.toList())') }
+            }
+        }
+        sourceSets.debug.java.srcDir(prepareAdvisor)
+        sourceSets.debug.java.srcDir 'src/adaptive/java'
+        sourceSets.maybeCreate('testDebug').java.srcDir 'src/adaptiveTest/java'
+    }
+    def parser = tasks.register('copyPreviewParser', Sync) {
+        from rootProject.file('research/DebitEvidence.java')
+        into layout.buildDirectory.dir('generated/previewParser')
+    }
+    preBuild.dependsOn parser
+    sourceSets.main.java.srcDir layout.buildDirectory.dir('generated/previewParser')
+    if (preview) {
+        sourceSets.debug.java.srcDir rootProject.file('research/lab/src/main/java')
+        sourceSets.debug.manifest.srcFile privacyUsb ? 'src/privacy/AndroidManifest.xml' : 'src/preview/AndroidManifest.xml'
+        if (privacyUsb) {
+            sourceSets.debug.java.srcDir 'src/privacy/java'
+            sourceSets.debug.res.srcDir 'src/privacy/res'
+            layout.buildDirectory.set(file('buildPrivacy'))
+        }
+    }
     defaultConfig {
+        buildConfigField 'boolean', 'ADAPTIVE_REVIEW', 'false'
+        buildConfigField 'boolean', 'PRIVACY_USB', 'false'
+        buildConfigField 'boolean', 'VERIFICATION_PREVIEW', 'false'
         applicationId 'com.example.smartsspend'
         minSdk 23
         targetSdk 35
-        versionCode (rehearsal ? 4 : 5)
-        versionName (rehearsal ? '1.3' : '1.4')
+        versionCode (preview ? 13 : rehearsal ? 4 : 5)
+        versionName (preview ? '1.12-practice' : rehearsal ? '1.3' : '1.4')
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 
     buildTypes {
         debug {
-            applicationIdSuffix ''
+            buildConfigField 'boolean', 'ADAPTIVE_REVIEW', advisor.toString()
+            buildConfigField 'boolean', 'VERIFICATION_PREVIEW', preview.toString()
+            applicationIdSuffix privacyUsb ? '.privacyusb' : ''
+            buildConfigField 'boolean', 'PRIVACY_USB', privacyUsb.toString()
             buildConfigField 'String', 'RUN_NAME', rehearsal ? '"practice04"' : '"demo05"'
         }
 

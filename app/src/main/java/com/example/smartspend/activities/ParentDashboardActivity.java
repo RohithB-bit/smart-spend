@@ -15,11 +15,17 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.smartspend.R;
+import com.example.smartspend.BuildConfig;
+import com.example.smartspend.models.ExpensePrivacy;
+import com.example.smartspend.models.SpendTransaction;
+import com.example.smartspend.utils.DateUtils;
 import com.example.smartspend.utils.DashboardMoney;
 import com.example.smartspend.firebase.ParentCodes;
 import com.example.smartspend.utils.Constants;
 import com.example.smartspend.firebase.FirebaseHelper;
 import com.example.smartspend.firebase.SpendingCalculator;
+import com.example.smartspend.firebase.Repayments;
+import com.example.smartspend.firebase.PendingCredits;
 import com.example.smartspend.models.SpendingLimit;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
@@ -57,6 +63,10 @@ public class ParentDashboardActivity extends AppCompatActivity {
     private MaterialButton btnParentViewHistory;
 
     private com.google.firebase.firestore.ListenerRegistration spendingListener;
+    private com.google.firebase.firestore.ListenerRegistration repaymentListener;
+    private Object creditEntries;
+    private PendingCredits.Summary pendingCredits;
+    private boolean creditsCached;
     private SpendingLimit currentLimit;
     private boolean isUnlocked = false;
 
@@ -134,7 +144,12 @@ public class ParentDashboardActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        if(BuildConfig.VERIFICATION_PREVIEW) btnParentViewHistory.setText("Daily spending totals");
         btnParentViewHistory.setOnClickListener(v -> {
+            if(BuildConfig.VERIFICATION_PREVIEW) {
+                if(isUnlocked) showDailySpending();
+                return;
+            }
             Intent intent = new Intent(this, TransactionHistoryActivity.class);
             intent.putExtra("CHILD_ID", targetChildId);
             startActivity(intent);
@@ -150,6 +165,39 @@ public class ParentDashboardActivity extends AppCompatActivity {
         etParentPhoneGate.setText(targetParentPhone);
         etParentPhoneGate.setEnabled(false);
         tvOtpSentInfo.setText("On your student’s phone, open the dashboard menu and tap “Send parent login OTP”. Enter the code here within 5 minutes.");
+    }
+
+    private void showDailySpending() {
+        btnParentViewHistory.setEnabled(false);
+        FirebaseHelper.getInstance().getNetHistory(targetChildId,task->{
+            if(isDestroyed() || isFinishing()) return;
+            btnParentViewHistory.setEnabled(true);
+            if(!isUnlocked || !hasWindowFocus()) return;
+            if(!task.isSuccessful()) {
+                Toast.makeText(this,"Could not load spending totals.",Toast.LENGTH_SHORT).show();
+                return;
+            }
+            var expenses=new java.util.ArrayList<SpendTransaction>();
+            for(var doc:task.getResult().rows().getDocuments()) {
+                var amount=doc.getDouble("amount");
+                var date=doc.getLong("transactionDate");
+                if(date==null) date=doc.getLong("createdAt");
+                if(amount!=null && date!=null)
+                    expenses.add(new SpendTransaction(doc.getId(),targetChildId,amount,null,null,date,date));
+            }
+            var days=ExpensePrivacy.daily(expenses,task.getResult().repayments());
+            String[] labels=new String[days.size()];
+            for(int i=0;i<days.size();i++){
+                var day=days.get(i);
+                labels[i]=DateUtils.formatDate(day.date())+"   ·   "+DashboardMoney.format(day.net()/100.0)
+                        +(day.net()==day.gross()?"":" after repayments");
+            }
+            var dialog=new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle("Daily spending totals").setPositiveButton("Close",null);
+            if(days.isEmpty()) dialog.setMessage("No recorded expenses yet.");
+            else dialog.setItems(labels,null);
+            dialog.show();
+        });
     }
 
     private void verifyCode(EditText input, boolean allowance) {
@@ -182,6 +230,17 @@ public class ParentDashboardActivity extends AppCompatActivity {
 
     private void watchSpending() {
         if (spendingListener != null) return;
+        if (com.example.smartspend.BuildConfig.VERIFICATION_PREVIEW) {
+            repaymentListener=FirebaseHelper.getInstance().getDb().collection(Constants.COLLECTION_USERS)
+                    .document(targetChildId).addSnapshotListener((snapshot,error)->{
+                          if(snapshot!=null && snapshot.exists()) {
+                              creditEntries=snapshot.get(Repayments.FIELD);
+                              pendingCredits=PendingCredits.summary(snapshot.get(PendingCredits.FIELD),creditEntries);
+                              creditsCached=snapshot.getMetadata().isFromCache();
+                          } else pendingCredits=null;
+                          if(currentLimit!=null) refreshLiveSpending(targetChildId,currentLimit);
+                    });
+        }
         spendingListener = FirebaseHelper.getInstance().getDb().collection(Constants.COLLECTION_TRANSACTIONS)
                 .whereEqualTo("childId", targetChildId).addSnapshotListener((snapshot, error) -> {
                     if (error != null) {
@@ -195,6 +254,8 @@ public class ParentDashboardActivity extends AppCompatActivity {
     @Override
     protected void onStop() {
         if (spendingListener != null) spendingListener.remove();
+        if (repaymentListener != null) repaymentListener.remove();
+        repaymentListener=null;
         spendingListener = null;
         super.onStop();
     }
@@ -252,6 +313,19 @@ public class ParentDashboardActivity extends AppCompatActivity {
     }
 
     private void refreshLiveSpending(String childId, SpendingLimit limit) {
+        if(com.example.smartspend.BuildConfig.VERIFICATION_PREVIEW) {
+            long now=System.currentTimeMillis();
+            String period=limit.getLimitPeriod();
+            if(period==null || SpendingLimit.PERIOD_PER_TRANSACTION.equalsIgnoreCase(period)) period="Daily";
+            long start=SpendingCalculator.getPeriodStartTime(period,now);
+            long total=Repayments.income(creditEntries,start,now,period).total();
+            TextView income=findViewById(R.id.tvExternalIncome);
+            income.setText(pendingCredits==null ? "Credit summary unavailable" :
+                    period+" external income  ·  "+DashboardMoney.format(total/100.0)
+                    +"\nAwaiting review ("+pendingCredits.count()+")  ·  "+DashboardMoney.format(pendingCredits.amount()/100.0)
+                    +(creditsCached ? "\nOffline snapshot" : ""));
+            income.setVisibility(View.VISIBLE);
+        }
         SpendingCalculator.calculateSpending(childId, limit, new SpendingCalculator.OnCalculationCallback() {
             @Override
             public void onCalculated(double totalSpent, double limitAmount, double remainingOrExcess, boolean isExceeded) {

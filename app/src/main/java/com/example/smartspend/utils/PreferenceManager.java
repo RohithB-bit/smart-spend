@@ -25,6 +25,26 @@ public class PreferenceManager {
         return prefs.getBoolean(Constants.KEY_IS_LOGGED_IN, false);
     }
 
+    public void setPracticeSender(String number) {
+        prefs.edit().putString("practiceSender:" + getUserUid(), number)
+                .remove("smsStatus:" + getUserUid()).apply();
+    }
+
+    public void smsStatus(String uid, String result) {
+        if (uid.isEmpty() || !uid.equals(getUserUid())) return;
+        String stamp = new java.text.SimpleDateFormat("dd MMM HH:mm:ss",java.util.Locale.US)
+                .format(new java.util.Date());
+        prefs.edit().putString("smsStatus:" + uid,stamp + "\n" + result).apply();
+    }
+
+    public String smsStatus() {
+        return prefs.getString("smsStatus:" + getUserUid(), "No test SMS detected since setup.");
+    }
+
+    public String practiceSender() {
+        return prefs.getString("practiceSender:" + getUserUid(), "");
+    }
+
     public String getUserUid() {
         return prefs.getString(Constants.KEY_USER_UID, "");
     }

@@ -93,6 +93,26 @@ public class FirebaseHelper {
     }
 
     // --- Transactions Collection ---
+    // The rules allow creation but deny updates. A missing document cannot be
+    // read directly, so query within the student's permitted scope first.
+    public void savePracticePayment(SpendTransaction payment, OnCompleteListener<String> listener) {
+        var collection = db.collection(Constants.COLLECTION_TRANSACTIONS);
+        var doc = collection.document(payment.getTransactionId());
+        collection.whereEqualTo("childId",payment.getChildId())
+                .whereEqualTo("transactionId",doc.getId()).limit(1)
+                .get(com.google.firebase.firestore.Source.SERVER)
+                .onSuccessTask(rows -> {
+                    if (!rows.isEmpty()) {
+                        Double amount = rows.getDocuments().get(0).getDouble("amount");
+                        boolean same = amount != null && Math.round(amount*100)==Math.round(payment.getAmount()*100);
+                        return com.google.android.gms.tasks.Tasks.forResult(same ?
+                                "Duplicate skipped" : "Reference conflict. Check Activity. No expense added.");
+                    }
+                    return doc.set(payment.toMap()).onSuccessTask(unused ->
+                            com.google.android.gms.tasks.Tasks.forResult(""));
+                }).addOnCompleteListener(listener);
+    }
+
     public void saveTransaction(SpendTransaction transaction, OnCompleteListener<Void> listener) {
         String docId = db.collection(Constants.COLLECTION_TRANSACTIONS).document().getId();
         transaction.setTransactionId(docId);
@@ -116,11 +136,18 @@ public class FirebaseHelper {
                 .addOnCompleteListener(listener);
     }
 
-    public void getTransactionsInDateRange(String childId, long startTime, long endTime, OnCompleteListener<QuerySnapshot> listener) {
-        db.collection(Constants.COLLECTION_TRANSACTIONS)
-                .whereEqualTo("childId", childId)
-                .get()
-                .addOnCompleteListener(listener);
+    public record History(QuerySnapshot rows,Repayments repayments) {}
+    public void getNetHistory(String childId, OnCompleteListener<History> listener) {
+        var rows=db.collection(Constants.COLLECTION_TRANSACTIONS).whereEqualTo("childId",childId).get();
+        if (!com.example.smartspend.BuildConfig.VERIFICATION_PREVIEW) {
+            rows.onSuccessTask(data -> com.google.android.gms.tasks.Tasks.forResult(
+                    new History(data,new Repayments(null)))).addOnCompleteListener(listener);
+            return;
+        }
+        var user=db.collection(Constants.COLLECTION_USERS).document(childId).get();
+        com.google.android.gms.tasks.Tasks.whenAll(rows,user).onSuccessTask(done ->
+                com.google.android.gms.tasks.Tasks.forResult(new History(rows.getResult(),
+                        new Repayments(user.getResult().get(Repayments.FIELD))))).addOnCompleteListener(listener);
     }
 
     public void deleteTransaction(String transactionId, OnCompleteListener<Void> listener) {

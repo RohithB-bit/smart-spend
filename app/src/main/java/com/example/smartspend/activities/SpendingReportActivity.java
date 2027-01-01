@@ -171,19 +171,25 @@ public class SpendingReportActivity extends AppCompatActivity {
             childId = prefManager.getUserUid();
         }
 
-        FirebaseHelper.getInstance().getTransactionsForChild(childId, task -> {
+        var local=com.example.smartspend.BuildConfig.VERIFICATION_PREVIEW && !getIntent().hasExtra("CHILD_ID")
+                ? new com.example.smartspend.utils.LocalExpenseDetails(this,childId) : null;
+        FirebaseHelper.getInstance().getNetHistory(childId, task -> {
             reportProgressBar.setVisibility(View.GONE);
             allTransactions.clear();
 
             if (task.isSuccessful() && task.getResult() != null) {
-                for (DocumentSnapshot doc : task.getResult().getDocuments()) {
+                for (DocumentSnapshot doc : task.getResult().rows().getDocuments()) {
                     Double amt = doc.getDouble("amount");
                     if (amt == null || amt <= 0) continue;
+                    amt=task.getResult().repayments().net(doc.getId(),amt);
+                    if (amt<=0) continue;
 
                     String cat = doc.getString("category");
+                    if(local!=null) cat=local.category(doc.getId(),cat);
                     if (cat == null || cat.trim().isEmpty()) cat = "Other";
 
-                    Long ts = doc.getLong("timestamp");
+                    Long ts = doc.getLong("transactionDate");
+                    if(ts==null) ts=doc.getLong("timestamp");
                     if (ts == null) ts = doc.getLong("createdAt");
                     if (ts == null) ts = doc.getLong("date");
                     long time = (ts != null) ? ts : 0L;
@@ -383,6 +389,10 @@ public class SpendingReportActivity extends AppCompatActivity {
 
     private void bindBar(View row, LinearProgressIndicator bar, int pct, RowStats stats) {
         bar.post(() -> bar.setProgressCompat(Math.min(100, pct), true));
+        if(com.example.smartspend.BuildConfig.VERIFICATION_PREVIEW && getIntent().hasExtra("CHILD_ID")){
+            findViewById(R.id.reportInteractionHint).setVisibility(View.GONE);
+            return;
+        }
         if (stats == null || stats.count == 0) return;
         TextView details = row.findViewById(R.id.rowDetail);
         String amount = formatRs(stats.largest);
@@ -461,6 +471,10 @@ public class SpendingReportActivity extends AppCompatActivity {
         }
         StringBuilder sb = new StringBuilder();
         sb.append("SmartSpend ").append(title).append("\n");
+        if(com.example.smartspend.BuildConfig.VERIFICATION_PREVIEW) {
+            shareableSummary=sb.append("Total spent ").append(formatRs(total)).toString();
+            return;
+        }
         if (childName != null && !childName.isEmpty()) {
             sb.append("Account: ").append(childName).append("\n");
         }

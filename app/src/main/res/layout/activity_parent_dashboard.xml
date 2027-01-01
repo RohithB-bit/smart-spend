@@ -210,6 +210,14 @@
                         android:textColor="@color/smartspend_accent"
                         android:textSize="15sp"
                         android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvExternalIncome"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/smartspend_white"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
             <!-- Update Spending Limit Card -->

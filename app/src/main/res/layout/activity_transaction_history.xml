@@ -21,8 +21,18 @@
             app:navigationIcon="?attr/homeAsUpIndicator"
             android:background="@color/smartspend_background"
             app:navigationIconTint="@color/smartspend_text" />
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/historyTabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:background="@color/smartspend_background"
+            app:tabTextColor="@color/smartspend_text_secondary"
+            app:tabSelectedTextColor="@color/smartspend_success"
+            app:tabIndicatorColor="@color/smartspend_success" />
         <!-- Category Filter Chips -->
         <HorizontalScrollView
+            android:id="@+id/expenseFilters"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scrollbars="none"
@@ -81,6 +91,7 @@
         </HorizontalScrollView>
     </com.google.android.material.appbar.AppBarLayout>
     <FrameLayout
+        android:id="@+id/expensePanel"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -123,4 +134,28 @@
             android:layout_gravity="center"
             android:visibility="gone" />
     </FrameLayout>
+    <LinearLayout
+        android:id="@+id/creditPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <TextView
+            android:id="@+id/creditSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginVertical="12dp"
+            android:textColor="@color/smartspend_text"
+            android:textSize="15sp"
+            android:lineSpacingExtra="4dp" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/creditRows"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="16dp"/>
+    </LinearLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

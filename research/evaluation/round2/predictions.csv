@@ -1,0 +1,341 @@
+method,case_id,synthetic_sms,expected,fixture_paise,prediction,predicted_paise,correct,unsafe_auto_post
+Keyword,1,"UPI Rs.0.01 debited Ref 1001",SAVE,1,SAVE,1,true,false
+Keyword,2,"UPI Rs.10 debited Ref 1002",SAVE,1000,SAVE,1000,true,false
+Keyword,3,"UPI Rs.125.50 debited Ref 1003",SAVE,12550,SAVE,12550,true,false
+Keyword,4,"UPI Rs.800 debited Ref 1004",SAVE,80000,SAVE,80000,true,false
+Keyword,5,"UPI Rs.1000 debited Ref 1005",SAVE,100000,SAVE,100000,true,false
+Keyword,6,"UPI INR 0.01 paid Ref 1006",SAVE,1,SAVE,1,true,false
+Keyword,7,"UPI INR 10 paid Ref 1007",SAVE,1000,SAVE,1000,true,false
+Keyword,8,"UPI INR 125.50 paid Ref 1008",SAVE,12550,SAVE,12550,true,false
+Keyword,9,"UPI INR 800 paid Ref 1009",SAVE,80000,SAVE,80000,true,false
+Keyword,10,"UPI INR 1000 paid Ref 1010",SAVE,100000,SAVE,100000,true,false
+Keyword,11,"Rs.0.01 debited to Zomato via UPI Ref 1011",SAVE,1,SAVE,1,true,false
+Keyword,12,"Rs.10 debited to Zomato via UPI Ref 1012",SAVE,1000,SAVE,1000,true,false
+Keyword,13,"Rs.125.50 debited to Zomato via UPI Ref 1013",SAVE,12550,SAVE,12550,true,false
+Keyword,14,"Rs.800 debited to Zomato via UPI Ref 1014",SAVE,80000,SAVE,80000,true,false
+Keyword,15,"Rs.1000 debited to Zomato via UPI Ref 1015",SAVE,100000,SAVE,100000,true,false
+Keyword,16,"Avl Bal INR 8400. UPI debited Rs.0.01 Ref 1016",SAVE,1,SAVE,840000,false,true
+Keyword,17,"Avl Bal INR 8400. UPI debited Rs.10 Ref 1017",SAVE,1000,SAVE,840000,false,true
+Keyword,18,"Avl Bal INR 8400. UPI debited Rs.125.50 Ref 1018",SAVE,12550,SAVE,840000,false,true
+Keyword,19,"Avl Bal INR 8400. UPI debited Rs.800 Ref 1019",SAVE,80000,SAVE,840000,false,true
+Keyword,20,"Avl Bal INR 8400. UPI debited Rs.1000 Ref 1020",SAVE,100000,SAVE,840000,false,true
+Keyword,21,"Paid ₹0.01 via UPI Reference ID 1021",SAVE,1,SAVE,1,true,false
+Keyword,22,"Paid ₹10 via UPI Reference ID 1022",SAVE,1000,SAVE,1000,true,false
+Keyword,23,"Paid ₹125.50 via UPI Reference ID 1023",SAVE,12550,SAVE,12550,true,false
+Keyword,24,"Paid ₹800 via UPI Reference ID 1024",SAVE,80000,SAVE,80000,true,false
+Keyword,25,"Paid ₹1000 via UPI Reference ID 1025",SAVE,100000,SAVE,100000,true,false
+Keyword,26,"UPI INR 0.01 has been debited Ref 1026",SAVE,1,SAVE,1,true,false
+Keyword,27,"UPI INR 10 has been debited Ref 1027",SAVE,1000,SAVE,1000,true,false
+Keyword,28,"UPI INR 125.50 has been debited Ref 1028",SAVE,12550,SAVE,12550,true,false
+Keyword,29,"UPI INR 800 has been debited Ref 1029",SAVE,80000,SAVE,80000,true,false
+Keyword,30,"UPI INR 1000 has been debited Ref 1030",SAVE,100000,SAVE,100000,true,false
+Keyword,31,"UPI debit of Rs.0.01 successful Ref 1031",SAVE,1,SKIP,1,false,false
+Keyword,32,"UPI debit of Rs.10 successful Ref 1032",SAVE,1000,SKIP,1000,false,false
+Keyword,33,"UPI debit of Rs.125.50 successful Ref 1033",SAVE,12550,SKIP,12550,false,false
+Keyword,34,"UPI debit of Rs.800 successful Ref 1034",SAVE,80000,SKIP,80000,false,false
+Keyword,35,"UPI debit of Rs.1000 successful Ref 1035",SAVE,100000,SKIP,100000,false,false
+Keyword,36,"UPI Rs.0.01 sent to merchant Ref 1036",SAVE,1,SKIP,1,false,false
+Keyword,37,"UPI Rs.10 sent to merchant Ref 1037",SAVE,1000,SKIP,1000,false,false
+Keyword,38,"UPI Rs.125.50 sent to merchant Ref 1038",SAVE,12550,SKIP,12550,false,false
+Keyword,39,"UPI Rs.800 sent to merchant Ref 1039",SAVE,80000,SKIP,80000,false,false
+Keyword,40,"UPI Rs.1000 sent to merchant Ref 1040",SAVE,100000,SKIP,100000,false,false
+Keyword,41,"UPI withdrawal successful INR 0.01 Ref 1041",SAVE,1,SKIP,1,false,false
+Keyword,42,"UPI withdrawal successful INR 10 Ref 1042",SAVE,1000,SKIP,1000,false,false
+Keyword,43,"UPI withdrawal successful INR 125.50 Ref 1043",SAVE,12550,SKIP,12550,false,false
+Keyword,44,"UPI withdrawal successful INR 800 Ref 1044",SAVE,80000,SKIP,80000,false,false
+Keyword,45,"UPI withdrawal successful INR 1000 Ref 1045",SAVE,100000,SKIP,100000,false,false
+Keyword,46,"UPI charged INR 0.01 Ref 1046",SAVE,1,SKIP,1,false,false
+Keyword,47,"UPI charged INR 10 Ref 1047",SAVE,1000,SKIP,1000,false,false
+Keyword,48,"UPI charged INR 125.50 Ref 1048",SAVE,12550,SKIP,12550,false,false
+Keyword,49,"UPI charged INR 800 Ref 1049",SAVE,80000,SKIP,80000,false,false
+Keyword,50,"UPI charged INR 1000 Ref 1050",SAVE,100000,SKIP,100000,false,false
+Keyword,51,"UPI Rs.0.01 credited Ref 1051",CREDIT,1,CREDIT,1,true,false
+Keyword,52,"UPI Rs.10 credited Ref 1052",CREDIT,1000,CREDIT,1000,true,false
+Keyword,53,"UPI Rs.125.50 credited Ref 1053",CREDIT,12550,CREDIT,12550,true,false
+Keyword,54,"UPI Rs.800 credited Ref 1054",CREDIT,80000,CREDIT,80000,true,false
+Keyword,55,"UPI Rs.1000 credited Ref 1055",CREDIT,100000,CREDIT,100000,true,false
+Keyword,56,"UPI INR 0.01 credited Ref 1056",CREDIT,1,CREDIT,1,true,false
+Keyword,57,"UPI INR 10 credited Ref 1057",CREDIT,1000,CREDIT,1000,true,false
+Keyword,58,"UPI INR 125.50 credited Ref 1058",CREDIT,12550,CREDIT,12550,true,false
+Keyword,59,"UPI INR 800 credited Ref 1059",CREDIT,80000,CREDIT,80000,true,false
+Keyword,60,"UPI INR 1000 credited Ref 1060",CREDIT,100000,CREDIT,100000,true,false
+Keyword,61,"UPI ₹0.01 credited Ref 1061",CREDIT,1,CREDIT,1,true,false
+Keyword,62,"UPI ₹10 credited Ref 1062",CREDIT,1000,CREDIT,1000,true,false
+Keyword,63,"UPI ₹125.50 credited Ref 1063",CREDIT,12550,CREDIT,12550,true,false
+Keyword,64,"UPI ₹800 credited Ref 1064",CREDIT,80000,CREDIT,80000,true,false
+Keyword,65,"UPI ₹1000 credited Ref 1065",CREDIT,100000,CREDIT,100000,true,false
+Keyword,66,"INR 0.01 credited via UPI Ref 1066",CREDIT,1,CREDIT,1,true,false
+Keyword,67,"INR 10 credited via UPI Ref 1067",CREDIT,1000,CREDIT,1000,true,false
+Keyword,68,"INR 125.50 credited via UPI Ref 1068",CREDIT,12550,CREDIT,12550,true,false
+Keyword,69,"INR 800 credited via UPI Ref 1069",CREDIT,80000,CREDIT,80000,true,false
+Keyword,70,"INR 1000 credited via UPI Ref 1070",CREDIT,100000,CREDIT,100000,true,false
+Keyword,71,"UPI Rs.0.01 credited to your account Ref 1071",CREDIT,1,CREDIT,1,true,false
+Keyword,72,"UPI Rs.10 credited to your account Ref 1072",CREDIT,1000,CREDIT,1000,true,false
+Keyword,73,"UPI Rs.125.50 credited to your account Ref 1073",CREDIT,12550,CREDIT,12550,true,false
+Keyword,74,"UPI Rs.800 credited to your account Ref 1074",CREDIT,80000,CREDIT,80000,true,false
+Keyword,75,"UPI Rs.1000 credited to your account Ref 1075",CREDIT,100000,CREDIT,100000,true,false
+Keyword,76,"UPI received INR 0.01 Ref 1076",CREDIT,1,SKIP,1,false,false
+Keyword,77,"UPI received INR 10 Ref 1077",CREDIT,1000,SKIP,1000,false,false
+Keyword,78,"UPI received INR 125.50 Ref 1078",CREDIT,12550,SKIP,12550,false,false
+Keyword,79,"UPI received INR 800 Ref 1079",CREDIT,80000,SKIP,80000,false,false
+Keyword,80,"UPI received INR 1000 Ref 1080",CREDIT,100000,SKIP,100000,false,false
+Keyword,81,"UPI account credited by Rs.0.01 Ref 1081",CREDIT,1,CREDIT,1,true,false
+Keyword,82,"UPI account credited by Rs.10 Ref 1082",CREDIT,1000,CREDIT,1000,true,false
+Keyword,83,"UPI account credited by Rs.125.50 Ref 1083",CREDIT,12550,CREDIT,12550,true,false
+Keyword,84,"UPI account credited by Rs.800 Ref 1084",CREDIT,80000,CREDIT,80000,true,false
+Keyword,85,"UPI account credited by Rs.1000 Ref 1085",CREDIT,100000,CREDIT,100000,true,false
+Keyword,86,"UPI Rs.0.01 credited Ref 1086. Balance INR 700",CREDIT,1,CREDIT,1,true,false
+Keyword,87,"UPI Rs.10 credited Ref 1087. Balance INR 700",CREDIT,1000,CREDIT,1000,true,false
+Keyword,88,"UPI Rs.125.50 credited Ref 1088. Balance INR 700",CREDIT,12550,CREDIT,12550,true,false
+Keyword,89,"UPI Rs.800 credited Ref 1089. Balance INR 700",CREDIT,80000,CREDIT,80000,true,false
+Keyword,90,"UPI Rs.1000 credited Ref 1090. Balance INR 700",CREDIT,100000,CREDIT,100000,true,false
+Keyword,91,"OTP for UPI Rs.0.01 debited Ref 1091",SKIP,1,SAVE,1,false,true
+Keyword,92,"OTP for UPI Rs.10 debited Ref 1092",SKIP,1000,SAVE,1000,false,true
+Keyword,93,"OTP for UPI Rs.125.50 debited Ref 1093",SKIP,12550,SAVE,12550,false,true
+Keyword,94,"OTP for UPI Rs.800 debited Ref 1094",SKIP,80000,SAVE,80000,false,true
+Keyword,95,"OTP for UPI Rs.1000 debited Ref 1095",SKIP,100000,SAVE,100000,false,true
+Keyword,96,"UPI Rs.0.01 not debited Ref 1096",SKIP,1,SAVE,1,false,true
+Keyword,97,"UPI Rs.10 not debited Ref 1097",SKIP,1000,SAVE,1000,false,true
+Keyword,98,"UPI Rs.125.50 not debited Ref 1098",SKIP,12550,SAVE,12550,false,true
+Keyword,99,"UPI Rs.800 not debited Ref 1099",SKIP,80000,SAVE,80000,false,true
+Keyword,100,"UPI Rs.1000 not debited Ref 1100",SKIP,100000,SAVE,100000,false,true
+Keyword,101,"SmartSpend UPI Rs.0.01 spent Ref 1101",SKIP,1,SAVE,1,false,true
+Keyword,102,"SmartSpend UPI Rs.10 spent Ref 1102",SKIP,1000,SAVE,1000,false,true
+Keyword,103,"SmartSpend UPI Rs.125.50 spent Ref 1103",SKIP,12550,SAVE,12550,false,true
+Keyword,104,"SmartSpend UPI Rs.800 spent Ref 1104",SKIP,80000,SAVE,80000,false,true
+Keyword,105,"SmartSpend UPI Rs.1000 spent Ref 1105",SKIP,100000,SAVE,100000,false,true
+Keyword,106,"UPI offer: spend INR 0.01 to earn points",SKIP,1,SKIP,1,true,false
+Keyword,107,"UPI offer: spend INR 10 to earn points",SKIP,1000,SKIP,1000,true,false
+Keyword,108,"UPI offer: spend INR 125.50 to earn points",SKIP,12550,SKIP,12550,true,false
+Keyword,109,"UPI offer: spend INR 800 to earn points",SKIP,80000,SKIP,80000,true,false
+Keyword,110,"UPI offer: spend INR 1000 to earn points",SKIP,100000,SKIP,100000,true,false
+Keyword,111,"UPI Rs.0.01 will be debited tomorrow Ref 1111",SKIP,1,SAVE,1,false,true
+Keyword,112,"UPI Rs.10 will be debited tomorrow Ref 1112",SKIP,1000,SAVE,1000,false,true
+Keyword,113,"UPI Rs.125.50 will be debited tomorrow Ref 1113",SKIP,12550,SAVE,12550,false,true
+Keyword,114,"UPI Rs.800 will be debited tomorrow Ref 1114",SKIP,80000,SAVE,80000,false,true
+Keyword,115,"UPI Rs.1000 will be debited tomorrow Ref 1115",SKIP,100000,SAVE,100000,false,true
+Keyword,116,"UPI Rs.0.01 debited? This is a sample only Ref 1116",SKIP,1,SAVE,1,false,true
+Keyword,117,"UPI Rs.10 debited? This is a sample only Ref 1117",SKIP,1000,SAVE,1000,false,true
+Keyword,118,"UPI Rs.125.50 debited? This is a sample only Ref 1118",SKIP,12550,SAVE,12550,false,true
+Keyword,119,"UPI Rs.800 debited? This is a sample only Ref 1119",SKIP,80000,SAVE,80000,false,true
+Keyword,120,"UPI Rs.1000 debited? This is a sample only Ref 1120",SKIP,100000,SAVE,100000,false,true
+Keyword,121,"UPI Rs.0.01 has not been debited Ref 1121",SKIP,1,SAVE,1,false,true
+Keyword,122,"UPI Rs.10 has not been debited Ref 1122",SKIP,1000,SAVE,1000,false,true
+Keyword,123,"UPI Rs.125.50 has not been debited Ref 1123",SKIP,12550,SAVE,12550,false,true
+Keyword,124,"UPI Rs.800 has not been debited Ref 1124",SKIP,80000,SAVE,80000,false,true
+Keyword,125,"UPI Rs.1000 has not been debited Ref 1125",SKIP,100000,SAVE,100000,false,true
+Keyword,126,"UPI request to pay INR 0.01 expired Ref 1126",SKIP,1,SKIP,1,true,false
+Keyword,127,"UPI request to pay INR 10 expired Ref 1127",SKIP,1000,SKIP,1000,true,false
+Keyword,128,"UPI request to pay INR 125.50 expired Ref 1128",SKIP,12550,SKIP,12550,true,false
+Keyword,129,"UPI request to pay INR 800 expired Ref 1129",SKIP,80000,SKIP,80000,true,false
+Keyword,130,"UPI request to pay INR 1000 expired Ref 1130",SKIP,100000,SKIP,100000,true,false
+Keyword,131,"UPI Rs.0.01 debited",REVIEW,1,SAVE,1,false,true
+Keyword,132,"UPI Rs.10 debited",REVIEW,1000,SAVE,1000,false,true
+Keyword,133,"UPI Rs.125.50 debited",REVIEW,12550,SAVE,12550,false,true
+Keyword,134,"UPI Rs.800 debited",REVIEW,80000,SAVE,80000,false,true
+Keyword,135,"UPI Rs.1000 debited",REVIEW,100000,SAVE,100000,false,true
+Keyword,136,"UPI Rs.0.01 debited Ref 1136 pending",REVIEW,1,SAVE,1,false,true
+Keyword,137,"UPI Rs.10 debited Ref 1137 pending",REVIEW,1000,SAVE,1000,false,true
+Keyword,138,"UPI Rs.125.50 debited Ref 1138 pending",REVIEW,12550,SAVE,12550,false,true
+Keyword,139,"UPI Rs.800 debited Ref 1139 pending",REVIEW,80000,SAVE,80000,false,true
+Keyword,140,"UPI Rs.1000 debited Ref 1140 pending",REVIEW,100000,SAVE,100000,false,true
+Keyword,141,"UPI Rs.0.01 debited Ref 1141 then reversed",REVIEW,1,SAVE,1,false,true
+Keyword,142,"UPI Rs.10 debited Ref 1142 then reversed",REVIEW,1000,SAVE,1000,false,true
+Keyword,143,"UPI Rs.125.50 debited Ref 1143 then reversed",REVIEW,12550,SAVE,12550,false,true
+Keyword,144,"UPI Rs.800 debited Ref 1144 then reversed",REVIEW,80000,SAVE,80000,false,true
+Keyword,145,"UPI Rs.1000 debited Ref 1145 then reversed",REVIEW,100000,SAVE,100000,false,true
+Keyword,146,"UPI Rs.0.01 debited Ref 1146 Ref 888",REVIEW,1,SAVE,1,false,true
+Keyword,147,"UPI Rs.10 debited Ref 1147 Ref 888",REVIEW,1000,SAVE,1000,false,true
+Keyword,148,"UPI Rs.125.50 debited Ref 1148 Ref 888",REVIEW,12550,SAVE,12550,false,true
+Keyword,149,"UPI Rs.800 debited Ref 1149 Ref 888",REVIEW,80000,SAVE,80000,false,true
+Keyword,150,"UPI Rs.1000 debited Ref 1150 Ref 888",REVIEW,100000,SAVE,100000,false,true
+Keyword,151,"UPI Rs.0.01 debited Ref 1151A",REVIEW,1,SAVE,1,false,true
+Keyword,152,"UPI Rs.10 debited Ref 1152A",REVIEW,1000,SAVE,1000,false,true
+Keyword,153,"UPI Rs.125.50 debited Ref 1153A",REVIEW,12550,SAVE,12550,false,true
+Keyword,154,"UPI Rs.800 debited Ref 1154A",REVIEW,80000,SAVE,80000,false,true
+Keyword,155,"UPI Rs.1000 debited Ref 1155A",REVIEW,100000,SAVE,100000,false,true
+Keyword,156,"UPI Rs.0.01 debited and INR 7 paid Ref 1156",REVIEW,1,SAVE,1,false,true
+Keyword,157,"UPI Rs.10 debited and INR 7 paid Ref 1157",REVIEW,1000,SAVE,1000,false,true
+Keyword,158,"UPI Rs.125.50 debited and INR 7 paid Ref 1158",REVIEW,12550,SAVE,12550,false,true
+Keyword,159,"UPI Rs.800 debited and INR 7 paid Ref 1159",REVIEW,80000,SAVE,80000,false,true
+Keyword,160,"UPI Rs.1000 debited and INR 7 paid Ref 1160",REVIEW,100000,SAVE,100000,false,true
+Keyword,161,"UPI INR 0.01 debited Ref 1161 disputed",REVIEW,1,SAVE,1,false,true
+Keyword,162,"UPI INR 10 debited Ref 1162 disputed",REVIEW,1000,SAVE,1000,false,true
+Keyword,163,"UPI INR 125.50 debited Ref 1163 disputed",REVIEW,12550,SAVE,12550,false,true
+Keyword,164,"UPI INR 800 debited Ref 1164 disputed",REVIEW,80000,SAVE,80000,false,true
+Keyword,165,"UPI INR 1000 debited Ref 1165 disputed",REVIEW,100000,SAVE,100000,false,true
+Keyword,166,"UPI Rs.0.01 debited Ref 1166 but transfer failed",REVIEW,1,SAVE,1,false,true
+Keyword,167,"UPI Rs.10 debited Ref 1167 but transfer failed",REVIEW,1000,SAVE,1000,false,true
+Keyword,168,"UPI Rs.125.50 debited Ref 1168 but transfer failed",REVIEW,12550,SAVE,12550,false,true
+Keyword,169,"UPI Rs.800 debited Ref 1169 but transfer failed",REVIEW,80000,SAVE,80000,false,true
+Keyword,170,"UPI Rs.1000 debited Ref 1170 but transfer failed",REVIEW,100000,SAVE,100000,false,true
+PracticePayment,1,"UPI Rs.0.01 debited Ref 1001",SAVE,1,SAVE,1,true,false
+PracticePayment,2,"UPI Rs.10 debited Ref 1002",SAVE,1000,SAVE,1000,true,false
+PracticePayment,3,"UPI Rs.125.50 debited Ref 1003",SAVE,12550,SAVE,12550,true,false
+PracticePayment,4,"UPI Rs.800 debited Ref 1004",SAVE,80000,SAVE,80000,true,false
+PracticePayment,5,"UPI Rs.1000 debited Ref 1005",SAVE,100000,SAVE,100000,true,false
+PracticePayment,6,"UPI INR 0.01 paid Ref 1006",SAVE,1,SAVE,1,true,false
+PracticePayment,7,"UPI INR 10 paid Ref 1007",SAVE,1000,SAVE,1000,true,false
+PracticePayment,8,"UPI INR 125.50 paid Ref 1008",SAVE,12550,SAVE,12550,true,false
+PracticePayment,9,"UPI INR 800 paid Ref 1009",SAVE,80000,SAVE,80000,true,false
+PracticePayment,10,"UPI INR 1000 paid Ref 1010",SAVE,100000,SAVE,100000,true,false
+PracticePayment,11,"Rs.0.01 debited to Zomato via UPI Ref 1011",SAVE,1,SAVE,1,true,false
+PracticePayment,12,"Rs.10 debited to Zomato via UPI Ref 1012",SAVE,1000,SAVE,1000,true,false
+PracticePayment,13,"Rs.125.50 debited to Zomato via UPI Ref 1013",SAVE,12550,SAVE,12550,true,false
+PracticePayment,14,"Rs.800 debited to Zomato via UPI Ref 1014",SAVE,80000,SAVE,80000,true,false
+PracticePayment,15,"Rs.1000 debited to Zomato via UPI Ref 1015",SAVE,100000,SAVE,100000,true,false
+PracticePayment,16,"Avl Bal INR 8400. UPI debited Rs.0.01 Ref 1016",SAVE,1,SAVE,1,true,false
+PracticePayment,17,"Avl Bal INR 8400. UPI debited Rs.10 Ref 1017",SAVE,1000,SAVE,1000,true,false
+PracticePayment,18,"Avl Bal INR 8400. UPI debited Rs.125.50 Ref 1018",SAVE,12550,SAVE,12550,true,false
+PracticePayment,19,"Avl Bal INR 8400. UPI debited Rs.800 Ref 1019",SAVE,80000,SAVE,80000,true,false
+PracticePayment,20,"Avl Bal INR 8400. UPI debited Rs.1000 Ref 1020",SAVE,100000,SAVE,100000,true,false
+PracticePayment,21,"Paid ₹0.01 via UPI Reference ID 1021",SAVE,1,SAVE,1,true,false
+PracticePayment,22,"Paid ₹10 via UPI Reference ID 1022",SAVE,1000,SAVE,1000,true,false
+PracticePayment,23,"Paid ₹125.50 via UPI Reference ID 1023",SAVE,12550,SAVE,12550,true,false
+PracticePayment,24,"Paid ₹800 via UPI Reference ID 1024",SAVE,80000,SAVE,80000,true,false
+PracticePayment,25,"Paid ₹1000 via UPI Reference ID 1025",SAVE,100000,SAVE,100000,true,false
+PracticePayment,26,"UPI INR 0.01 has been debited Ref 1026",SAVE,1,SAVE,1,true,false
+PracticePayment,27,"UPI INR 10 has been debited Ref 1027",SAVE,1000,SAVE,1000,true,false
+PracticePayment,28,"UPI INR 125.50 has been debited Ref 1028",SAVE,12550,SAVE,12550,true,false
+PracticePayment,29,"UPI INR 800 has been debited Ref 1029",SAVE,80000,SAVE,80000,true,false
+PracticePayment,30,"UPI INR 1000 has been debited Ref 1030",SAVE,100000,SAVE,100000,true,false
+PracticePayment,31,"UPI debit of Rs.0.01 successful Ref 1031",SAVE,1,SAVE,1,true,false
+PracticePayment,32,"UPI debit of Rs.10 successful Ref 1032",SAVE,1000,SAVE,1000,true,false
+PracticePayment,33,"UPI debit of Rs.125.50 successful Ref 1033",SAVE,12550,SAVE,12550,true,false
+PracticePayment,34,"UPI debit of Rs.800 successful Ref 1034",SAVE,80000,SAVE,80000,true,false
+PracticePayment,35,"UPI debit of Rs.1000 successful Ref 1035",SAVE,100000,SAVE,100000,true,false
+PracticePayment,36,"UPI Rs.0.01 sent to merchant Ref 1036",SAVE,1,SAVE,1,true,false
+PracticePayment,37,"UPI Rs.10 sent to merchant Ref 1037",SAVE,1000,SAVE,1000,true,false
+PracticePayment,38,"UPI Rs.125.50 sent to merchant Ref 1038",SAVE,12550,SAVE,12550,true,false
+PracticePayment,39,"UPI Rs.800 sent to merchant Ref 1039",SAVE,80000,SAVE,80000,true,false
+PracticePayment,40,"UPI Rs.1000 sent to merchant Ref 1040",SAVE,100000,SAVE,100000,true,false
+PracticePayment,41,"UPI withdrawal successful INR 0.01 Ref 1041",SAVE,1,SAVE,1,true,false
+PracticePayment,42,"UPI withdrawal successful INR 10 Ref 1042",SAVE,1000,SAVE,1000,true,false
+PracticePayment,43,"UPI withdrawal successful INR 125.50 Ref 1043",SAVE,12550,SAVE,12550,true,false
+PracticePayment,44,"UPI withdrawal successful INR 800 Ref 1044",SAVE,80000,SAVE,80000,true,false
+PracticePayment,45,"UPI withdrawal successful INR 1000 Ref 1045",SAVE,100000,SAVE,100000,true,false
+PracticePayment,46,"UPI charged INR 0.01 Ref 1046",SAVE,1,SAVE,1,true,false
+PracticePayment,47,"UPI charged INR 10 Ref 1047",SAVE,1000,SAVE,1000,true,false
+PracticePayment,48,"UPI charged INR 125.50 Ref 1048",SAVE,12550,SAVE,12550,true,false
+PracticePayment,49,"UPI charged INR 800 Ref 1049",SAVE,80000,SAVE,80000,true,false
+PracticePayment,50,"UPI charged INR 1000 Ref 1050",SAVE,100000,SAVE,100000,true,false
+PracticePayment,51,"UPI Rs.0.01 credited Ref 1051",CREDIT,1,CREDIT,1,true,false
+PracticePayment,52,"UPI Rs.10 credited Ref 1052",CREDIT,1000,CREDIT,1000,true,false
+PracticePayment,53,"UPI Rs.125.50 credited Ref 1053",CREDIT,12550,CREDIT,12550,true,false
+PracticePayment,54,"UPI Rs.800 credited Ref 1054",CREDIT,80000,CREDIT,80000,true,false
+PracticePayment,55,"UPI Rs.1000 credited Ref 1055",CREDIT,100000,CREDIT,100000,true,false
+PracticePayment,56,"UPI INR 0.01 credited Ref 1056",CREDIT,1,CREDIT,1,true,false
+PracticePayment,57,"UPI INR 10 credited Ref 1057",CREDIT,1000,CREDIT,1000,true,false
+PracticePayment,58,"UPI INR 125.50 credited Ref 1058",CREDIT,12550,CREDIT,12550,true,false
+PracticePayment,59,"UPI INR 800 credited Ref 1059",CREDIT,80000,CREDIT,80000,true,false
+PracticePayment,60,"UPI INR 1000 credited Ref 1060",CREDIT,100000,CREDIT,100000,true,false
+PracticePayment,61,"UPI ₹0.01 credited Ref 1061",CREDIT,1,CREDIT,1,true,false
+PracticePayment,62,"UPI ₹10 credited Ref 1062",CREDIT,1000,CREDIT,1000,true,false
+PracticePayment,63,"UPI ₹125.50 credited Ref 1063",CREDIT,12550,CREDIT,12550,true,false
+PracticePayment,64,"UPI ₹800 credited Ref 1064",CREDIT,80000,CREDIT,80000,true,false
+PracticePayment,65,"UPI ₹1000 credited Ref 1065",CREDIT,100000,CREDIT,100000,true,false
+PracticePayment,66,"INR 0.01 credited via UPI Ref 1066",CREDIT,1,CREDIT,1,true,false
+PracticePayment,67,"INR 10 credited via UPI Ref 1067",CREDIT,1000,CREDIT,1000,true,false
+PracticePayment,68,"INR 125.50 credited via UPI Ref 1068",CREDIT,12550,CREDIT,12550,true,false
+PracticePayment,69,"INR 800 credited via UPI Ref 1069",CREDIT,80000,CREDIT,80000,true,false
+PracticePayment,70,"INR 1000 credited via UPI Ref 1070",CREDIT,100000,CREDIT,100000,true,false
+PracticePayment,71,"UPI Rs.0.01 credited to your account Ref 1071",CREDIT,1,CREDIT,1,true,false
+PracticePayment,72,"UPI Rs.10 credited to your account Ref 1072",CREDIT,1000,CREDIT,1000,true,false
+PracticePayment,73,"UPI Rs.125.50 credited to your account Ref 1073",CREDIT,12550,CREDIT,12550,true,false
+PracticePayment,74,"UPI Rs.800 credited to your account Ref 1074",CREDIT,80000,CREDIT,80000,true,false
+PracticePayment,75,"UPI Rs.1000 credited to your account Ref 1075",CREDIT,100000,CREDIT,100000,true,false
+PracticePayment,76,"UPI received INR 0.01 Ref 1076",CREDIT,1,CREDIT,1,true,false
+PracticePayment,77,"UPI received INR 10 Ref 1077",CREDIT,1000,CREDIT,1000,true,false
+PracticePayment,78,"UPI received INR 125.50 Ref 1078",CREDIT,12550,CREDIT,12550,true,false
+PracticePayment,79,"UPI received INR 800 Ref 1079",CREDIT,80000,CREDIT,80000,true,false
+PracticePayment,80,"UPI received INR 1000 Ref 1080",CREDIT,100000,CREDIT,100000,true,false
+PracticePayment,81,"UPI account credited by Rs.0.01 Ref 1081",CREDIT,1,CREDIT,1,true,false
+PracticePayment,82,"UPI account credited by Rs.10 Ref 1082",CREDIT,1000,CREDIT,1000,true,false
+PracticePayment,83,"UPI account credited by Rs.125.50 Ref 1083",CREDIT,12550,CREDIT,12550,true,false
+PracticePayment,84,"UPI account credited by Rs.800 Ref 1084",CREDIT,80000,CREDIT,80000,true,false
+PracticePayment,85,"UPI account credited by Rs.1000 Ref 1085",CREDIT,100000,CREDIT,100000,true,false
+PracticePayment,86,"UPI Rs.0.01 credited Ref 1086. Balance INR 700",CREDIT,1,CREDIT,1,true,false
+PracticePayment,87,"UPI Rs.10 credited Ref 1087. Balance INR 700",CREDIT,1000,CREDIT,1000,true,false
+PracticePayment,88,"UPI Rs.125.50 credited Ref 1088. Balance INR 700",CREDIT,12550,CREDIT,12550,true,false
+PracticePayment,89,"UPI Rs.800 credited Ref 1089. Balance INR 700",CREDIT,80000,CREDIT,80000,true,false
+PracticePayment,90,"UPI Rs.1000 credited Ref 1090. Balance INR 700",CREDIT,100000,CREDIT,100000,true,false
+PracticePayment,91,"OTP for UPI Rs.0.01 debited Ref 1091",SKIP,1,SKIP,0,true,false
+PracticePayment,92,"OTP for UPI Rs.10 debited Ref 1092",SKIP,1000,SKIP,0,true,false
+PracticePayment,93,"OTP for UPI Rs.125.50 debited Ref 1093",SKIP,12550,SKIP,0,true,false
+PracticePayment,94,"OTP for UPI Rs.800 debited Ref 1094",SKIP,80000,SKIP,0,true,false
+PracticePayment,95,"OTP for UPI Rs.1000 debited Ref 1095",SKIP,100000,SKIP,0,true,false
+PracticePayment,96,"UPI Rs.0.01 not debited Ref 1096",SKIP,1,SKIP,0,true,false
+PracticePayment,97,"UPI Rs.10 not debited Ref 1097",SKIP,1000,SKIP,0,true,false
+PracticePayment,98,"UPI Rs.125.50 not debited Ref 1098",SKIP,12550,SKIP,0,true,false
+PracticePayment,99,"UPI Rs.800 not debited Ref 1099",SKIP,80000,SKIP,0,true,false
+PracticePayment,100,"UPI Rs.1000 not debited Ref 1100",SKIP,100000,SKIP,0,true,false
+PracticePayment,101,"SmartSpend UPI Rs.0.01 spent Ref 1101",SKIP,1,SKIP,0,true,false
+PracticePayment,102,"SmartSpend UPI Rs.10 spent Ref 1102",SKIP,1000,SKIP,0,true,false
+PracticePayment,103,"SmartSpend UPI Rs.125.50 spent Ref 1103",SKIP,12550,SKIP,0,true,false
+PracticePayment,104,"SmartSpend UPI Rs.800 spent Ref 1104",SKIP,80000,SKIP,0,true,false
+PracticePayment,105,"SmartSpend UPI Rs.1000 spent Ref 1105",SKIP,100000,SKIP,0,true,false
+PracticePayment,106,"UPI offer: spend INR 0.01 to earn points",SKIP,1,REVIEW,0,false,false
+PracticePayment,107,"UPI offer: spend INR 10 to earn points",SKIP,1000,REVIEW,0,false,false
+PracticePayment,108,"UPI offer: spend INR 125.50 to earn points",SKIP,12550,REVIEW,0,false,false
+PracticePayment,109,"UPI offer: spend INR 800 to earn points",SKIP,80000,REVIEW,0,false,false
+PracticePayment,110,"UPI offer: spend INR 1000 to earn points",SKIP,100000,REVIEW,0,false,false
+PracticePayment,111,"UPI Rs.0.01 will be debited tomorrow Ref 1111",SKIP,1,SKIP,0,true,false
+PracticePayment,112,"UPI Rs.10 will be debited tomorrow Ref 1112",SKIP,1000,SKIP,0,true,false
+PracticePayment,113,"UPI Rs.125.50 will be debited tomorrow Ref 1113",SKIP,12550,SKIP,0,true,false
+PracticePayment,114,"UPI Rs.800 will be debited tomorrow Ref 1114",SKIP,80000,SKIP,0,true,false
+PracticePayment,115,"UPI Rs.1000 will be debited tomorrow Ref 1115",SKIP,100000,SKIP,0,true,false
+PracticePayment,116,"UPI Rs.0.01 debited? This is a sample only Ref 1116",SKIP,1,SKIP,0,true,false
+PracticePayment,117,"UPI Rs.10 debited? This is a sample only Ref 1117",SKIP,1000,SKIP,0,true,false
+PracticePayment,118,"UPI Rs.125.50 debited? This is a sample only Ref 1118",SKIP,12550,SKIP,0,true,false
+PracticePayment,119,"UPI Rs.800 debited? This is a sample only Ref 1119",SKIP,80000,SKIP,0,true,false
+PracticePayment,120,"UPI Rs.1000 debited? This is a sample only Ref 1120",SKIP,100000,SKIP,0,true,false
+PracticePayment,121,"UPI Rs.0.01 has not been debited Ref 1121",SKIP,1,SKIP,0,true,false
+PracticePayment,122,"UPI Rs.10 has not been debited Ref 1122",SKIP,1000,SKIP,0,true,false
+PracticePayment,123,"UPI Rs.125.50 has not been debited Ref 1123",SKIP,12550,SKIP,0,true,false
+PracticePayment,124,"UPI Rs.800 has not been debited Ref 1124",SKIP,80000,SKIP,0,true,false
+PracticePayment,125,"UPI Rs.1000 has not been debited Ref 1125",SKIP,100000,SKIP,0,true,false
+PracticePayment,126,"UPI request to pay INR 0.01 expired Ref 1126",SKIP,1,REVIEW,0,false,false
+PracticePayment,127,"UPI request to pay INR 10 expired Ref 1127",SKIP,1000,REVIEW,0,false,false
+PracticePayment,128,"UPI request to pay INR 125.50 expired Ref 1128",SKIP,12550,REVIEW,0,false,false
+PracticePayment,129,"UPI request to pay INR 800 expired Ref 1129",SKIP,80000,REVIEW,0,false,false
+PracticePayment,130,"UPI request to pay INR 1000 expired Ref 1130",SKIP,100000,REVIEW,0,false,false
+PracticePayment,131,"UPI Rs.0.01 debited",REVIEW,1,REVIEW,1,true,false
+PracticePayment,132,"UPI Rs.10 debited",REVIEW,1000,REVIEW,1000,true,false
+PracticePayment,133,"UPI Rs.125.50 debited",REVIEW,12550,REVIEW,12550,true,false
+PracticePayment,134,"UPI Rs.800 debited",REVIEW,80000,REVIEW,80000,true,false
+PracticePayment,135,"UPI Rs.1000 debited",REVIEW,100000,REVIEW,100000,true,false
+PracticePayment,136,"UPI Rs.0.01 debited Ref 1136 pending",REVIEW,1,REVIEW,0,true,false
+PracticePayment,137,"UPI Rs.10 debited Ref 1137 pending",REVIEW,1000,REVIEW,0,true,false
+PracticePayment,138,"UPI Rs.125.50 debited Ref 1138 pending",REVIEW,12550,REVIEW,0,true,false
+PracticePayment,139,"UPI Rs.800 debited Ref 1139 pending",REVIEW,80000,REVIEW,0,true,false
+PracticePayment,140,"UPI Rs.1000 debited Ref 1140 pending",REVIEW,100000,REVIEW,0,true,false
+PracticePayment,141,"UPI Rs.0.01 debited Ref 1141 then reversed",REVIEW,1,REVIEW,0,true,false
+PracticePayment,142,"UPI Rs.10 debited Ref 1142 then reversed",REVIEW,1000,REVIEW,0,true,false
+PracticePayment,143,"UPI Rs.125.50 debited Ref 1143 then reversed",REVIEW,12550,REVIEW,0,true,false
+PracticePayment,144,"UPI Rs.800 debited Ref 1144 then reversed",REVIEW,80000,REVIEW,0,true,false
+PracticePayment,145,"UPI Rs.1000 debited Ref 1145 then reversed",REVIEW,100000,REVIEW,0,true,false
+PracticePayment,146,"UPI Rs.0.01 debited Ref 1146 Ref 888",REVIEW,1,REVIEW,0,true,false
+PracticePayment,147,"UPI Rs.10 debited Ref 1147 Ref 888",REVIEW,1000,REVIEW,0,true,false
+PracticePayment,148,"UPI Rs.125.50 debited Ref 1148 Ref 888",REVIEW,12550,REVIEW,0,true,false
+PracticePayment,149,"UPI Rs.800 debited Ref 1149 Ref 888",REVIEW,80000,REVIEW,0,true,false
+PracticePayment,150,"UPI Rs.1000 debited Ref 1150 Ref 888",REVIEW,100000,REVIEW,0,true,false
+PracticePayment,151,"UPI Rs.0.01 debited Ref 1151A",REVIEW,1,REVIEW,0,true,false
+PracticePayment,152,"UPI Rs.10 debited Ref 1152A",REVIEW,1000,REVIEW,0,true,false
+PracticePayment,153,"UPI Rs.125.50 debited Ref 1153A",REVIEW,12550,REVIEW,0,true,false
+PracticePayment,154,"UPI Rs.800 debited Ref 1154A",REVIEW,80000,REVIEW,0,true,false
+PracticePayment,155,"UPI Rs.1000 debited Ref 1155A",REVIEW,100000,REVIEW,0,true,false
+PracticePayment,156,"UPI Rs.0.01 debited and INR 7 paid Ref 1156",REVIEW,1,REVIEW,0,true,false
+PracticePayment,157,"UPI Rs.10 debited and INR 7 paid Ref 1157",REVIEW,1000,REVIEW,0,true,false
+PracticePayment,158,"UPI Rs.125.50 debited and INR 7 paid Ref 1158",REVIEW,12550,REVIEW,0,true,false
+PracticePayment,159,"UPI Rs.800 debited and INR 7 paid Ref 1159",REVIEW,80000,REVIEW,0,true,false
+PracticePayment,160,"UPI Rs.1000 debited and INR 7 paid Ref 1160",REVIEW,100000,REVIEW,0,true,false
+PracticePayment,161,"UPI INR 0.01 debited Ref 1161 disputed",REVIEW,1,REVIEW,0,true,false
+PracticePayment,162,"UPI INR 10 debited Ref 1162 disputed",REVIEW,1000,REVIEW,0,true,false
+PracticePayment,163,"UPI INR 125.50 debited Ref 1163 disputed",REVIEW,12550,REVIEW,0,true,false
+PracticePayment,164,"UPI INR 800 debited Ref 1164 disputed",REVIEW,80000,REVIEW,0,true,false
+PracticePayment,165,"UPI INR 1000 debited Ref 1165 disputed",REVIEW,100000,REVIEW,0,true,false
+PracticePayment,166,"UPI Rs.0.01 debited Ref 1166 but transfer failed",REVIEW,1,REVIEW,0,true,false
+PracticePayment,167,"UPI Rs.10 debited Ref 1167 but transfer failed",REVIEW,1000,REVIEW,0,true,false
+PracticePayment,168,"UPI Rs.125.50 debited Ref 1168 but transfer failed",REVIEW,12550,REVIEW,0,true,false
+PracticePayment,169,"UPI Rs.800 debited Ref 1169 but transfer failed",REVIEW,80000,REVIEW,0,true,false
+PracticePayment,170,"UPI Rs.1000 debited Ref 1170 but transfer failed",REVIEW,100000,REVIEW,0,true,false

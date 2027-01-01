@@ -13,6 +13,9 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.smartspend.R;
+import com.example.smartspend.BuildConfig;
+import com.example.smartspend.models.ExpensePrivacy;
+import com.example.smartspend.utils.LocalExpenseDetails;
 import com.example.smartspend.adapters.CategoryAdapter;
 import com.example.smartspend.firebase.FirebaseHelper;
 import com.example.smartspend.firebase.SpendingCalculator;
@@ -67,6 +70,12 @@ public class AddTransactionActivity extends AppCompatActivity {
 
         etAmount = findViewById(R.id.etAmount);
         etDescription = findViewById(R.id.etDescription);
+        if(BuildConfig.VERIFICATION_PREVIEW) {
+            com.google.android.material.textfield.TextInputLayout field=findViewById(R.id.tilDescription);
+            field.setHint("Private note (optional)");
+            field.setHelperText("Notes stay on this phone. Amount and date still sync. Clearing app data removes local details.");
+            findViewById(R.id.keepCategoryLocal).setVisibility(View.VISIBLE);
+        }
         rvCategories = findViewById(R.id.rvCategories);
         tvDateDisplay = findViewById(R.id.tvDateDisplay);
         tvTimeDisplay = findViewById(R.id.tvTimeDisplay);
@@ -163,8 +172,14 @@ public class AddTransactionActivity extends AppCompatActivity {
         FirebaseHelper helper = FirebaseHelper.getInstance();
 
         // 1. Save Transaction to Firestore
-        helper.saveTransaction(tx, saveTask -> {
+        boolean hidden=BuildConfig.VERIFICATION_PREVIEW &&
+                ((android.widget.CompoundButton)findViewById(R.id.keepCategoryLocal)).isChecked();
+        SpendTransaction shared=BuildConfig.VERIFICATION_PREVIEW ? ExpensePrivacy.shared(tx,hidden) : tx;
+        helper.saveTransaction(shared, saveTask -> {
             if (saveTask.isSuccessful()) {
+                if(BuildConfig.VERIFICATION_PREVIEW) {
+                    new LocalExpenseDetails(this,childId).put(shared.getTransactionId(),description,hidden?categoryName:null);
+                }
                 // 2. Fetch Spending Limit and check if limit exceeded
                 helper.getSpendingLimitForChild(childId, parentPhone, limitTask -> {
                     SpendingLimit limit = null;

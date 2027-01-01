@@ -1,0 +1,57 @@
+package com.example.smartspend.notifications;
+
+import com.example.smartspend.lab.DebitEvidence;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+
+/** Controlled practice SMS only. Sender matching does not authenticate a bank. */
+public final class PracticePayment {
+    public static String number(String raw) {
+        if (raw == null) return "";
+        String digits = raw.replaceAll("[ ()-]", "");
+        if (!digits.matches("(?:[+]?91|0)?[6-9][0-9]{9}")) return "";
+        return digits.substring(digits.length()-10);
+    }
+
+    static boolean hasUpi(String body) {
+        return body != null && body.matches("(?is).*\\bUPI\\b.*");
+    }
+    enum Action { SKIP, REVIEW, SAVE, CREDIT }
+    record Decision(Action action, long paise, String key) {}
+    static Decision evaluate(String uid,String enabled,String from,String body) {
+        Decision skip = new Decision(Action.SKIP,0,"");
+        if (uid == null || uid.isEmpty() || enabled == null || enabled.isEmpty()
+                || !enabled.equals(number(from)) || !hasUpi(body))
+            return skip;
+        var credit = java.util.regex.Pattern.compile(
+                "(?i)^UPI\\s+(?:Rs\\.?|INR|₹)\\s*(\\d{1,8}(?:\\.\\d{1,2})?)\\s+credited\\s+Ref\\s+(\\d{1,24})$")
+                .matcher(body.trim());
+        if (credit.matches()) {
+            long amount = new java.math.BigDecimal(credit.group(1)).movePointRight(2).longValueExact();
+            return amount>0 ? new Decision(Action.CREDIT,amount,key(uid,credit.group(2))) : skip;
+        }
+        var evidence = DebitEvidence.parse(body);
+        if (evidence.state() == DebitEvidence.State.IGNORE) return skip;
+        String ref = DebitEvidence.reference(body);
+        if (evidence.state() != DebitEvidence.State.DEBIT || evidence.paise()>9999999999L)
+            return new Decision(Action.REVIEW,0,"");
+        if (ref.isEmpty()) {
+            // Conflicting or malformed reference fields are unsafe to post under a new ID.
+            boolean malformed = body.matches("(?is).*\\b(?:ref|reference|utr|rrn)\\b.*");
+            return new Decision(Action.REVIEW,malformed ? 0 : evidence.paise(),"");
+        }
+        return new Decision(Action.SAVE,evidence.paise(),key(uid,ref));
+    }
+    static String key(String uid,String ref) {
+        try {
+            byte[] hash=MessageDigest.getInstance("SHA-256").digest(
+                    ("practice04/"+uid+"/"+ref).getBytes(StandardCharsets.UTF_8));
+            StringBuilder key=new StringBuilder("sms_");
+            for(byte b:hash) key.append(Character.forDigit((b>>4)&15,16)).append(Character.forDigit(b&15,16));
+            return key.toString();
+        } catch(NoSuchAlgorithmException impossible) {
+            throw new AssertionError(impossible);
+        }
+    }
+}

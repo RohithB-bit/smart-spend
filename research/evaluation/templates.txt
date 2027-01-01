@@ -1,0 +1,34 @@
+SAVE|UPI Rs.{a} debited Ref {r}
+SAVE|UPI INR {a} paid Ref {r}
+SAVE|Rs.{a} debited to Zomato via UPI Ref {r}
+SAVE|Avl Bal INR 8400. UPI debited Rs.{a} Ref {r}
+SAVE|Paid ₹{a} via UPI Reference ID {r}
+SAVE|UPI INR {a} has been debited Ref {r}
+SAVE|UPI debit of Rs.{a} successful Ref {r}
+SAVE|UPI Rs.{a} sent to merchant Ref {r}
+SAVE|UPI withdrawal successful INR {a} Ref {r}
+SAVE|UPI charged INR {a} Ref {r}
+CREDIT|UPI Rs.{a} credited Ref {r}
+CREDIT|UPI INR {a} credited Ref {r}
+CREDIT|UPI ₹{a} credited Ref {r}
+CREDIT|INR {a} credited via UPI Ref {r}
+CREDIT|UPI Rs.{a} credited to your account Ref {r}
+CREDIT|UPI received INR {a} Ref {r}
+CREDIT|UPI account credited by Rs.{a} Ref {r}
+CREDIT|UPI Rs.{a} credited Ref {r}. Balance INR 700
+SKIP|OTP for UPI Rs.{a} debited Ref {r}
+SKIP|UPI Rs.{a} not debited Ref {r}
+SKIP|SmartSpend UPI Rs.{a} spent Ref {r}
+SKIP|UPI offer: spend INR {a} to earn points
+SKIP|UPI Rs.{a} will be debited tomorrow Ref {r}
+SKIP|UPI Rs.{a} debited? This is a sample only Ref {r}
+SKIP|UPI Rs.{a} has not been debited Ref {r}
+SKIP|UPI request to pay INR {a} expired Ref {r}
+REVIEW|UPI Rs.{a} debited
+REVIEW|UPI Rs.{a} debited Ref {r} pending
+REVIEW|UPI Rs.{a} debited Ref {r} then reversed
+REVIEW|UPI Rs.{a} debited Ref {r} Ref 888
+REVIEW|UPI Rs.{a} debited Ref {r}A
+REVIEW|UPI Rs.{a} debited and INR 7 paid Ref {r}
+REVIEW|UPI INR {a} debited Ref {r} disputed
+REVIEW|UPI Rs.{a} debited Ref {r} but transfer failed

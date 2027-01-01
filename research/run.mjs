@@ -26,6 +26,8 @@ const run=(tool,args)=>execFileSync(process.env.JAVA_HOME ? join(process.env.JAV
 try {
   const bridge=join(dir,'Current.java');
   writeFileSync(bridge,java);
-  run('javac',['-encoding','UTF-8','-d',dir,bridge,join(root,'firebase/BudgetThreshold.java'),join(here,'Replay.java')]);
-  run('java',['-cp',dir,'Replay',join(here,'cases.tsv')]);
+  const evidence=process.argv.includes('--evidence');
+  const extra=evidence?['DebitEvidence.java','EvidenceReplay.java'].map(f=>join(here,f)):[];
+  run('javac',['-encoding','UTF-8','-d',dir,bridge,join(root,'firebase/BudgetThreshold.java'),join(here,'Replay.java'),...extra]);
+  run('java',['-cp',dir,evidence?'EvidenceReplay':'Replay',join(here,'cases.tsv')]);
 } finally { rmSync(dir,{recursive:true,force:true}); }

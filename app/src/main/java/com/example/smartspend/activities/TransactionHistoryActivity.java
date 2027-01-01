@@ -1,6 +1,19 @@
 package com.example.smartspend.activities;
 
 import android.os.Bundle;
+import android.content.SharedPreferences;
+import android.widget.TextView;
+import com.example.smartspend.BuildConfig;
+import com.example.smartspend.adapters.CreditAdapter;
+import com.example.smartspend.firebase.PendingCredits;
+import com.example.smartspend.firebase.Repayments;
+import com.example.smartspend.models.CreditHistory;
+import com.example.smartspend.notifications.CreditReview;
+import com.example.smartspend.utils.Constants;
+import com.google.android.material.tabs.TabLayout;
+import com.google.firebase.firestore.ListenerRegistration;
+import com.google.firebase.firestore.MetadataChanges;
+import static com.example.smartspend.adapters.CreditAdapter.money;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -33,10 +46,23 @@ public class TransactionHistoryActivity extends AppCompatActivity {
     private TransactionAdapter transactionAdapter;
     private final List<SpendTransaction> allTransactions = new ArrayList<>();
     private String currentCategoryFilter = "All";
+    private CreditAdapter credits;
+    private PreferenceManager session;
+    private String uid;
+    private ListenerRegistration watch;
+    private DocumentSnapshot profile;
+    private boolean showingCredits,started,failed;
+    private final SharedPreferences.OnSharedPreferenceChangeListener localChanges=(prefs,key)->{
+        if(key!=null && key.startsWith("received:credit:"+uid+":")) renderCredits();
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if(BuildConfig.VERIFICATION_PREVIEW && getIntent().hasExtra("CHILD_ID")) {
+            finish();
+            return;
+        }
         StudentTabs.show(this, R.layout.activity_transaction_history, R.id.nav_expenses);
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
@@ -57,6 +83,84 @@ public class TransactionHistoryActivity extends AppCompatActivity {
 
         setupFilterChips();
         loadHistory();
+        if(BuildConfig.VERIFICATION_PREVIEW && !getIntent().hasExtra("CHILD_ID")) {
+            session=new PreferenceManager(this);
+            uid=session.getUserUid();
+            if(!session.isLoggedIn() || uid.isEmpty()) return;
+            getSupportActionBar().setTitle("Activity");
+            RecyclerView list=findViewById(R.id.creditRows);
+            list.setLayoutManager(new LinearLayoutManager(this));
+            credits=new CreditAdapter(new CreditReview(this,session)::review);
+            list.setAdapter(credits);
+            TabLayout tabs=findViewById(R.id.historyTabs);
+            tabs.setVisibility(View.VISIBLE);
+            tabs.addTab(tabs.newTab().setText("Expenses"));
+            tabs.addTab(tabs.newTab().setText("Credits"));
+            tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener(){
+                public void onTabSelected(TabLayout.Tab tab){
+                    showingCredits=tab.getPosition()==1;
+                    findViewById(R.id.expenseFilters).setVisibility(showingCredits?View.GONE:View.VISIBLE);
+                    findViewById(R.id.expensePanel).setVisibility(showingCredits?View.GONE:View.VISIBLE);
+                    findViewById(R.id.creditPanel).setVisibility(showingCredits?View.VISIBLE:View.GONE);
+                    if(showingCredits) startCredits();
+                    else { stopCredits(); loadHistory(); }
+                }
+                public void onTabUnselected(TabLayout.Tab tab){}
+                public void onTabReselected(TabLayout.Tab tab){}
+            });
+            if(savedInstanceState!=null && savedInstanceState.getBoolean("credits")) tabs.getTabAt(1).select();
+        }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state){
+        state.putBoolean("credits",showingCredits);
+        super.onSaveInstanceState(state);
+    }
+    @Override protected void onStart(){
+        super.onStart();
+        started=true;
+        if(showingCredits) startCredits();
+    }
+    @Override protected void onStop(){
+        started=false;
+        stopCredits();
+        super.onStop();
+    }
+    private void stopCredits(){
+        if(watch==null) return;
+        watch.remove();
+        watch=null;
+        profile=null;
+        getSharedPreferences(Constants.PREFS_NAME,MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(localChanges);
+    }
+    private void startCredits(){
+        if(!started || watch!=null) return;
+        if(!uid.equals(session.getUserUid())) { finish(); return; }
+        failed=false;
+        getSharedPreferences(Constants.PREFS_NAME,MODE_PRIVATE).registerOnSharedPreferenceChangeListener(localChanges);
+        renderCredits();
+        watch=FirebaseHelper.getInstance().getDb().collection(Constants.COLLECTION_USERS).document(uid)
+                .addSnapshotListener(MetadataChanges.INCLUDE,(doc,error)->{
+                    if(!started || !showingCredits) return;
+                    profile=doc;
+                    failed=error!=null;
+                    renderCredits();
+                });
+    }
+    private void renderCredits(){
+        if(!started || !showingCredits || !uid.equals(session.getUserUid())) return;
+        var local=CreditReview.localEntries(getSharedPreferences(Constants.PREFS_NAME,MODE_PRIVATE),uid);
+        var history=CreditHistory.read(profile==null?null:profile.get(Repayments.FIELD),
+                profile==null?null:profile.get(PendingCredits.FIELD),local);
+        credits.update(history.rows());
+        TextView summary=findViewById(R.id.creditSummary);
+        String status=failed?"Sync unavailable. Showing local records.":profile==null?"Loading credit history…":
+                profile.getMetadata().isFromCache()?"Showing cached records":"";
+        String totals="External income   "+money(history.income())+"\nRepayments   "+money(history.repaid())
+                +"    ·    Pending   "+money(history.pending());
+        summary.setText(history.rows().isEmpty() ?
+                (status.isEmpty()?"No credits yet. Incoming practice payments will appear here.":status) :
+                (status.isEmpty()?"All time":status)+"\n"+totals);
     }
 
     private void showTransactionOptionsDialog(SpendTransaction tx) {
@@ -83,6 +187,8 @@ public class TransactionHistoryActivity extends AppCompatActivity {
         FirebaseHelper.getInstance().deleteTransaction(tx.getTransactionId(), task -> {
             progressBar.setVisibility(View.GONE);
             if (task.isSuccessful()) {
+                if(BuildConfig.VERIFICATION_PREVIEW)
+                    new com.example.smartspend.utils.LocalExpenseDetails(this,tx.getChildId()).forget(tx.getTransactionId());
                 Toast.makeText(this, "Transaction deleted. Spending recalculated.", Toast.LENGTH_SHORT).show();
                 loadHistory();
             } else {
@@ -112,6 +218,8 @@ public class TransactionHistoryActivity extends AppCompatActivity {
             childId = pref.getUserUid();
         }
 
+        var local=BuildConfig.VERIFICATION_PREVIEW ?
+                new com.example.smartspend.utils.LocalExpenseDetails(this,childId) : null;
         FirebaseHelper.getInstance().getTransactionsForChild(childId, task -> {
             progressBar.setVisibility(View.GONE);
             allTransactions.clear();
@@ -119,6 +227,7 @@ public class TransactionHistoryActivity extends AppCompatActivity {
                 for (DocumentSnapshot doc : task.getResult().getDocuments()) {
                     SpendTransaction tx = doc.toObject(SpendTransaction.class);
                     if (tx != null) {
+                        if(local!=null) local.restore(doc.getId(),tx);
                         allTransactions.add(tx);
                     }
                 }

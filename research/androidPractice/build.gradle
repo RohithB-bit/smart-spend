@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+def preparePractice = tasks.register('preparePractice', Sync) {
+    filteringCharset = "UTF-8"
+    into layout.buildDirectory.dir('generated/practice')
+    from('engine') {
+        include 'ledger/*.java', 'relevance/*.java', 'voi/*.java',
+                'scheduler/AskWaitSkipModel.java', 'scheduler/CausalPrefixResolver.java',
+                'timing/DiscreteArrivalLaw.java', 'timing/TimingModel.java',
+                'delayedtwostage/DelayedTwoStageModel.java', 'scalable/*.java'
+        exclude 'ledger/Demo.java', 'scalable/ScalableBenchmarkEvaluator.java'
+        // Android's Stream API predates Java 16. Keep the imported files unchanged.
+        filter { line -> line.replace('.toList()', '.collect(java.util.stream.Collectors.toList())') }
+    }
+    from('../lab/src/main/java')
+    from('../DebitEvidence.java')
+    from('../../app/src/main/java') {
+        include '**/DashboardMoney.java','**/BudgetThreshold.java'
+    }
+}
+android {
+    namespace 'practice.smartspend'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.example.smartsspend.adaptivepractice'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0-practice'
+    }
+    sourceSets.main.java.srcDir(preparePractice)
+    sourceSets.test.java.srcDir('../lab/src/test/java')
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+}
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+    testImplementation 'junit:junit:4.13.2'
+}
+

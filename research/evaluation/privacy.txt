@@ -1,0 +1,4 @@
+PASS password sign-in, wrong password rejection, two family summaries
+PASS missing session, student, unlinked, unverified and switched child denied
+PASS raw read isolation and student update reflected in correct family
+PASS access revoked and restored in existing session

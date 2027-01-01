@@ -16,6 +16,11 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (com.example.smartspend.BuildConfig.PRIVACY_USB) {
+            startActivity(new Intent().setClassName(this,"com.example.smartspend.UsbLogin"));
+            finish();
+            return;
+        }
 
         // Check if user is already logged in
         PreferenceManager prefManager = new PreferenceManager(this);

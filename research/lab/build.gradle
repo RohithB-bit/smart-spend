@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' version '8.7.3' }
+
+// Compile the existing parser and budget helper without importing Firebase or SMS receivers.
+def shared = tasks.register('copySharedSources', Sync) {
+    from '../DebitEvidence.java'
+    from '../../app/src/main/java/com/example/smartspend/firebase/BudgetThreshold.java'
+    from '../../app/src/main/java/com/example/smartspend/utils/DashboardMoney.java'
+    into layout.buildDirectory.dir('generated/shared')
+}
+android {
+    namespace 'com.example.smartspend.lab'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.example.smartspend.lab'
+        minSdk 23
+        targetSdk 35
+        versionCode 3
+        versionName '0.3'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.java.srcDir layout.buildDirectory.dir('generated/shared')
+}
+preBuild.dependsOn shared
+dependencies { testImplementation 'junit:junit:4.13.2' }

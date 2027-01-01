@@ -11,6 +11,7 @@ import android.util.Log;
 import android.widget.Toast;
 
 import com.example.smartspend.firebase.FirebaseHelper;
+import com.example.smartspend.BuildConfig;
 import com.example.smartspend.firebase.SpendingCalculator;
 import com.example.smartspend.models.SpendTransaction;
 import com.example.smartspend.models.SpendingLimit;
@@ -45,6 +46,11 @@ public class UpiSmsReceiver extends BroadcastReceiver {
         String sender = "";
         for (SmsMessage msg : messages) {
             if (msg != null) {
+                if (BuildConfig.VERIFICATION_PREVIEW) {
+                    String source = msg.getOriginatingAddress();
+                    if (source == null || (!sender.isEmpty() && !sender.equals(source))) return;
+                    sender = source;
+                }
                 if (sender.isEmpty() && msg.getDisplayOriginatingAddress() != null) {
                     sender = msg.getDisplayOriginatingAddress();
                 }
@@ -82,37 +88,80 @@ public class UpiSmsReceiver extends BroadcastReceiver {
                 || lower.contains("refund")
                 || lower.contains("cashback")) && !isDebit;
 
-        if (!isDebit || isCreditOnly) {
+        if (!BuildConfig.VERIFICATION_PREVIEW && (!isDebit || isCreditOnly)) {
             Log.d(TAG, "Ignored: Not a debit transaction SMS.");
             return;
         }
 
         // 3. Extract transaction amount
-        double amount = extractAmount(smsText);
+        Context appContext = context.getApplicationContext();
+        PreferenceManager prefManager = new PreferenceManager(appContext);
+        String childId = prefManager.getUserUid();
+        PracticePayment.Decision decision = null;
+        if (BuildConfig.VERIFICATION_PREVIEW) {
+            String allowed = prefManager.practiceSender();
+            if (allowed.isEmpty()) return;
+            if (!allowed.equals(PracticePayment.number(sender))) {
+                if (lower.startsWith("upi ") && lower.contains("ref"))
+                    prefManager.smsStatus(childId,"Sender mismatch. Check the sending SIM and Practice SMS sender.");
+                return;
+            }
+            var user = FirebaseHelper.getInstance().getAuth().getCurrentUser();
+            if (!prefManager.isLoggedIn() || user == null || !user.getUid().equals(childId)) {
+                prefManager.smsStatus(childId,"Student session expired. Sign in again.");
+                return;
+            }
+            decision = PracticePayment.evaluate(childId,allowed,sender,smsText);
+            if (decision.action() == PracticePayment.Action.CREDIT) {
+                CreditReview.receive(appContext,prefManager,decision);
+                PendingResult creditResult=goAsync();
+                var completed=new java.util.concurrent.atomic.AtomicBoolean();
+                Runnable done=()->{ if(completed.compareAndSet(false,true)) creditResult.finish(); };
+                new Handler(Looper.getMainLooper()).postDelayed(done,8000);
+                CreditReview.sync(appContext,prefManager,done);
+                return;
+            }
+            if (decision.action() == PracticePayment.Action.SKIP) {
+                prefManager.smsStatus(childId, PracticePayment.hasUpi(smsText)
+                        ? "Ignored. No successful debit detected." : "Missing UPI keyword.");
+                return;
+            }
+            if (decision.action() == PracticePayment.Action.REVIEW) {
+                if (decision.paise()>0) {
+                    PaymentReview.enqueue(appContext,childId,decision.paise(),detectCategory(lower));
+                    prefManager.smsStatus(childId,"Missing reference. Open Review payments. Nothing added yet.");
+                    return;
+                }
+                PaymentReview.uncertain(appContext,childId,smsText);
+                prefManager.smsStatus(childId,"Open Review payments. No amount counted.");
+                showToast(appContext,"Check Review payments before recording this message.");
+                return;
+            }
+        }
+        double amount = decision == null ? extractAmount(smsText) : decision.paise()/100.0;
         if (amount <= 0) {
             Log.d(TAG, "Debit SMS detected, but no valid amount found.");
             return;
         }
 
         // 4. Verify a child account is currently logged in
-        Context appContext = context.getApplicationContext();
-        PreferenceManager prefManager = new PreferenceManager(appContext);
-        String childId = prefManager.getUserUid();
         String childName = prefManager.getChildName();
         String parentPhone = prefManager.getParentPhone();
         String parentId = prefManager.getParentId();
 
         if (childId == null || childId.isEmpty() || parentPhone == null || parentPhone.isEmpty()) {
+            if (BuildConfig.VERIFICATION_PREVIEW && childId != null)
+                prefManager.smsStatus(childId,"Parent details missing. Sign in again.");
             Log.w(TAG, "Child session not active; skipping auto-log.");
             return;
         }
 
         String category = detectCategory(lower);
-        String description = buildDescription(sender, smsText);
+        String description = decision == null ? buildDescription(sender, smsText) : "Practice UPI payment";
         long now = System.currentTimeMillis();
 
         SpendTransaction tx = new SpendTransaction(
-                null,
+                decision == null ? null : decision.key(),
                 childId,
                 amount,
                 category,
@@ -125,11 +174,20 @@ public class UpiSmsReceiver extends BroadcastReceiver {
         final PendingResult pendingResult = goAsync();
         FirebaseHelper helper = FirebaseHelper.getInstance();
 
-        helper.saveTransaction(tx, saveTask -> {
-            if (!saveTask.isSuccessful()) {
-                Log.e(TAG, "Failed to auto-save UPI transaction.", saveTask.getException());
+        java.util.concurrent.atomic.AtomicBoolean finished = new java.util.concurrent.atomic.AtomicBoolean();
+        Runnable finish = () -> {
+            if (finished.compareAndSet(false,true)) pendingResult.finish();
+        };
+        if (BuildConfig.VERIFICATION_PREVIEW) new Handler(Looper.getMainLooper()).postDelayed(finish,8000);
+        java.util.function.BiConsumer<Boolean,String> saved = (success,notice) -> {
+            if (!success) {
                 showToast(appContext, "SmartSpend auto-log failed: check internet.");
-                pendingResult.finish();
+                finish.run();
+                return;
+            }
+            if (!notice.isEmpty() || (BuildConfig.VERIFICATION_PREVIEW && !childId.equals(prefManager.getUserUid()))) {
+                if (!notice.isEmpty()) showToast(appContext,notice);
+                finish.run();
                 return;
             }
 
@@ -143,7 +201,7 @@ public class UpiSmsReceiver extends BroadcastReceiver {
                 }
                 if (limit == null) {
                     showToast(appContext, "Saved, but budget unavailable. No SMS sent.");
-                    pendingResult.finish();
+                    finish.run();
                     return;
                 }
 
@@ -156,11 +214,27 @@ public class UpiSmsReceiver extends BroadcastReceiver {
                         limit,
                         (sent, message) -> {
                             Log.d(TAG, "Auto-alert check done. Triggered=" + sent + ", msg=" + message);
-                            pendingResult.finish();
+                            finish.run();
                         }
                 );
             });
-        });
+        };
+        if (decision != null) {
+            prefManager.smsStatus(childId,"SMS matched. Waiting for Firebase.");
+            helper.savePracticePayment(tx, result -> {
+                String notice = result.isSuccessful() ? result.getResult() : "";
+                String status = notice.isEmpty() ? "Saved to Activity" : notice;
+                if (!result.isSuccessful()) {
+                    Exception failure = result.getException();
+                    status = "Firebase error " + (failure instanceof com.google.firebase.firestore.FirebaseFirestoreException e
+                            ? e.getCode().name() : "UNKNOWN");
+                }
+                prefManager.smsStatus(childId,status);
+                saved.accept(result.isSuccessful(),notice);
+            });
+        } else {
+            helper.saveTransaction(tx, result -> saved.accept(result.isSuccessful(),""));
+        }
     }
 
     private void showToast(Context context, String msg) {

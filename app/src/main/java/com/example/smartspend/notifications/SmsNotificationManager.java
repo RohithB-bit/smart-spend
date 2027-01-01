@@ -66,6 +66,7 @@ public class SmsNotificationManager {
     }
 
     public static void requestSmsPermission(Activity activity, int requestCode) {
+        if (com.example.smartspend.BuildConfig.PRIVACY_USB) return;
         if (activity == null) return;
         List<String> permissionsToRequest = new ArrayList<>();
         if (!hasSmsPermission(activity)) {
@@ -99,9 +100,12 @@ public class SmsNotificationManager {
                 alert.getExcessAmount()
         );
 
-        Context appContext = context != null ? context.getApplicationContext() : null;
+        sendParentMessage(context,alert.getParentPhone(),messageBody);
+    }
 
-        String destination = alert.getParentPhone().replaceAll("[\\s-]", "");
+    static void sendParentMessage(Context context,String phone,String messageBody) {
+        Context appContext = context != null ? context.getApplicationContext() : null;
+        String destination = phone.replaceAll("[\\s-]", "");
 
         if (TEST_MODE) {
             Log.d(TAG, "[TEST MODE] SMS Payload for " + destination + ": " + messageBody);
@@ -234,3 +238,4 @@ public class SmsNotificationManager {
         isReceiverRegistered = true;
     }
 }
+

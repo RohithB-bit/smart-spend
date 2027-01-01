@@ -127,6 +127,13 @@
                             android:minLines="2"
                             android:maxLines="3" />
                     </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/keepCategoryLocal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone"
+                        android:text="Keep category on this phone too"
+                        android:textColor="@color/smartspend_text" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
             <!-- Date & Time Row -->
